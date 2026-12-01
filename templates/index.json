@@ -62,7 +62,7 @@
           "name": "t:names.heading",
           "settings": {
             "text": "<p>EX-Japan Spare Parts. Built For Performance</p>",
-            "width": "fit-content",
+            "width": "100%",
             "max_width": "normal",
             "alignment": "left",
             "type_preset": "h2",
@@ -72,7 +72,7 @@
             "letter_spacing": "normal",
             "case": "none",
             "wrap": "pretty",
-            "text_color": "{{ settings.color_palette.background }}",
+            "text_color": "#FFFFFF",
             "background": false,
             "background_color": "#00000026",
             "corner_radius": 0,
@@ -114,10 +114,10 @@
         "media_type_1": "image",
         "image_1": "shopify://shop_images/1796067508639.jpg",
         "media_type_2": "image",
-        "image_2": "shopify://shop_images/1796067508639.jpg",
         "stack_media_on_mobile": false,
         "custom_mobile_media": true,
         "media_type_1_mobile": "image",
+        "image_1_mobile": "shopify://shop_images/file_0000000056b48210b465460fc3e9315b.png",
         "media_type_2_mobile": "image",
         "link": "",
         "open_in_new_tab": false,
@@ -546,7 +546,7 @@
           "name": "t:names.heading",
           "settings": {
             "text": "<h2>ENGINEERED FOR PERFORMANCE. BUILT FOR RELIABILITY.</h2>",
-            "width": "100%",
+            "width": "fit-content",
             "max_width": "normal",
             "alignment": "left",
             "type_preset": "rte",
@@ -563,7 +563,7 @@
             "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "padding-inline-end": 95
           },
           "blocks": {}
         },
