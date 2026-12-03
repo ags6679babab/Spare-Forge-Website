@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complete Engines | Spare Forge</title>
+<meta name="description" content="Browse the Spare Forge complete engine reference catalogue and enquire about Ex-Japan engine sourcing.">
+<style>
+:root{--bg:#080b10;--panel:#141c27;--panel2:#101720;--line:#263849;--blue:#168cff;--muted:#b8c3d1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--bg);color:#fff}
+a{color:inherit}
+header{padding:17px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;background:#111720;border-bottom:1px solid var(--line)}
+.logo{font-size:23px;font-weight:900;text-decoration:none;letter-spacing:.5px}.logo span{color:var(--blue)}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{text-decoration:none;font-size:14px;color:#dce5ef}
+.hero{padding:55px 6% 42px;background:linear-gradient(110deg,#080b10,#10243a)}
+.eyebrow{color:var(--blue);font-weight:bold;letter-spacing:2px;font-size:12px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.08;margin:13px 0}
+.hero p{color:var(--muted);line-height:1.7;max-width:700px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-block;padding:13px 18px;border-radius:5px;text-decoration:none;font-weight:bold;background:#087ff0;color:#fff;border:1px solid #087ff0}
+.btn.outline{background:transparent;border-color:var(--blue)}
+main{padding:35px 6% 60px}
+.tools{display:grid;grid-template-columns:1fr 190px;gap:12px;margin:0 auto 25px;max-width:900px}
+input,select{width:100%;padding:14px;background:#171f2a;border:1px solid #34485c;border-radius:5px;color:#fff;font-size:15px}
+.results{color:var(--muted);font-size:13px;margin:0 0 15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:17px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.engine-art{height:145px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#23496d,#101923 65%,#080b10);font-size:62px;color:#9bcfff}
+.content{padding:18px}
+.tag{display:inline-block;font-size:11px;color:#8fc8ff;border:1px solid #28547a;border-radius:20px;padding:5px 9px;margin-bottom:10px}
+h2{font-size:25px;margin-bottom:9px}h3{font-size:19px;margin-bottom:8px}
+.specs{color:var(--muted);font-size:13px;line-height:1.8;margin:10px 0 15px}
+.card .btn{width:100%;text-align:center;font-size:13px}
+.note{margin-top:25px;padding:17px;border:1px solid #34485c;border-radius:7px;background:var(--panel2);color:var(--muted);line-height:1.7;font-size:13px}
+.empty{display:none;color:var(--muted);padding:30px;text-align:center}
+footer{text-align:center;padding:27px 6%;background:#05080c;color:var(--muted);line-height:1.9;font-size:13px}
+footer a{color:var(--blue);text-decoration:none}
+@media(max-width:600px){.tools{grid-template-columns:1fr}.hero{padding-top:42px}nav{gap:12px}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html">SPARE<span> FORGE</span></a>
+<nav><a href="index.html">Home</a><a href="#catalogue">Engine Catalogue</a><a href="https://wa.me/254112752649">WhatsApp</a></nav>
+</header>
+<section class="hero">
+<div class="eyebrow">SPARE FORGE • EX-JAPAN SOURCING</div>
+<h1>COMPLETE <span style="color:#168cff">ENGINES.</span></h1>
+<p>Explore our engine reference catalogue. Send us your engine code, vehicle model or chassis number and our team can help check sourcing options and compatibility.</p>
+<div class="actions"><a class="btn" href="#catalogue">BROWSE ENGINES</a><a class="btn outline" href="https://wa.me/254112752649?text=Hello%20Spare%20Forge%2C%20I%20need%20help%20sourcing%20a%20complete%20engine.">REQUEST AN ENGINE</a></div>
+</section>
+<main id="catalogue">
+<h2>ENGINE <span style="color:#168cff">REFERENCE CATALOGUE</span></h2>
+<p style="color:#b8c3d1;line-height:1.7;margin:8px 0 22px">Search by engine code or filter by fuel type. These are catalogue examples, not confirmation of current stock.</p>
+<div class="tools">
+<input id="query" type="search" placeholder="Search engine code e.g. 2TR-FE..." oninput="filterEngines()">
+<select id="fuel" onchange="filterEngines()"><option value="all">All fuel types</option><option value="petrol">Petrol</option><option value="diesel">Diesel</option></select>
+</div>
+<p class="results" id="count">6 catalogue references</p>
+<div class="grid" id="engineGrid">
+<article class="card" data-search="toyota 2tr-fe 2tr fe 2.7 petrol hilux hiace" data-fuel="petrol"><div class="engine-art">⚙</div><div class="content"><span class="tag">PETROL • 2.7L</span><h3>Toyota 2TR-FE</h3><p class="specs">Engine family: TR<br>Displacement: 2,694 cc<br>Configuration: Inline-4<br>Application: Confirm by chassis and year</p><a class="btn" href="https://wa.me/254112752649?text=Hello%20Spare%20Forge%2C%20please%20check%20availability%20and%20price%20for%20a%20Toyota%202TR-FE%20complete%20engine.">ENQUIRE ABOUT THIS ENGINE</a></div></article>
+<article class="card" data-search="toyota 1kd-ftv 1kd ftv 3.0 diesel turbo" data-fuel="diesel"><div class="engine-art">⚙</div><div class="content"><span class="tag">DIESEL • 3.0L TURBO</span><h3>Toyota 1KD-FTV</h3><p class="specs">Engine family: KD<br>Displacement: 2,982 cc<br>Configuration: Inline-4 turbo diesel<br>Application: Confirm by chassis and year</p><a class="btn" href="https://wa.me/254112752649?text=Hello%20Spare%20Forge%2C%20please%20check%20availability%20and%20price%20for%20a%20Toyota%201KD-FTV%20complete%20engine.">ENQUIRE ABOUT THIS ENGINE</a></div></article>
+<article class="card" data-search="toyota 1nz-fe 1nz fe 1.5 petrol" data-fuel="petrol"><div class="engine-art">⚙</div><div class="content"><span class="tag">PETROL • 1.5L</span><h3>Toyota 1NZ-FE</h3><p class="specs">Engine family: NZ<br>Displacement: 1,496 cc<br>Configuration: Inline-4<br>Application: Confirm by chassis and year</p><a class="btn" href="https://wa.me/254112752649?text=Hello%20Spare%20Forge%2C%20please%20check%20availability%20and%20price%20for%20a%20Toyota%201NZ-FE%20complete%20engine.">ENQUIRE ABOUT THIS ENGINE</a></div></article>
+<article class="card" data-search="toyota 2jz-ge 2jz ge 3.0 petrol" data-fuel="petrol"><div class="engine-art">⚙</div><div class="content"><span class="tag">PETROL • 3.0L</span><h3>Toyota 2JZ-GE</h3><p class="specs">Engine family: JZ<br>Displacement: 2,997 cc<br>Configuration: Inline-6 naturally aspirated<br>Application: Confirm by chassis and year</p><a class="btn" href="https://wa.me/254112752649?text=Hello%20Spare%20Forge%2C%20please%20check%20availability%20and%20price%20for%20a%20Toyota%202JZ-GE%20complete%20engine.">ENQUIRE ABOUT THIS ENGINE</a></div></article>
+<article class="card" data-search="toyota 2jz-gte 2jz gte 3.0 petrol twin turbo" data-fuel="petrol"><div class="engine-art">⚙</div><div class="content"><span class="tag">PETROL • 3.0L TWIN TURBO</span><h3>Toyota 2JZ-GTE</h3><p class="specs">Engine family: JZ<br>Displacement: 2,997 cc<br>Configuration: Inline-6 twin turbo<br>Application: Confirm by chassis and year</p><a class="btn" href="https://wa.me/254112752649?text=Hello%20Spare%20Forge%2C%20please%20check%20availability%20and%20price%20for%20a%20Toyota%202JZ-GTE%20complete%20engine.">ENQUIRE ABOUT THIS ENGINE</a></div></article>
+<article class="card" data-search="toyota 1gr-fe 1gr fe 4.0 petrol v6" data-fuel="petrol"><div class="engine-art">⚙</div><div class="content"><span class="tag">PETROL • 4.0L V6</span><h3>Toyota 1GR-FE</h3><p class="specs">Engine family: GR<br>Displacement: 3,956 cc<br>Configuration: V6<br>Application: Confirm by chassis and year</p><a class="btn" href="https://wa.me/254112752649?text=Hello%20Spare%20Forge%2C%20please%20check%20availability%20and%20price%20for%20a%20Toyota%201GR-FE%20complete%20engine.">ENQUIRE ABOUT THIS ENGINE</a></div></article>
+</div>
+<div class="empty" id="empty">No matching engine reference found. Send us your engine code on WhatsApp and we can help source it.</div>
+<div class="note"><strong style="color:#fff">Important fitment check:</strong> Engine code alone may not confirm a direct fit. Before ordering, share the vehicle make/model, production year, chassis or frame number, transmission type and current engine code. Price, condition, warranty and availability must be confirmed for each enquiry.</div>
+</main>
+<footer><strong style="color:#fff">SPARE FORGE</strong><br>Premium Ex-Japan Automotive Spare Parts<br><a href="https://wa.me/254112752649">WhatsApp: +254 112 752 649</a><br>© 2026 Spare Forge</footer>
+<script>
+function filterEngines(){
+ const q=document.getElementById('query').value.trim().toLowerCase();
+ const fuel=document.getElementById('fuel').value;
+ const cards=[...document.querySelectorAll('#engineGrid .card')];
+ let shown=0;
+ cards.forEach(card=>{
+  const matchText=card.dataset.search.includes(q);
+  const matchFuel=fuel==='all'||card.dataset.fuel===fuel;
+  card.style.display=matchText&&matchFuel?'block':'none';
+  if(matchText&&matchFuel)shown++;
+ });
+ document.getElementById('count').textContent=shown+' engine reference'+(shown===1?'':'s');
+ document.getElementById('empty').style.display=shown?'none':'block';
+}
+</script>
+</body>
+</html>
