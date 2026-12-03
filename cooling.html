@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cooling System Parts | Spare Forge</title>
+<meta name="description" content="Cooling system parts sourcing from Spare Forge: radiators, fans, water pumps, thermostats, intercoolers and more.">
+<style>
+:root{--bg:#080b10;--panel:#141c27;--line:#263849;--blue:#168cff;--muted:#b8c3d1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}a{color:inherit}
+header{padding:17px 6%;background:#111720;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:900;text-decoration:none;letter-spacing:.5px}.logo span,h1 span,h2 span{color:var(--blue)}
+nav{display:flex;gap:15px;flex-wrap:wrap}nav a{text-decoration:none;font-size:14px;color:#dce5ef}
+.hero{padding:50px 6%;background:linear-gradient(110deg,#080b10,#10243a)}.eyebrow{font-size:12px;color:var(--blue);font-weight:bold;letter-spacing:2px}
+h1{font-size:clamp(34px,6vw,55px);line-height:1.08;margin:13px 0}.hero p{max-width:760px;color:var(--muted);line-height:1.7}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.btn{display:inline-block;background:#087ff0;color:#fff;padding:13px 17px;text-decoration:none;border:1px solid #087ff0;border-radius:5px;font-weight:bold;cursor:pointer}.btn.alt{background:transparent}
+main{padding:35px 6% 60px}.intro{color:var(--muted);line-height:1.7;margin:8px 0 22px}
+.tools{display:grid;grid-template-columns:1fr 220px;gap:10px;margin:20px auto;max-width:900px}
+input,select,textarea{width:100%;padding:13px;background:#171f2a;border:1px solid #34485c;border-radius:5px;color:white;font:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:20px}
+.tag{display:inline-block;color:#8fc8ff;border:1px solid #28547a;border-radius:20px;padding:5px 9px;font-size:11px;margin-bottom:10px}
+.symbol{font-size:30px;color:#8fc8ff;margin-bottom:8px}h3{font-size:19px;margin:0 0 8px}.desc{font-size:13px;color:var(--muted);line-height:1.65;min-height:44px}
+.specs{font-size:13px;color:#d6e0ea;line-height:1.8;margin:12px 0}.specs strong{color:#fff}.card .btn{width:100%;text-align:center;font-size:13px}
+.note,.request{margin-top:28px;padding:20px;border:1px solid var(--line);border-radius:8px;background:#101720;color:var(--muted);line-height:1.7}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.field label{display:block;font-size:13px;color:#dce5ef;margin:0 0 6px}.wide{grid-column:1/-1}
+footer{text-align:center;background:#05080c;padding:27px 6%;color:var(--muted);font-size:13px;line-height:1.9}footer a{color:var(--blue)}
+@media(max-width:600px){.tools,.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}nav{gap:10px}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="index.html">SPARE<span> FORGE</span></a><nav><a href="index.html">Home</a><a href="engines.html">Engines</a><a href="gearboxes.html">Gearboxes</a><a href="parts.html">Parts Catalogue</a><a href="https://wa.me/254112752649">WhatsApp</a></nav></header>
+<section class="hero"><div class="eyebrow">SPARE FORGE • EX-JAPAN SOURCING</div><h1>COOLING SYSTEM<br><span>COMPONENTS.</span></h1><p>Source replacement cooling components for cars, SUVs and commercial vehicles. Share your vehicle and part details so we can check the correct application before confirming availability.</p><div class="actions"><a class="btn" href="#catalogue">BROWSE COOLING PARTS</a><a class="btn alt" href="#request">REQUEST A PART</a></div></section>
+<main id="catalogue"><h2>COOLING SYSTEM <span>CATALOGUE</span></h2><p class="intro">Browse the main component groups. Always confirm fitment by chassis, engine code, production year and part number.</p>
+<div class="tools"><input id="search" type="search" placeholder="Search radiator, fan, water pump..." oninput="filterCards()"><select id="type" onchange="filterCards()"><option value="">All cooling parts</option><option>Radiator</option><option>Fan</option><option>Pump</option><option>Thermostat</option><option>Intercooler</option><option>Hoses</option></select></div>
+<div class="grid" id="cards">
+<article class="card" data-type="Radiator" data-search="radiator engine coolant heat exchanger upper lower tank"><div class="symbol">▤</div><span class="tag">HEAT EXCHANGER</span><h3>Radiators</h3><p class="desc">Engine coolant radiators and radiator assemblies for vehicle-specific applications.</p><div class="specs"><strong>Check:</strong> Core dimensions, inlet/outlet positions, transmission cooler ports and mounting points</div><a class="btn" href="#request" onclick="choose('Radiator')">ENQUIRE</a></article>
+<article class="card" data-type="Fan" data-search="cooling fan radiator fan motor shroud assembly"><div class="symbol">✺</div><span class="tag">AIRFLOW</span><h3>Cooling Fans & Shrouds</h3><p class="desc">Electric fan motors, fan blades, shrouds and complete cooling fan assemblies.</p><div class="specs"><strong>Check:</strong> Fan diameter, connector, number of speeds and shroud shape</div><a class="btn" href="#request" onclick="choose('Cooling fan / shroud')">ENQUIRE</a></article>
+<article class="card" data-type="Pump" data-search="water pump coolant pump engine pump gasket"><div class="symbol">◉</div><span class="tag">COOLANT CIRCULATION</span><h3>Water Pumps</h3><p class="desc">Mechanical and application-specific coolant pumps and related fittings.</p><div class="specs"><strong>Check:</strong> Engine code, pulley design, bolt pattern and gasket configuration</div><a class="btn" href="#request" onclick="choose('Water pump')">ENQUIRE</a></article>
+<article class="card" data-type="Thermostat" data-search="thermostat housing coolant temperature valve"><div class="symbol">◌</div><span class="tag">TEMPERATURE CONTROL</span><h3>Thermostats & Housings</h3><p class="desc">Thermostat valves, housings and coolant temperature-control components.</p><div class="specs"><strong>Check:</strong> Opening temperature, housing shape, sensor ports and engine application</div><a class="btn" href="#request" onclick="choose('Thermostat / housing')">ENQUIRE</a></article>
+<article class="card" data-type="Intercooler" data-search="intercooler charge air cooler turbo pipe"><div class="symbol">▥</div><span class="tag">INDUCTION COOLING</span><h3>Intercoolers</h3><p class="desc">Charge-air coolers and associated turbocharger cooling pipework.</p><div class="specs"><strong>Check:</strong> Core dimensions, pipe diameter, inlet/outlet position and mounting</div><a class="btn" href="#request" onclick="choose('Intercooler')">ENQUIRE</a></article>
+<article class="card" data-type="Hoses" data-search="coolant hose radiator hose heater hose bypass pipe"><div class="symbol">⌁</div><span class="tag">COOLANT ROUTING</span><h3>Coolant Hoses & Pipes</h3><p class="desc">Radiator hoses, heater hoses, bypass pipes and coolant connections.</p><div class="specs"><strong>Check:</strong> Hose routing, diameter, bends, material and connection type</div><a class="btn" href="#request" onclick="choose('Coolant hoses / pipes')">ENQUIRE</a></article>
+<article class="card" data-type="Radiator" data-search="expansion tank overflow reservoir coolant bottle cap"><div class="symbol">▱</div><span class="tag">COOLANT STORAGE</span><h3>Expansion Tanks & Caps</h3><p class="desc">Coolant reservoirs, overflow bottles, radiator caps and pressure caps.</p><div class="specs"><strong>Check:</strong> Tank shape, hose ports, cap pressure rating and sensor fitment</div><a class="btn" href="#request" onclick="choose('Expansion tank / radiator cap')">ENQUIRE</a></article>
+<article class="card" data-type="Radiator" data-search="oil cooler engine oil cooler automatic transmission cooler"><div class="symbol">▦</div><span class="tag">AUXILIARY COOLING</span><h3>Oil & Transmission Coolers</h3><p class="desc">Engine oil coolers and transmission fluid cooler assemblies.</p><div class="specs"><strong>Check:</strong> Cooler type, hose/pipe connections, dimensions and mounting points</div><a class="btn" href="#request" onclick="choose('Oil / transmission cooler')">ENQUIRE</a></article>
+</div>
+<div class="note"><strong style="color:#fff">FITMENT NOTICE</strong><br>Cooling components can differ by engine, chassis, production year, market, transmission and equipment level. Send the chassis/frame number and any part number or label details for verification. Catalogue listings do not confirm current stock.</div>
+<section class="request" id="request"><h2>REQUEST A <span>COOLING PART</span></h2><p class="intro">Submit your vehicle details through WhatsApp. Our team can use them to check the correct part and sourcing options.</p>
+<form onsubmit="sendRequest(event)"><div class="formgrid">
+<div class="field"><label for="part">Cooling part required</label><input id="part" required placeholder="e.g. Radiator"></div>
+<div class="field"><label for="make">Vehicle make</label><input id="make" required placeholder="e.g. Toyota"></div>
+<div class="field"><label for="model">Vehicle model</label><input id="model" required placeholder="e.g. Hilux"></div>
+<div class="field"><label for="year">Production year</label><input id="year" placeholder="e.g. 2018"></div>
+<div class="field"><label for="engine">Engine code</label><input id="engine" placeholder="e.g. 1GD-FTV"></div>
+<div class="field"><label for="chassis">Chassis / frame number</label><input id="chassis" placeholder="Enter if available"></div>
+<div class="field"><label for="partno">OEM / part number</label><input id="partno" placeholder="Enter if available"></div>
+<div class="field"><label for="quantity">Quantity</label><input id="quantity" type="number" min="1" value="1"></div>
+<div class="field wide"><label for="details">Additional details</label><textarea id="details" rows="3" placeholder="Share dimensions, connector details, photos available or condition preference"></textarea></div>
+</div><button class="btn" type="submit">SEND COOLING PART ENQUIRY</button></form></section>
+</main>
+<footer><strong style="color:#fff">SPARE FORGE</strong><br>Premium Ex-Japan Automotive Spare Parts<br><a href="https://wa.me/254112752649">WhatsApp: +254 112 752 649</a><br>© 2026 Spare Forge</footer>
+<script>
+function filterCards(){const q=document.getElementById('search').value.toLowerCase().trim(),t=document.getElementById('type').value;document.querySelectorAll('#cards .card').forEach(c=>{c.style.display=(!q||(c.innerText+' '+c.dataset.search).toLowerCase().includes(q))&&(!t||c.dataset.type===t)?'block':'none'})}
+function choose(v){document.getElementById('part').value=v}
+function sendRequest(e){e.preventDefault();const fields=[['Cooling part','part'],['Vehicle make','make'],['Vehicle model','model'],['Production year','year'],['Engine code','engine'],['Chassis / frame','chassis'],['OEM / part number','partno'],['Quantity','quantity'],['Additional details','details']];let msg='Hello Spare Forge, I need a cooling system part.';fields.forEach(([label,id])=>{const v=document.getElementById(id).value.trim();if(v)msg+='\n'+label+': '+v});window.location.href='https://wa.me/254112752649?text='+encodeURIComponent(msg)}
+</script>
+</body></html>
