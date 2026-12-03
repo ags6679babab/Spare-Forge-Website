@@ -1,137 +1,49 @@
-
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SPARE FORGE | Premium Automotive Parts</title>
-<meta name="description" content="Spare Forge - Premium Ex-Japan automotive spare parts, engines, gearboxes and accessories.">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPARE FORGE | Premium Ex-Japan Automotive Parts</title><meta name="description" content="Premium Ex-Japan automotive spare parts, engines, gearboxes and vehicle components. Kenya and global sourcing.">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#080b10;color:#fff}
-header{background:#111720;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #263849;flex-wrap:wrap;gap:15px}
-.logo{font-size:25px;font-weight:900;color:#d5dce5}
-.logo span{color:#168cff}
-nav a{color:white;text-decoration:none;margin:0 9px;font-size:14px}
-.hero{padding:85px 7%;background:linear-gradient(90deg,#080b10 20%,#101e30 100%);min-height:430px}
-.hero h1{font-size:clamp(38px,7vw,65px);line-height:1.1;margin-bottom:20px}
-.hero h1 span{color:#168cff}
-.hero p{color:#b8c3d1;font-size:17px;line-height:1.7;max-width:550px}
-.btn{display:inline-block;background:#087ff0;color:white;padding:14px 23px;text-decoration:none;border-radius:5px;margin:20px 8px 0 0;font-weight:bold}
-.btn.secondary{background:transparent;border:1px solid #168cff}
-section{padding:55px 6%}
-.section-title{text-align:center;margin-bottom:35px;font-size:30px}
-.section-title span{color:#168cff}
-.search{display:flex;max-width:650px;margin:25px auto;gap:8px}
-.search input{flex:1;min-width:0;padding:15px;background:#171f2a;border:1px solid #34485c;color:white;border-radius:5px}
-.search button{background:#087ff0;color:white;border:0;padding:12px 20px;border-radius:5px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
-.card{background:#141c27;border:1px solid #263849;border-radius:8px;padding:25px;text-align:center}
-.card h3{margin:12px 0;color:#fff}
-.card p{color:#aab5c2;font-size:14px;line-height:1.6}
-.card .symbol{font-size:38px;color:#168cff}
-.card a{display:inline-block;color:#168cff;text-decoration:none;margin-top:15px}
-.products{background:#0d131c}
-.product{background:#171f2a;border:1px solid #263849;border-radius:8px;padding:22px}
-.product h3{margin:12px 0}
-.product p{color:#aab5c2;font-size:14px}
-.product button{margin-top:15px;padding:11px;background:#087ff0;color:white;border:0;border-radius:4px}
-#cart{color:#168cff}
-.about{background:#101720;text-align:center;line-height:1.9;color:#b9c4d0}
-.about h2{color:white;margin-bottom:15px}
-footer{background:#05080c;padding:35px 6%;text-align:center;color:#aab5c2;line-height:2}
-footer a{color:#168cff;text-decoration:none}
-@media(max-width:650px){nav{width:100%}nav a{display:inline-block;margin:7px 5px}.hero{padding:60px 6%}.search{flex-wrap:wrap}.search button{width:100%}}
-</style>
-</head>
-<body>
-
-<header>
-<div class="logo">SPARE<span> FORGE</span></div>
-<nav>
-<a href="#home">Home</a>
-<a href="#parts">Categories</a>
-<a href="#products">Products</a>
-<a href="#about">About</a>
-<a href="#contact">Contact</a>
-<a href="#cart">Cart <span id="cart">0</span></a>
-</nav>
-</header>
-
-<main>
-<section class="hero" id="home">
-<h1>ENGINEERED FOR<br><span>PERFORMANCE.</span></h1>
-<p>Premium Ex-Japan automotive spare parts. Quality components, reliable sourcing and professional service for garages, dealers and automotive enthusiasts.</p>
-<a href="#parts" class="btn">EXPLORE PARTS</a>
-<a href="https://wa.me/254112752649" class="btn secondary">WHATSAPP US</a>
-</section>
-
-<section id="parts">
-<h2 class="section-title">EXPLORE OUR <span>CATEGORIES</span></h2>
-<div class="search">
-<input type="search" id="search" placeholder="Search engines, gearboxes, spare parts...">
-<button onclick="searchParts()">SEARCH</button>
-</div>
+:root{--bg:#080b10;--panel:#141c27;--line:#263849;--blue:#168cff;--muted:#b8c3d1}*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;background:var(--bg);color:#fff}a{color:inherit}
+header{background:#111720;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;border-bottom:1px solid var(--line)}.logo{font-size:25px;font-weight:900;letter-spacing:.5px;text-decoration:none;color:#d5dce5}.logo span{color:var(--blue)}nav{display:flex;gap:15px;flex-wrap:wrap}nav a{text-decoration:none;font-size:14px;color:#e4ebf3}
+.hero{padding:85px 7%;background:linear-gradient(100deg,#080b10 18%,#10243a 100%);min-height:440px}.eyebrow{color:var(--blue);font-size:12px;letter-spacing:2px;font-weight:bold}.hero h1{font-size:clamp(38px,7vw,66px);line-height:1.08;margin:16px 0}.hero h1 span,.section-title span{color:var(--blue)}.hero p{color:var(--muted);font-size:18px;line-height:1.7;max-width:620px}
+.btn{display:inline-block;background:#087ff0;color:#fff;padding:14px 20px;text-decoration:none;border:1px solid #087ff0;border-radius:5px;margin:20px 8px 0 0;font-weight:bold;cursor:pointer}.btn.secondary{background:transparent;border-color:var(--blue)}section{padding:55px 6%}.section-title{text-align:center;margin-bottom:28px;font-size:30px}.intro{text-align:center;color:var(--muted);line-height:1.7;max-width:760px;margin:0 auto 25px}
+.search{display:flex;max-width:680px;margin:25px auto;gap:8px}.search input{flex:1;min-width:0;padding:15px;background:#171f2a;border:1px solid #34485c;color:white;border-radius:5px;font-size:15px}.search button{background:#087ff0;color:white;border:0;padding:12px 20px;border-radius:5px;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:17px}.card,.product{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:22px}.card{text-align:center}.symbol{font-size:36px;color:var(--blue)}.card h3,.product h3{margin:12px 0}.card p,.product p{color:var(--muted);font-size:14px;line-height:1.6}.card a{display:inline-block;color:#70baff;text-decoration:none;margin-top:14px}.products{background:#0d131c}.product button{margin-top:14px;padding:11px 15px;background:#087ff0;color:white;border:0;border-radius:4px;font-weight:bold;cursor:pointer}
+#cart-panel{background:#101720;border:1px solid var(--line);border-radius:8px;padding:22px;margin-top:25px}#cart-items{color:var(--muted);line-height:1.9;margin:12px 0}.cart-row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #263849;padding:8px 0}.remove{background:transparent;color:#ff9b9b;border:0;cursor:pointer}
+.about{background:#101720;text-align:center;line-height:1.9;color:var(--muted)}.about h2{color:white;margin-bottom:15px}.contact{text-align:center}.contact .card{max-width:650px;margin:auto}footer{background:#05080c;padding:30px 6%;text-align:center;color:#aab5c2;line-height:2;font-size:14px}footer a{color:var(--blue);text-decoration:none}
+@media(max-width:650px){nav{width:100%;gap:10px}nav a{font-size:13px}.hero{padding:58px 6%}.search{flex-wrap:wrap}.search button{width:100%}}
+</style></head><body>
+<header><a class="logo" href="index.html">SPARE<span> FORGE</span></a><nav><a href="#home">Home</a><a href="parts.html">Parts Catalogue</a><a href="engines.html">Engines</a><a href="#products">Featured Parts</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#cart-panel">Enquiry Cart (<span id="cart-count">0</span>)</a></nav></header>
+<main><section class="hero" id="home"><div class="eyebrow">EX-JAPAN SOURCING • KENYA • GLOBAL ENQUIRIES</div><h1>ENGINEERED FOR<br><span>PERFORMANCE.</span></h1><p>Premium Ex-Japan automotive spare parts. Quality components, reliable sourcing and professional service for garages, dealers and automotive enthusiasts.</p><a href="parts.html" class="btn">EXPLORE PARTS</a><a href="https://wa.me/254112752649?text=Hello%20Spare%20Forge%2C%20I%20need%20help%20finding%20a%20spare%20part." class="btn secondary">WHATSAPP US</a></section>
+<section id="parts"><h2 class="section-title">EXPLORE OUR <span>CATEGORIES</span></h2><p class="intro">From complete engines and transmissions to essential replacement components, browse our catalogue or send us a part request.</p><div class="search"><input id="search" type="search" placeholder="Search engines, gearboxes, spare parts..." oninput="searchParts()"><button onclick="searchParts()">SEARCH</button></div>
 <div class="grid" id="categories">
-<div class="card"><div class="symbol">⚙</div><h3>Complete Engines</h3><p>Ex-Japan engines and engine assemblies.</p><a href="engines.html">Explore engines →</a></div>
-<div class="card"><div class="symbol">🔧</div><h3>Gearboxes</h3><p>Automatic and manual transmissions.</p><a href="#products">Explore →</a></div>
-<div class="card"><div class="symbol">◈</div><h3>Engine Parts</h3><p>Pistons, crankshafts, cylinder heads and more.</p><a href="#products">Explore →</a></div>
-<div class="card"><div class="symbol">❄</div><h3>Cooling System</h3><p>Radiators, water pumps and cooling components.</p><a href="#products">Explore →</a></div>
-<div class="card"><div class="symbol">◉</div><h3>Suspension</h3><p>Shock absorbers, control arms and steering.</p><a href="#products">Explore →</a></div>
-<div class="card"><div class="symbol">◐</div><h3>Braking System</h3><p>Brake pads, discs, calipers and cylinders.</p><a href="#products">Explore →</a></div>
-<div class="card"><div class="symbol">✦</div><h3>Lighting</h3><p>Headlights, tail lights and LED systems.</p><a href="#products">Explore →</a></div>
-<div class="card"><div class="symbol">▣</div><h3>Body Parts</h3><p>Bumpers, mirrors, doors and body panels.</p><a href="#products">Explore →</a></div>
+<div class="card"><div class="symbol">⚙</div><h3>Complete Engines</h3><p>Ex-Japan engine assemblies and engine references.</p><a href="engines.html">EXPLORE ENGINES →</a></div>
+<div class="card"><div class="symbol">🔧</div><h3>Gearboxes & Transmissions</h3><p>Automatic, manual and CVT transmission assemblies.</p><a href="parts.html#catalogue">EXPLORE →</a></div>
+<div class="card"><div class="symbol">◈</div><h3>Engine Components</h3><p>Pistons, crankshafts, cylinder heads, valves and more.</p><a href="parts.html#catalogue">EXPLORE →</a></div>
+<div class="card"><div class="symbol">❄</div><h3>Cooling System</h3><p>Radiators, water pumps, fans and cooling components.</p><a href="parts.html#catalogue">EXPLORE →</a></div>
+<div class="card"><div class="symbol">◉</div><h3>Suspension & Steering</h3><p>Shock absorbers, control arms, steering racks and hubs.</p><a href="parts.html#catalogue">EXPLORE →</a></div>
+<div class="card"><div class="symbol">◐</div><h3>Braking System</h3><p>Brake pads, discs, calipers and master cylinders.</p><a href="parts.html#catalogue">EXPLORE →</a></div>
+<div class="card"><div class="symbol">✦</div><h3>Automotive Lighting</h3><p>Headlights, tail lights, fog lamps and LED systems.</p><a href="parts.html#catalogue">EXPLORE →</a></div>
+<div class="card"><div class="symbol">▣</div><h3>Body Parts</h3><p>Bumpers, mirrors, doors, fenders and body panels.</p><a href="parts.html#catalogue">EXPLORE →</a></div>
+<div class="card"><div class="symbol">⚡</div><h3>Electrical & Hybrid</h3><p>Sensors, alternators, starters and selected hybrid parts.</p><a href="parts.html#catalogue">EXPLORE →</a></div>
+</div></section>
+<section class="products" id="products"><h2 class="section-title">FEATURED <span>ENQUIRIES</span></h2><p class="intro">Add an item to your enquiry cart, then send the list to our team on WhatsApp. Items are requests, not confirmed stock.</p><div class="grid" id="product-list">
+<div class="product"><h3>Toyota Complete Engines</h3><p>Engine code and chassis-based sourcing enquiries.</p><button onclick="addCart('Toyota Complete Engine')">ADD TO ENQUIRY CART</button></div>
+<div class="product"><h3>Automatic Gearboxes</h3><p>Automatic transmission and gearbox sourcing.</p><button onclick="addCart('Automatic Gearbox')">ADD TO ENQUIRY CART</button></div>
+<div class="product"><h3>Engine Components</h3><p>Internal engine parts and replacement components.</p><button onclick="addCart('Engine Components')">ADD TO ENQUIRY CART</button></div>
+<div class="product"><h3>Automotive Lighting</h3><p>Headlights, tail lights and lighting modules.</p><button onclick="addCart('Automotive Lighting')">ADD TO ENQUIRY CART</button></div>
 </div>
-</section>
-
-<section class="products" id="products">
-<h2 class="section-title">FEATURED <span>PRODUCTS</span></h2>
-<div class="grid" id="product-list">
-<div class="product"><h3>Toyota Complete Engines</h3><p>Quality sourced engine assemblies.</p><button onclick="addCart()">Add to Cart</button></div>
-<div class="product"><h3>Automatic Gearboxes</h3><p>Transmission solutions for multiple models.</p><button onclick="addCart()">Add to Cart</button></div>
-<div class="product"><h3>Engine Components</h3><p>Essential engine replacement parts.</p><button onclick="addCart()">Add to Cart</button></div>
-<div class="product"><h3>Automotive Lighting</h3><p>Premium lighting components.</p><button onclick="addCart()">Add to Cart</button></div>
-</div>
-</section>
-
-<section class="about" id="about">
-<h2>ABOUT SPARE FORGE</h2>
-<p>Your trusted automotive spare parts sourcing partner. We specialise in Ex-Japan automotive components, serving garages, mechanics, dealers and vehicle owners with a focus on quality and reliability.</p>
-</section>
-
-<section id="contact">
-<h2 class="section-title">CONNECT WITH <span>SPARE FORGE</span></h2>
-<div class="card">
-<h3>Looking for a specific spare part?</h3>
-<p>Send us your vehicle model, engine code or part number.</p>
-<a class="btn" href="https://wa.me/254112752649">SEND WHATSAPP ENQUIRY</a>
-<p>WhatsApp: +254 112 752 649</p>
-</div>
-</section>
-</main>
-
-<footer>
-<strong>SPARE FORGE</strong><br>
-Premium Automotive Spare Parts<br>
-Kenya | Global Sourcing<br>
-<a href="https://wa.me/254112752649">WhatsApp Enquiries</a>
-<p>© 2026 Spare Forge. All Rights Reserved.</p>
-</footer>
-
+<div id="cart-panel"><h3>YOUR ENQUIRY CART</h3><div id="cart-items">Your enquiry cart is empty.</div><button class="btn" onclick="sendCart()">SEND CART TO WHATSAPP</button> <button class="btn secondary" onclick="clearCart()">CLEAR CART</button></div></section>
+<section class="about" id="about"><h2>ABOUT SPARE FORGE</h2><p>Your automotive spare-parts sourcing partner. We specialise in Ex-Japan automotive components, serving garages, mechanics, dealers and vehicle owners with a focus on quality, accurate fitment checks and reliable sourcing.</p></section>
+<section class="contact" id="contact"><h2 class="section-title">CONNECT WITH <span>SPARE FORGE</span></h2><div class="card"><h3>Looking for a specific spare part?</h3><p>Send your vehicle make, model, year, engine code, chassis number or part number. We will help check the correct part and sourcing options.</p><a class="btn" href="parts.html#find-part">FIND MY SPARE PART</a><a class="btn secondary" href="https://wa.me/254112752649">WHATSAPP ENQUIRY</a><p style="margin-top:14px">WhatsApp: +254 112 752 649</p></div></section></main>
+<footer><strong>SPARE FORGE</strong><br>Premium Ex-Japan Automotive Spare Parts<br>Kenya | Global Sourcing<br><a href="https://wa.me/254112752649">WhatsApp Enquiries: +254 112 752 649</a><br>© 2026 Spare Forge. All Rights Reserved.</footer>
 <script>
-let cartCount=0;
-function addCart(){
-cartCount++;
-document.getElementById('cart').textContent=cartCount;
-alert('Product added to your enquiry cart.');
-}
-function searchParts(){
-let q=document.getElementById('search').value.toLowerCase();
-document.querySelectorAll('#categories .card, #product-list .product').forEach(item=>{
-item.style.display=item.textContent.toLowerCase().includes(q)?'block':'none';
-});
-}
-</script>
-
-</body>
-</html>
+let cart=JSON.parse(localStorage.getItem('spareForgeCart')||'[]');
+function saveCart(){localStorage.setItem('spareForgeCart',JSON.stringify(cart));renderCart()}
+function addCart(name){cart.push(name);saveCart();alert(name+' added to your enquiry cart.')}
+function removeCart(i){cart.splice(i,1);saveCart()}
+function clearCart(){cart=[];saveCart()}
+function renderCart(){document.getElementById('cart-count').textContent=cart.length;const box=document.getElementById('cart-items');if(!cart.length){box.textContent='Your enquiry cart is empty.';return}box.innerHTML=cart.map((name,i)=>'<div class="cart-row"><span>'+name.replace(/[&<>"]/g,'')+'</span><button class="remove" onclick="removeCart('+i+')">Remove</button></div>').join('')}
+function sendCart(){if(!cart.length){alert('Add an item to your enquiry cart first.');return}const msg='Hello Spare Forge, please help me with these spare-part enquiries:%0A%0A'+cart.map((x,i)=>(i+1)+'. '+encodeURIComponent(x)).join('%0A')+'%0A%0AI can provide my vehicle details for fitment confirmation.';window.location.href='https://wa.me/254112752649?text='+msg}
+function searchParts(){const q=document.getElementById('search').value.toLowerCase().trim();document.querySelectorAll('#categories .card').forEach(c=>c.style.display=c.innerText.toLowerCase().includes(q)?'block':'none')}
+renderCart();
+</script></body></html>
