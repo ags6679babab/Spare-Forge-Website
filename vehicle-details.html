@@ -7,12 +7,13 @@
 <div class="field"><label for="component">Component</label><input id="component" required placeholder="e.g. Radiator assembly"></div>
 <div class="field"><label for="partType">Part type</label><input id="partType" required placeholder="e.g. Aluminium radiator"></div>
 <div class="field"><label for="vehicle">Vehicle make & model</label><input id="vehicle" required placeholder="e.g. Toyota Land Cruiser Prado"></div>
-</div><button class="btn" type="submit">SEND WHATSAPP ENQUIRY</button></form><p class="note">Enter or correct the category, component, part type and vehicle before sending your enquiry.</p></section></main><footer><b>SPARE FORGE</b><br>Premium Ex-Japan Automotive Spare Parts · Kenya<br><a href="https://wa.me/254112752649">WhatsApp +254 112 752 649</a></footer>
+<div class="field"><label for="engineNumber">Engine number</label><input id="engineNumber" placeholder="Enter the stamped engine serial number"></div>
+</div><button class="btn" type="submit">SEND WHATSAPP ENQUIRY</button></form><p class="note">Enter or correct the category, component, part type and vehicle. Add the engine number if available.</p></section></main><footer><b>SPARE FORGE</b><br>Premium Ex-Japan Automotive Spare Parts · Kenya<br><a href="https://wa.me/254112752649">WhatsApp +254 112 752 649</a></footer>
 <script>
 const p=new URLSearchParams(location.search),v=k=>p.get(k)||'';
 document.getElementById('category').value=v('group');
 document.getElementById('component').value=v('component');
 document.getElementById('partType').value=v('type');
 document.getElementById('vehicle').value=[v('make'),v('model')].filter(Boolean).join(' ');
-function sendRequest(e){e.preventDefault();const rows=[['Category','category'],['Component','component'],['Part type','partType'],['Vehicle make and model','vehicle']];let msg='Hello Spare Forge, please help me with this spare part enquiry:\\n'+rows.map(([label,id])=>label+': '+document.getElementById(id).value.trim()).join('\\n');location.href='https://wa.me/254112752649?text='+encodeURIComponent(msg)}
+function sendRequest(e){e.preventDefault();const rows=[['Category','category'],['Component','component'],['Part type','partType'],['Vehicle make and model','vehicle'],['Engine number','engineNumber']];let msg='Hello Spare Forge, please help me with this spare part enquiry:\\n'+rows.map(([label,id])=>label+': '+document.getElementById(id).value.trim()).join('\\n');location.href='https://wa.me/254112752649?text='+encodeURIComponent(msg)}
 </script></body></html>
