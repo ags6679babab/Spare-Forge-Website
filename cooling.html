@@ -38,6 +38,18 @@ footer{text-align:center;background:#05080c;padding:27px 6%;color:var(--muted);f
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.grid .card{padding:9px}.grid .card .photo,.grid .card .part-photo{height:125px;margin:-9px -9px 9px}.grid .card h3{font-size:14px}.grid .card .btn{font-size:11px;padding:9px 5px}}
 
+
+/* EX-JAPAN pricing and customer bargaining */
+.price-panel{margin:10px 0 12px;padding:11px;border:1px solid #294e70;border-radius:8px;background:#0b1724}
+.origin-label{display:inline-block;color:#8ed0ff;border:1px solid #2478b8;border-radius:14px;padding:4px 8px;font-size:10px;font-weight:800;letter-spacing:.7px}
+.price-display{margin:9px 0;color:#f4f8ff;font-size:15px;font-weight:800}
+.price-display .was{color:#9aa8b8;text-decoration:line-through;font-size:12px;font-weight:500;margin-right:8px}
+.price-display .offer{color:#39a5ff;font-size:18px}
+.price-display .saving{display:block;color:#48d597;font-size:11px;margin-top:4px}
+.bargain-label{display:block;color:#cbd7e4;font-size:11px;font-weight:700;margin-top:9px}
+.bargain-input{display:block;width:100%;margin-top:6px;padding:10px;border-radius:6px;border:1px solid #385875;background:#07111c;color:#fff;font-size:14px}
+.bargain-button{width:100%;margin-top:8px;padding:10px 8px;border:1px solid #5abaff;border-radius:6px;background:#087ff0;color:white;font-weight:800;font-size:11px;cursor:pointer}
+
 </style>
 </head>
 <body>
@@ -46,14 +58,70 @@ footer{text-align:center;background:#05080c;padding:27px 6%;color:var(--muted);f
 <main id="catalogue"><h2>COOLING SYSTEM <span>CATALOGUE</span></h2><p class="intro">Browse the main component groups. Always confirm fitment by chassis, engine code, production year and part number.</p>
 <div class="tools"><input id="search" type="search" placeholder="Search radiator, fan, water pump..." oninput="filterCards()"><select id="type" onchange="filterCards()"><option value="">All cooling parts</option><option>Radiator</option><option>Fan</option><option>Pump</option><option>Thermostat</option><option>Intercooler</option><option>Hoses</option></select></div>
 <div class="grid" id="cards">
-<article class="card" data-type="Radiator" data-search="radiator engine coolant heat exchanger upper lower tank"><div class="part-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Automobile_radiator.jpg" alt="Cooling system parts group" loading="lazy" onclick="openPhoto(this)" onerror="this.style.display='none';this.parentElement.style.background='#202b38';this.parentElement.insertAdjacentHTML('beforeend','<span style=&quot;color:#cbd5e1;display:grid;place-items:center;height:100%;font-size:13px&quot;>Image temporarily unavailable</span>')"></div><span class="tag">HEAT EXCHANGER</span><h3>Radiators</h3><p class="desc">Engine coolant radiators and radiator assemblies for vehicle-specific applications.</p><div class="specs"><strong>Check:</strong> Core dimensions, inlet/outlet positions, transmission cooler ports and mounting points</div><a class="btn" href="#request" onclick="choose('Radiator')">ENQUIRE</a></article>
-<article class="card" data-type="Fan" data-search="cooling fan radiator fan motor shroud assembly"><div class="part-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Radiator_fans_installed.jpg" alt="Radiator fan and water pump" loading="lazy" onclick="openPhoto(this)" onerror="this.alt='Photo unavailable'"></div><span class="tag">AIRFLOW</span><h3>Cooling Fans & Shrouds</h3><p class="desc">Electric fan motors, fan blades, shrouds and complete cooling fan assemblies.</p><div class="specs"><strong>Check:</strong> Fan diameter, connector, number of speeds and shroud shape</div><a class="btn" href="#request" onclick="choose('Cooling fan / shroud')">ENQUIRE</a></article>
-<article class="card" data-type="Pump" data-search="water pump coolant pump engine pump gasket"><div class="part-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pompa_wody2.jpg" alt="Thermal management components" loading="lazy" onclick="openPhoto(this)" onerror="this.alt='Photo unavailable'"></div><span class="tag">COOLANT CIRCULATION</span><h3>Water Pumps</h3><p class="desc">Mechanical and application-specific coolant pumps and related fittings.</p><div class="specs"><strong>Check:</strong> Engine code, pulley design, bolt pattern and gasket configuration</div><a class="btn" href="#request" onclick="choose('Water pump')">ENQUIRE</a></article>
-<article class="card" data-type="Thermostat" data-search="thermostat housing coolant temperature valve"><div class="part-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Radiatore.jpg" alt="Heavy duty cooling components" loading="lazy" onclick="openPhoto(this)" onerror="this.alt='Photo unavailable'"></div><span class="tag">TEMPERATURE CONTROL</span><h3>Thermostats & Housings</h3><p class="desc">Thermostat valves, housings and coolant temperature-control components.</p><div class="specs"><strong>Check:</strong> Opening temperature, housing shape, sensor ports and engine application</div><a class="btn" href="#request" onclick="choose('Thermostat / housing')">ENQUIRE</a></article>
-<article class="card" data-type="Intercooler" data-search="intercooler charge air cooler turbo pipe"><div class="part-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/RADIATOR_FAN.jpg" alt="Radiator and fan assembly" loading="lazy" onclick="openPhoto(this)" onerror="this.alt='Photo unavailable'"></div><span class="tag">INDUCTION COOLING</span><h3>Intercoolers</h3><p class="desc">Charge-air coolers and associated turbocharger cooling pipework.</p><div class="specs"><strong>Check:</strong> Core dimensions, pipe diameter, inlet/outlet position and mounting</div><a class="btn" href="#request" onclick="choose('Intercooler')">ENQUIRE</a></article>
-<article class="card" data-type="Hoses" data-search="coolant hose radiator hose heater hose bypass pipe"><div class="part-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Radiatori_auto_e_climatizzatore.jpg" alt="Cooling system components" loading="lazy" onclick="openPhoto(this)" onerror="this.alt='Photo unavailable'"></div><span class="tag">COOLANT ROUTING</span><h3>Coolant Hoses & Pipes</h3><p class="desc">Radiator hoses, heater hoses, bypass pipes and coolant connections.</p><div class="specs"><strong>Check:</strong> Hose routing, diameter, bends, material and connection type</div><a class="btn" href="#request" onclick="choose('Coolant hoses / pipes')">ENQUIRE</a></article>
-<article class="card" data-type="Radiator" data-search="expansion tank overflow reservoir coolant bottle cap"><div class="part-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tappo_pressurizzato_per_radiatore.jpg" alt="Radiator fan thermostat and water pump" loading="lazy" onclick="openPhoto(this)" onerror="this.alt='Photo unavailable'"></div><span class="tag">COOLANT STORAGE</span><h3>Expansion Tanks & Caps</h3><p class="desc">Coolant reservoirs, overflow bottles, radiator caps and pressure caps.</p><div class="specs"><strong>Check:</strong> Tank shape, hose ports, cap pressure rating and sensor fitment</div><a class="btn" href="#request" onclick="choose('Expansion tank / radiator cap')">ENQUIRE</a></article>
-<article class="card" data-type="Radiator" data-search="oil cooler engine oil cooler automatic transmission cooler"><div class="part-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Radiator.jpg" alt="Engine cooling parts collection" loading="lazy" onclick="openPhoto(this)" onerror="this.alt='Photo unavailable'"></div><span class="tag">AUXILIARY COOLING</span><h3>Oil & Transmission Coolers</h3><p class="desc">Engine oil coolers and transmission fluid cooler assemblies.</p><div class="specs"><strong>Check:</strong> Cooler type, hose/pipe connections, dimensions and mounting points</div><a class="btn" href="#request" onclick="choose('Oil / transmission cooler')">ENQUIRE</a></article>
+<article class="card" data-type="Radiator" data-search="radiator engine coolant heat exchanger upper lower tank"><div class="part-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Automobile_radiator.jpg" alt="Cooling system parts group" loading="lazy" onclick="openPhoto(this)" onerror="this.style.display='none';this.parentElement.style.background='#202b38';this.parentElement.insertAdjacentHTML('beforeend','<span style=&quot;color:#cbd5e1;display:grid;place-items:center;height:100%;font-size:13px&quot;>Image temporarily unavailable</span>')"></div><span class="tag">HEAT EXCHANGER</span><h3>Radiators</h3><div class="price-panel" data-was-price="" data-offer-price="">
+ <span class="origin-label">EX-JAPAN SPARE PARTS</span>
+ <div class="price-display">Price on Request</div>
+ <label class="bargain-label">Your offer / Bargain price (KSh)
+ <input class="bargain-input" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter your offer">
+ </label>
+ <button class="bargain-button" type="button" onclick="sendBargain(this)">SUBMIT YOUR OFFER</button>
+ </div><p class="desc">Engine coolant radiators and radiator assemblies for vehicle-specific applications.</p><div class="specs"><strong>Check:</strong> Core dimensions, inlet/outlet positions, transmission cooler ports and mounting points</div><a class="btn" href="#request" onclick="choose('Radiator')">ENQUIRE</a></article>
+<article class="card" data-type="Fan" data-search="cooling fan radiator fan motor shroud assembly"><div class="part-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Radiator_fans_installed.jpg" alt="Radiator fan and water pump" loading="lazy" onclick="openPhoto(this)" onerror="this.alt='Photo unavailable'"></div><span class="tag">AIRFLOW</span><h3>Cooling Fans & Shrouds</h3><div class="price-panel" data-was-price="" data-offer-price="">
+ <span class="origin-label">EX-JAPAN SPARE PARTS</span>
+ <div class="price-display">Price on Request</div>
+ <label class="bargain-label">Your offer / Bargain price (KSh)
+ <input class="bargain-input" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter your offer">
+ </label>
+ <button class="bargain-button" type="button" onclick="sendBargain(this)">SUBMIT YOUR OFFER</button>
+ </div><p class="desc">Electric fan motors, fan blades, shrouds and complete cooling fan assemblies.</p><div class="specs"><strong>Check:</strong> Fan diameter, connector, number of speeds and shroud shape</div><a class="btn" href="#request" onclick="choose('Cooling fan / shroud')">ENQUIRE</a></article>
+<article class="card" data-type="Pump" data-search="water pump coolant pump engine pump gasket"><div class="part-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pompa_wody2.jpg" alt="Thermal management components" loading="lazy" onclick="openPhoto(this)" onerror="this.alt='Photo unavailable'"></div><span class="tag">COOLANT CIRCULATION</span><h3>Water Pumps</h3><div class="price-panel" data-was-price="" data-offer-price="">
+ <span class="origin-label">EX-JAPAN SPARE PARTS</span>
+ <div class="price-display">Price on Request</div>
+ <label class="bargain-label">Your offer / Bargain price (KSh)
+ <input class="bargain-input" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter your offer">
+ </label>
+ <button class="bargain-button" type="button" onclick="sendBargain(this)">SUBMIT YOUR OFFER</button>
+ </div><p class="desc">Mechanical and application-specific coolant pumps and related fittings.</p><div class="specs"><strong>Check:</strong> Engine code, pulley design, bolt pattern and gasket configuration</div><a class="btn" href="#request" onclick="choose('Water pump')">ENQUIRE</a></article>
+<article class="card" data-type="Thermostat" data-search="thermostat housing coolant temperature valve"><div class="part-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Radiatore.jpg" alt="Heavy duty cooling components" loading="lazy" onclick="openPhoto(this)" onerror="this.alt='Photo unavailable'"></div><span class="tag">TEMPERATURE CONTROL</span><h3>Thermostats & Housings</h3><div class="price-panel" data-was-price="" data-offer-price="">
+ <span class="origin-label">EX-JAPAN SPARE PARTS</span>
+ <div class="price-display">Price on Request</div>
+ <label class="bargain-label">Your offer / Bargain price (KSh)
+ <input class="bargain-input" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter your offer">
+ </label>
+ <button class="bargain-button" type="button" onclick="sendBargain(this)">SUBMIT YOUR OFFER</button>
+ </div><p class="desc">Thermostat valves, housings and coolant temperature-control components.</p><div class="specs"><strong>Check:</strong> Opening temperature, housing shape, sensor ports and engine application</div><a class="btn" href="#request" onclick="choose('Thermostat / housing')">ENQUIRE</a></article>
+<article class="card" data-type="Intercooler" data-search="intercooler charge air cooler turbo pipe"><div class="part-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/RADIATOR_FAN.jpg" alt="Radiator and fan assembly" loading="lazy" onclick="openPhoto(this)" onerror="this.alt='Photo unavailable'"></div><span class="tag">INDUCTION COOLING</span><h3>Intercoolers</h3><div class="price-panel" data-was-price="" data-offer-price="">
+ <span class="origin-label">EX-JAPAN SPARE PARTS</span>
+ <div class="price-display">Price on Request</div>
+ <label class="bargain-label">Your offer / Bargain price (KSh)
+ <input class="bargain-input" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter your offer">
+ </label>
+ <button class="bargain-button" type="button" onclick="sendBargain(this)">SUBMIT YOUR OFFER</button>
+ </div><p class="desc">Charge-air coolers and associated turbocharger cooling pipework.</p><div class="specs"><strong>Check:</strong> Core dimensions, pipe diameter, inlet/outlet position and mounting</div><a class="btn" href="#request" onclick="choose('Intercooler')">ENQUIRE</a></article>
+<article class="card" data-type="Hoses" data-search="coolant hose radiator hose heater hose bypass pipe"><div class="part-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Radiatori_auto_e_climatizzatore.jpg" alt="Cooling system components" loading="lazy" onclick="openPhoto(this)" onerror="this.alt='Photo unavailable'"></div><span class="tag">COOLANT ROUTING</span><h3>Coolant Hoses & Pipes</h3><div class="price-panel" data-was-price="" data-offer-price="">
+ <span class="origin-label">EX-JAPAN SPARE PARTS</span>
+ <div class="price-display">Price on Request</div>
+ <label class="bargain-label">Your offer / Bargain price (KSh)
+ <input class="bargain-input" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter your offer">
+ </label>
+ <button class="bargain-button" type="button" onclick="sendBargain(this)">SUBMIT YOUR OFFER</button>
+ </div><p class="desc">Radiator hoses, heater hoses, bypass pipes and coolant connections.</p><div class="specs"><strong>Check:</strong> Hose routing, diameter, bends, material and connection type</div><a class="btn" href="#request" onclick="choose('Coolant hoses / pipes')">ENQUIRE</a></article>
+<article class="card" data-type="Radiator" data-search="expansion tank overflow reservoir coolant bottle cap"><div class="part-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tappo_pressurizzato_per_radiatore.jpg" alt="Radiator fan thermostat and water pump" loading="lazy" onclick="openPhoto(this)" onerror="this.alt='Photo unavailable'"></div><span class="tag">COOLANT STORAGE</span><h3>Expansion Tanks & Caps</h3><div class="price-panel" data-was-price="" data-offer-price="">
+ <span class="origin-label">EX-JAPAN SPARE PARTS</span>
+ <div class="price-display">Price on Request</div>
+ <label class="bargain-label">Your offer / Bargain price (KSh)
+ <input class="bargain-input" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter your offer">
+ </label>
+ <button class="bargain-button" type="button" onclick="sendBargain(this)">SUBMIT YOUR OFFER</button>
+ </div><p class="desc">Coolant reservoirs, overflow bottles, radiator caps and pressure caps.</p><div class="specs"><strong>Check:</strong> Tank shape, hose ports, cap pressure rating and sensor fitment</div><a class="btn" href="#request" onclick="choose('Expansion tank / radiator cap')">ENQUIRE</a></article>
+<article class="card" data-type="Radiator" data-search="oil cooler engine oil cooler automatic transmission cooler"><div class="part-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Radiator.jpg" alt="Engine cooling parts collection" loading="lazy" onclick="openPhoto(this)" onerror="this.alt='Photo unavailable'"></div><span class="tag">AUXILIARY COOLING</span><h3>Oil & Transmission Coolers</h3><div class="price-panel" data-was-price="" data-offer-price="">
+ <span class="origin-label">EX-JAPAN SPARE PARTS</span>
+ <div class="price-display">Price on Request</div>
+ <label class="bargain-label">Your offer / Bargain price (KSh)
+ <input class="bargain-input" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter your offer">
+ </label>
+ <button class="bargain-button" type="button" onclick="sendBargain(this)">SUBMIT YOUR OFFER</button>
+ </div><p class="desc">Engine oil coolers and transmission fluid cooler assemblies.</p><div class="specs"><strong>Check:</strong> Cooler type, hose/pipe connections, dimensions and mounting points</div><a class="btn" href="#request" onclick="choose('Oil / transmission cooler')">ENQUIRE</a></article>
 </div>
 <div class="note"><strong style="color:#fff">FITMENT NOTICE</strong><br>Cooling components can differ by engine, chassis, production year, market, transmission and equipment level. Send the chassis/frame number and any part number or label details for verification. Catalogue listings do not confirm current stock.</div>
 <div class="note"><strong style="color:#fff">IMAGE CREDITS</strong><br>Some catalogue reference photographs are sourced from Wikimedia Commons. Radiator and cooling-fan images: Bill Wrigley (public domain) and simonov (CC BY-SA 2.0); water pump: Maly LOLek (CC BY-SA 3.0); other images remain subject to their individual Commons licences. These are illustrative reference photos, not confirmation of the exact stock item.</div>
@@ -75,5 +143,22 @@ footer{text-align:center;background:#05080c;padding:27px 6%;color:var(--muted);f
 function openPhoto(img){document.getElementById('largePhoto').src=img.src;document.getElementById('largePhoto').alt=img.alt;document.getElementById('photoViewer').classList.add('open')}function closePhoto(){document.getElementById('photoViewer').classList.remove('open');document.getElementById('largePhoto').src=''}function filterCards(){const q=document.getElementById('search').value.toLowerCase().trim(),t=document.getElementById('type').value;document.querySelectorAll('#cards .card').forEach(c=>{c.style.display=(!q||(c.innerText+' '+c.dataset.search).toLowerCase().includes(q))&&(!t||c.dataset.type===t)?'block':'none'})}
 function choose(v){document.getElementById('part').value=v}
 function sendRequest(e){e.preventDefault();const fields=[['Cooling part','part'],['Vehicle make','make'],['Vehicle model','model'],['Production year','year'],['Engine code','engine'],['Chassis / frame','chassis'],['OEM / part number','partno'],['Quantity','quantity'],['Additional details','details']];let msg='Hello Spare Forge, I need a cooling system part.';fields.forEach(([label,id])=>{const v=document.getElementById(id).value.trim();if(v)msg+='\n'+label+': '+v});window.location.href='https://wa.me/254112752649?text='+encodeURIComponent(msg)}
+</script>
+
+<script>
+/* OWNER PRICE EDITING: enter amounts in KSh in data-was-price and data-offer-price on each product's .price-panel. Leave blank for Price on Request. */
+document.querySelectorAll('.price-panel').forEach(panel=>{
+ const was=Number(panel.dataset.wasPrice), offer=Number(panel.dataset.offerPrice), display=panel.querySelector('.price-display');
+ if(was>0&&offer>0&&offer<was){
+  const saving=was-offer, percent=Math.round(saving/was*100);
+  display.innerHTML='<span class="was">KSh '+was.toLocaleString('en-KE')+'</span><span class="offer">KSh '+offer.toLocaleString('en-KE')+'</span><span class="saving">SAVE KSh '+saving.toLocaleString('en-KE')+' · '+percent+'% OFF</span>';
+ }else if(offer>0){display.innerHTML='<span class="offer">KSh '+offer.toLocaleString('en-KE')+'</span>';}
+});
+function sendBargain(button){
+ const panel=button.closest('.price-panel'), card=button.closest('.card'), input=panel.querySelector('.bargain-input'), part=card?.querySelector('h3')?.innerText||'Spare part', offer=input.value.trim();
+ if(!offer||Number(offer)<=0){input.focus();alert('Please enter your bargain offer in KSh.');return;}
+ const msg='Hello Spare Forge, I am interested in '+part+' (EX-Japan spare part). My offer is KSh '+Number(offer).toLocaleString('en-KE')+'. Please let me know if you can accept or negotiate.';
+ window.open('https://wa.me/254112752649?text='+encodeURIComponent(msg),'_blank');
+}
 </script>
 </body></html>
