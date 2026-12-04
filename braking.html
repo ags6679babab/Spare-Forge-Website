@@ -32,20 +32,88 @@ footer{text-align:center;padding:28px 6%;background:#04070b;border-top:1px solid
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.grid .card{padding:9px}.grid .card .photo,.grid .card .part-photo{height:125px;margin:-9px -9px 9px}.grid .card h3{font-size:14px}.grid .card .btn{font-size:11px;padding:9px 5px}}
 
+
+/* EX-JAPAN pricing and customer bargaining */
+.price-panel{margin:10px 0 12px;padding:11px;border:1px solid #294e70;border-radius:8px;background:#0b1724}
+.origin-label{display:inline-block;color:#8ed0ff;border:1px solid #2478b8;border-radius:14px;padding:4px 8px;font-size:10px;font-weight:800;letter-spacing:.7px}
+.price-display{margin:9px 0;color:#f4f8ff;font-size:15px;font-weight:800}
+.price-display .was{color:#9aa8b8;text-decoration:line-through;font-size:12px;font-weight:500;margin-right:8px}
+.price-display .offer{color:#39a5ff;font-size:18px}
+.price-display .saving{display:block;color:#48d597;font-size:11px;margin-top:4px}
+.bargain-label{display:block;color:#cbd7e4;font-size:11px;font-weight:700;margin-top:9px}
+.bargain-input{display:block;width:100%;margin-top:6px;padding:10px;border-radius:6px;border:1px solid #385875;background:#07111c;color:#fff;font-size:14px}
+.bargain-button{width:100%;margin-top:8px;padding:10px 8px;border:1px solid #5abaff;border-radius:6px;background:#087ff0;color:white;font-weight:800;font-size:11px;cursor:pointer}
+
 </style></head><body>
 <header><a class="logo" href="index.html">SPARE<span> FORGE</span></a><nav><a href="index.html">HOME</a><a href="engines.html">ENGINES</a><a href="gearboxes.html">GEARBOXES</a><a href="cooling.html">COOLING</a><a href="suspension.html">SUSPENSION</a><a href="parts.html">ALL PARTS</a><a href="https://wa.me/254112752649">WHATSAPP</a></nav></header>
 <section class="hero"><div class="kicker">SPARE FORGE / EX-JAPAN SOURCING / KENYA</div><h1>STOP WITH<br><span>CONFIDENCE.</span></h1><p>Explore braking components sourced for passenger vehicles, SUVs, pickups and commercial applications. We check the vehicle identification and component references before confirming fitment or availability.</p><div class="actions"><a class="btn" href="#catalogue">EXPLORE BRAKE PARTS</a><a class="btn alt" href="#request">REQUEST A COMPONENT</a></div></section>
 <main id="catalogue"><div class="section-head"><div><h2>BRAKING <span>COMPONENTS</span></h2><p>Search the catalogue by component. Use the exact OEM reference or chassis number whenever possible.</p></div></div>
 <div class="filters"><input id="search" type="search" placeholder="Search pads, rotors, calipers, ABS..." oninput="filterCards()"><select id="type" onchange="filterCards()"><option value="">All components</option><option>Friction</option><option>Disc</option><option>Hydraulic</option><option>Electronic</option><option>Drum</option></select></div>
 <div class="grid" id="cards">
-<article class="card" data-type="Friction" data-search="brake pads front rear ceramic semi metallic wear sensor"><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Automobile_brake_pad.jpg" alt="Automobile brake pad reference" loading="lazy" onclick="openPhoto(this)" onerror="imageFallback(this)"><div class="photo-error">Brake pad reference image unavailable</div></div><div class="card-body"><span class="tag">FRICTION CONTROL</span><h3>Brake Pads</h3><p class="desc">Front and rear pad sets for disc-brake systems.</p><div class="check"><b>FITMENT CHECK:</b> Axle, pad profile, backing plate, wear sensor and caliper code</div><a class="btn" href="#request" onclick="choosePart('Brake pads')">ENQUIRE ABOUT PADS</a></div></article>
-<article class="card" data-type="Disc" data-search="brake discs rotors solid ventilated drilled slotted"><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Disc_brakes.jpg" alt="Automotive disc brake rotor" loading="lazy" onclick="openPhoto(this)" onerror="imageFallback(this)"><div class="photo-error">Brake disc reference image unavailable</div></div><div class="card-body"><span class="tag">ROTATING COMPONENTS</span><h3>Brake Discs & Rotors</h3><p class="desc">Solid and ventilated rotors for front and rear axle applications.</p><div class="check"><b>FITMENT CHECK:</b> Diameter, thickness, height, centre bore and bolt pattern</div><a class="btn" href="#request" onclick="choosePart('Brake discs / rotors')">ENQUIRE ABOUT ROTORS</a></div></article>
-<article class="card" data-type="Hydraulic" data-search="brake calipers piston sliding fixed front rear left right"><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Brake_calipers.jpg" alt="Automotive brake calipers" loading="lazy" onclick="openPhoto(this)" onerror="imageFallback(this)"><div class="photo-error">Caliper reference image unavailable</div></div><div class="card-body"><span class="tag">HYDRAULIC CLAMPING</span><h3>Brake Calipers</h3><p class="desc">Front and rear caliper assemblies, brackets and fittings.</p><div class="check"><b>FITMENT CHECK:</b> Piston count, mounting spacing, side and hose connection</div><a class="btn" href="#request" onclick="choosePart('Brake caliper')">ENQUIRE ABOUT CALIPERS</a></div></article>
-<article class="card" data-type="Hydraulic" data-search="master cylinder brake fluid reservoir hydraulic"><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Master_Cylinder_Reservoir_(with_particle_accumulation).jpg" alt="Brake master cylinder reservoir" loading="lazy" onclick="openPhoto(this)" onerror="imageFallback(this)"><div class="photo-error">Master cylinder reference image unavailable</div></div><div class="card-body"><span class="tag">HYDRAULIC PRESSURE</span><h3>Master Cylinders</h3><p class="desc">Brake master cylinder assemblies and fluid reservoir components.</p><div class="check"><b>FITMENT CHECK:</b> Bore size, port layout, reservoir and ABS configuration</div><a class="btn" href="#request" onclick="choosePart('Brake master cylinder')">ENQUIRE ABOUT CYLINDERS</a></div></article>
-<article class="card" data-type="Electronic" data-search="abs pump module actuator hydraulic control unit ecu"><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/ABS_module_April,_2018.jpg" alt="ABS hydraulic control module" loading="lazy" onclick="openPhoto(this)" onerror="imageFallback(this)"><div class="photo-error">ABS module reference image unavailable</div></div><div class="card-body"><span class="tag">ELECTRONIC BRAKING</span><h3>ABS Pumps & Modules</h3><p class="desc">ABS hydraulic control units, electronic modules and actuators.</p><div class="check"><b>FITMENT CHECK:</b> OEM number, connector, module coding and vehicle system</div><a class="btn" href="#request" onclick="choosePart('ABS pump / module')">ENQUIRE ABOUT ABS</a></div></article>
-<article class="card" data-type="Drum" data-search="brake shoes drums wheel cylinders drum brake"><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Brake_shoe.jpg" alt="Automotive brake shoe" loading="lazy" onclick="openPhoto(this)" onerror="imageFallback(this)"><div class="photo-error">Brake shoe reference image unavailable</div></div><div class="card-body"><span class="tag">DRUM BRAKE SYSTEMS</span><h3>Brake Shoes & Drums</h3><p class="desc">Brake shoe sets, drums and related wheel-cylinder parts.</p><div class="check"><b>FITMENT CHECK:</b> Drum diameter, shoe width, spring layout and axle</div><a class="btn" href="#request" onclick="choosePart('Brake shoes / drums')">ENQUIRE ABOUT DRUMS</a></div></article>
+<article class="card" data-type="Friction" data-search="brake pads front rear ceramic semi metallic wear sensor"><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Automobile_brake_pad.jpg" alt="Automobile brake pad reference" loading="lazy" onclick="openPhoto(this)" onerror="imageFallback(this)"><div class="photo-error">Brake pad reference image unavailable</div></div><div class="card-body"><span class="tag">FRICTION CONTROL</span><h3>Brake Pads</h3><div class="price-panel" data-was-price="" data-offer-price="">
+ <span class="origin-label">EX-JAPAN SPARE PARTS</span>
+ <div class="price-display">Price on Request</div>
+ <label class="bargain-label">Your offer / Bargain price (KSh)
+ <input class="bargain-input" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter your offer">
+ </label>
+ <button class="bargain-button" type="button" onclick="sendBargain(this)">SUBMIT YOUR OFFER</button>
+ </div><p class="desc">Front and rear pad sets for disc-brake systems.</p><div class="check"><b>FITMENT CHECK:</b> Axle, pad profile, backing plate, wear sensor and caliper code</div><a class="btn" href="#request" onclick="choosePart('Brake pads')">ENQUIRE ABOUT PADS</a></div></article>
+<article class="card" data-type="Disc" data-search="brake discs rotors solid ventilated drilled slotted"><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Disc_brakes.jpg" alt="Automotive disc brake rotor" loading="lazy" onclick="openPhoto(this)" onerror="imageFallback(this)"><div class="photo-error">Brake disc reference image unavailable</div></div><div class="card-body"><span class="tag">ROTATING COMPONENTS</span><h3>Brake Discs & Rotors</h3><div class="price-panel" data-was-price="" data-offer-price="">
+ <span class="origin-label">EX-JAPAN SPARE PARTS</span>
+ <div class="price-display">Price on Request</div>
+ <label class="bargain-label">Your offer / Bargain price (KSh)
+ <input class="bargain-input" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter your offer">
+ </label>
+ <button class="bargain-button" type="button" onclick="sendBargain(this)">SUBMIT YOUR OFFER</button>
+ </div><p class="desc">Solid and ventilated rotors for front and rear axle applications.</p><div class="check"><b>FITMENT CHECK:</b> Diameter, thickness, height, centre bore and bolt pattern</div><a class="btn" href="#request" onclick="choosePart('Brake discs / rotors')">ENQUIRE ABOUT ROTORS</a></div></article>
+<article class="card" data-type="Hydraulic" data-search="brake calipers piston sliding fixed front rear left right"><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Brake_calipers.jpg" alt="Automotive brake calipers" loading="lazy" onclick="openPhoto(this)" onerror="imageFallback(this)"><div class="photo-error">Caliper reference image unavailable</div></div><div class="card-body"><span class="tag">HYDRAULIC CLAMPING</span><h3>Brake Calipers</h3><div class="price-panel" data-was-price="" data-offer-price="">
+ <span class="origin-label">EX-JAPAN SPARE PARTS</span>
+ <div class="price-display">Price on Request</div>
+ <label class="bargain-label">Your offer / Bargain price (KSh)
+ <input class="bargain-input" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter your offer">
+ </label>
+ <button class="bargain-button" type="button" onclick="sendBargain(this)">SUBMIT YOUR OFFER</button>
+ </div><p class="desc">Front and rear caliper assemblies, brackets and fittings.</p><div class="check"><b>FITMENT CHECK:</b> Piston count, mounting spacing, side and hose connection</div><a class="btn" href="#request" onclick="choosePart('Brake caliper')">ENQUIRE ABOUT CALIPERS</a></div></article>
+<article class="card" data-type="Hydraulic" data-search="master cylinder brake fluid reservoir hydraulic"><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Master_Cylinder_Reservoir_(with_particle_accumulation).jpg" alt="Brake master cylinder reservoir" loading="lazy" onclick="openPhoto(this)" onerror="imageFallback(this)"><div class="photo-error">Master cylinder reference image unavailable</div></div><div class="card-body"><span class="tag">HYDRAULIC PRESSURE</span><h3>Master Cylinders</h3><div class="price-panel" data-was-price="" data-offer-price="">
+ <span class="origin-label">EX-JAPAN SPARE PARTS</span>
+ <div class="price-display">Price on Request</div>
+ <label class="bargain-label">Your offer / Bargain price (KSh)
+ <input class="bargain-input" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter your offer">
+ </label>
+ <button class="bargain-button" type="button" onclick="sendBargain(this)">SUBMIT YOUR OFFER</button>
+ </div><p class="desc">Brake master cylinder assemblies and fluid reservoir components.</p><div class="check"><b>FITMENT CHECK:</b> Bore size, port layout, reservoir and ABS configuration</div><a class="btn" href="#request" onclick="choosePart('Brake master cylinder')">ENQUIRE ABOUT CYLINDERS</a></div></article>
+<article class="card" data-type="Electronic" data-search="abs pump module actuator hydraulic control unit ecu"><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/ABS_module_April,_2018.jpg" alt="ABS hydraulic control module" loading="lazy" onclick="openPhoto(this)" onerror="imageFallback(this)"><div class="photo-error">ABS module reference image unavailable</div></div><div class="card-body"><span class="tag">ELECTRONIC BRAKING</span><h3>ABS Pumps & Modules</h3><div class="price-panel" data-was-price="" data-offer-price="">
+ <span class="origin-label">EX-JAPAN SPARE PARTS</span>
+ <div class="price-display">Price on Request</div>
+ <label class="bargain-label">Your offer / Bargain price (KSh)
+ <input class="bargain-input" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter your offer">
+ </label>
+ <button class="bargain-button" type="button" onclick="sendBargain(this)">SUBMIT YOUR OFFER</button>
+ </div><p class="desc">ABS hydraulic control units, electronic modules and actuators.</p><div class="check"><b>FITMENT CHECK:</b> OEM number, connector, module coding and vehicle system</div><a class="btn" href="#request" onclick="choosePart('ABS pump / module')">ENQUIRE ABOUT ABS</a></div></article>
+<article class="card" data-type="Drum" data-search="brake shoes drums wheel cylinders drum brake"><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Brake_shoe.jpg" alt="Automotive brake shoe" loading="lazy" onclick="openPhoto(this)" onerror="imageFallback(this)"><div class="photo-error">Brake shoe reference image unavailable</div></div><div class="card-body"><span class="tag">DRUM BRAKE SYSTEMS</span><h3>Brake Shoes & Drums</h3><div class="price-panel" data-was-price="" data-offer-price="">
+ <span class="origin-label">EX-JAPAN SPARE PARTS</span>
+ <div class="price-display">Price on Request</div>
+ <label class="bargain-label">Your offer / Bargain price (KSh)
+ <input class="bargain-input" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter your offer">
+ </label>
+ <button class="bargain-button" type="button" onclick="sendBargain(this)">SUBMIT YOUR OFFER</button>
+ </div><p class="desc">Brake shoe sets, drums and related wheel-cylinder parts.</p><div class="check"><b>FITMENT CHECK:</b> Drum diameter, shoe width, spring layout and axle</div><a class="btn" href="#request" onclick="choosePart('Brake shoes / drums')">ENQUIRE ABOUT DRUMS</a></div></article>
 </div>
-<div class="info"><article><h3>FITMENT BEFORE ORDERING</h3><p>Brake parts can vary by trim, engine, axle, production date and market. Send the chassis/frame number and any OEM reference so the correct specification can be checked.</p></article><article><h3>IMPORTANT SAFETY NOTE</h3><p>Braking components are safety-critical. Catalogue photos are illustrative references, not confirmation of stock, condition or compatibility. Have installation and inspection performed by a qualified technician.</p></article></div>
+<div class="info"><article><h3>FITMENT BEFORE ORDERING</h3><div class="price-panel" data-was-price="" data-offer-price="">
+ <span class="origin-label">EX-JAPAN SPARE PARTS</span>
+ <div class="price-display">Price on Request</div>
+ <label class="bargain-label">Your offer / Bargain price (KSh)
+ <input class="bargain-input" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter your offer">
+ </label>
+ <button class="bargain-button" type="button" onclick="sendBargain(this)">SUBMIT YOUR OFFER</button>
+ </div><p>Brake parts can vary by trim, engine, axle, production date and market. Send the chassis/frame number and any OEM reference so the correct specification can be checked.</p></article><article><h3>IMPORTANT SAFETY NOTE</h3><div class="price-panel" data-was-price="" data-offer-price="">
+ <span class="origin-label">EX-JAPAN SPARE PARTS</span>
+ <div class="price-display">Price on Request</div>
+ <label class="bargain-label">Your offer / Bargain price (KSh)
+ <input class="bargain-input" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter your offer">
+ </label>
+ <button class="bargain-button" type="button" onclick="sendBargain(this)">SUBMIT YOUR OFFER</button>
+ </div><p>Braking components are safety-critical. Catalogue photos are illustrative references, not confirmation of stock, condition or compatibility. Have installation and inspection performed by a qualified technician.</p></article></div>
 <section class="request" id="request"><h2>REQUEST A <span>BRAKE PART</span></h2><p>Fill in the available details. The enquiry will open in WhatsApp for you to review and send.</p><form onsubmit="sendRequest(event)"><div class="formgrid">
 <div class="field"><label for="part">Part required *</label><input id="part" required placeholder="e.g. Front brake pads"></div><div class="field"><label for="make">Vehicle make *</label><input id="make" required placeholder="e.g. Toyota"></div>
 <div class="field"><label for="model">Vehicle model *</label><input id="model" required placeholder="e.g. Harrier"></div><div class="field"><label for="year">Production year</label><input id="year" placeholder="e.g. 2018"></div>
@@ -64,4 +132,21 @@ function sendRequest(e){e.preventDefault();const ids=['part','make','model','yea
 function openPhoto(img){if(img.complete&&img.naturalWidth){document.getElementById('lightbox-image').src=img.src;document.getElementById('lightbox').classList.add('open')}}
 function closePhoto(){document.getElementById('lightbox').classList.remove('open')}
 function imageFallback(img){img.style.display='none';const fallback=img.nextElementSibling;if(fallback)fallback.style.display='block'}
-</script></body></html>
+</script>
+<script>
+/* OWNER PRICE EDITING: enter amounts in KSh in data-was-price and data-offer-price on each product's .price-panel. Leave blank for Price on Request. */
+document.querySelectorAll('.price-panel').forEach(panel=>{
+ const was=Number(panel.dataset.wasPrice), offer=Number(panel.dataset.offerPrice), display=panel.querySelector('.price-display');
+ if(was>0&&offer>0&&offer<was){
+  const saving=was-offer, percent=Math.round(saving/was*100);
+  display.innerHTML='<span class="was">KSh '+was.toLocaleString('en-KE')+'</span><span class="offer">KSh '+offer.toLocaleString('en-KE')+'</span><span class="saving">SAVE KSh '+saving.toLocaleString('en-KE')+' · '+percent+'% OFF</span>';
+ }else if(offer>0){display.innerHTML='<span class="offer">KSh '+offer.toLocaleString('en-KE')+'</span>';}
+});
+function sendBargain(button){
+ const panel=button.closest('.price-panel'), card=button.closest('.card'), input=panel.querySelector('.bargain-input'), part=card?.querySelector('h3')?.innerText||'Spare part', offer=input.value.trim();
+ if(!offer||Number(offer)<=0){input.focus();alert('Please enter your bargain offer in KSh.');return;}
+ const msg='Hello Spare Forge, I am interested in '+part+' (EX-Japan spare part). My offer is KSh '+Number(offer).toLocaleString('en-KE')+'. Please let me know if you can accept or negotiate.';
+ window.open('https://wa.me/254112752649?text='+encodeURIComponent(msg),'_blank');
+}
+</script>
+</body></html>
