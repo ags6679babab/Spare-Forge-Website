@@ -21,20 +21,88 @@ main{padding:40px 6% 65px}.intro{color:var(--muted);line-height:1.7;font-size:13
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.grid .card{padding:9px}.grid .card .photo,.grid .card .part-photo{height:125px;margin:-9px -9px 9px}.grid .card h3{font-size:14px}.grid .card .btn{font-size:11px;padding:9px 5px}}
 
+
+/* EX-JAPAN pricing and customer bargaining */
+.price-panel{margin:10px 0 12px;padding:11px;border:1px solid #294e70;border-radius:8px;background:#0b1724}
+.origin-label{display:inline-block;color:#8ed0ff;border:1px solid #2478b8;border-radius:14px;padding:4px 8px;font-size:10px;font-weight:800;letter-spacing:.7px}
+.price-display{margin:9px 0;color:#f4f8ff;font-size:15px;font-weight:800}
+.price-display .was{color:#9aa8b8;text-decoration:line-through;font-size:12px;font-weight:500;margin-right:8px}
+.price-display .offer{color:#39a5ff;font-size:18px}
+.price-display .saving{display:block;color:#48d597;font-size:11px;margin-top:4px}
+.bargain-label{display:block;color:#cbd7e4;font-size:11px;font-weight:700;margin-top:9px}
+.bargain-input{display:block;width:100%;margin-top:6px;padding:10px;border-radius:6px;border:1px solid #385875;background:#07111c;color:#fff;font-size:14px}
+.bargain-button{width:100%;margin-top:8px;padding:10px 8px;border:1px solid #5abaff;border-radius:6px;background:#087ff0;color:white;font-weight:800;font-size:11px;cursor:pointer}
+
 </style></head><body>
 <header><a class="logo" href="index.html">SPARE<span> FORGE</span></a><nav><a href="index.html">HOME</a><a href="engines.html">ENGINES</a><a href="gearboxes.html">GEARBOXES</a><a href="cooling.html">COOLING</a><a href="suspension.html">SUSPENSION</a><a href="braking.html">BRAKING</a><a href="parts.html">ALL PARTS</a><a href="https://wa.me/254112752649">WHATSAPP</a></nav></header>
 <section class="hero"><div class="eyebrow">SPARE FORGE / EX-JAPAN SOURCING / KENYA</div><h1>SEE CLEARLY.<br><span>DRIVE WITH STYLE.</span></h1><p>Explore replacement and upgrade lighting for Japanese and other vehicle makes. From complete headlamp assemblies to LED modules and indicators, send the chassis number and lamp details so we can check the correct fitment.</p><div class="actions"><a class="btn" href="#catalogue">BROWSE LIGHTING</a><a class="btn alt" href="#request">REQUEST A LIGHT</a></div></section>
 <main id="catalogue"><h2>AUTOMOTIVE <span>LIGHTING CATALOGUE</span></h2><p class="intro">Search by lighting type. For accurate matching, confirm left/right side, vehicle market, lamp technology, connector, part number and whether the vehicle has adaptive or auto-levelling lights.</p>
 <div class="tools"><input id="search" type="search" placeholder="Search headlights, tail lamps, DRL, ballast..." oninput="filterCards()"><select id="type" onchange="filterCards()"><option value="">All lighting categories</option><option>Front lighting</option><option>Rear lighting</option><option>Signal lighting</option><option>LED & control</option><option>Interior</option></select></div>
 <div class="grid" id="cards">
-<article class="card" data-type="Front lighting" data-search="headlights headlamps halogen xenon hid led projector adaptive left right"><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Close-up_view_of_a_sophisticated_car_headlight_reveals_intricate_components_and_reflections.jpg" alt="Close-up automotive headlight assembly" loading="lazy" onclick="openPhoto(this)" onerror="imageFallback(this)"><div class="fallback">Headlight reference photo unavailable</div></div><div class="body"><span class="tag">FRONT LIGHTING</span><h3>Headlights & Headlamp Assemblies</h3><p class="desc">Halogen, HID/Xenon, LED and projector headlamp assemblies.</p><div class="spec"><b>Check:</b> Left/right, RHD/LHD beam pattern, lamp type, connector and OEM number</div><a class="btn" href="#request" onclick="choose('Headlights / headlamp assembly')">ENQUIRE</a></div></article>
-<article class="card" data-type="Rear lighting" data-search="tail lights rear lamps combination stop brake reverse parking"><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/%22car_tail_lamp.jpg" alt="Automotive rear tail lamp" loading="lazy" onclick="openPhoto(this)" onerror="imageFallback(this)"><div class="fallback">Tail lamp reference photo unavailable</div></div><div class="body"><span class="tag">REAR LIGHTING</span><h3>Tail Lights & Rear Lamps</h3><p class="desc">Complete rear lamp assemblies, outer and inner lamp sections.</p><div class="spec"><b>Check:</b> Body style, tailgate/quarter panel position, side and plug type</div><a class="btn" href="#request" onclick="choose('Tail lights / rear lamps')">ENQUIRE</a></div></article>
-<article class="card" data-type="Front lighting" data-search="fog lights fog lamps front bumper corner lamp"><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fog_light_with_headlight_on_(5367011341).jpg" alt="Automotive fog light" loading="lazy" onclick="openPhoto(this)" onerror="imageFallback(this)"><div class="fallback">Fog lamp reference photo unavailable</div></div><div class="body"><span class="tag">AUXILIARY LIGHTING</span><h3>Fog Lights & Corner Lamps</h3><p class="desc">Front fog lamps, cornering lamps, bezels and mounting brackets.</p><div class="spec"><b>Check:</b> Bumper design, left/right side, bulb or LED type and bracket</div><a class="btn" href="#request" onclick="choose('Fog lights / corner lamps')">ENQUIRE</a></div></article>
-<article class="card" data-type="Signal lighting" data-search="indicators turn signals side repeaters mirror fender lamps"><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/SideMarkerLamp.jpg" alt="Vehicle side marker lamp" loading="lazy" onclick="openPhoto(this)" onerror="imageFallback(this)"><div class="fallback">Indicator reference photo unavailable</div></div><div class="body"><span class="tag">SIGNAL LIGHTING</span><h3>Indicators & Side Repeaters</h3><p class="desc">Front indicators, fender repeaters and mirror-mounted signal lamps.</p><div class="spec"><b>Check:</b> Mounting location, lens colour, connector and side</div><a class="btn" href="#request" onclick="choose('Indicators / side repeaters')">ENQUIRE</a></div></article>
-<article class="card" data-type="Signal lighting" data-search="daytime running lights drl led daytime running lamp"><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/AudiParkLights1.jpg" alt="Automotive daytime running light" loading="lazy" onclick="openPhoto(this)" onerror="imageFallback(this)"><div class="fallback">DRL reference photo unavailable</div></div><div class="body"><span class="tag">DAYTIME VISIBILITY</span><h3>Daytime Running Lights (DRL)</h3><p class="desc">LED daytime running light strips and integrated lamp units.</p><div class="spec"><b>Check:</b> Bumper/trim version, shape, wiring and control compatibility</div><a class="btn" href="#request" onclick="choose('Daytime running lights / DRL')">ENQUIRE</a></div></article>
-<article class="card" data-type="Rear lighting" data-search="brake stop reverse reversing lamps high mount stop lamp"><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Reversing_Lamps.jpg" alt="Vehicle reversing lamps" loading="lazy" onclick="openPhoto(this)" onerror="imageFallback(this)"><div class="fallback">Brake and reverse lamp reference unavailable</div></div><div class="body"><span class="tag">STOP & REVERSE</span><h3>Brake & Reverse Lamps</h3><p class="desc">High-mounted stop lamps, reverse lamps and separate stop-light units.</p><div class="spec"><b>Check:</b> Mounting position, lamp function, lens and electrical connector</div><a class="btn" href="#request" onclick="choose('Brake / reverse lamps')">ENQUIRE</a></div></article>
-<article class="card" data-type="Interior" data-search="interior dome room map cabin courtesy reading lights"><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Vehicle_interior_lamp.jpg" alt="Vehicle interior lamp" loading="lazy" onclick="openPhoto(this)" onerror="imageFallback(this)"><div class="fallback">Interior lamp reference photo unavailable</div></div><div class="body"><span class="tag">CABIN LIGHTING</span><h3>Interior & Courtesy Lights</h3><p class="desc">Dome lights, map lamps, reading lights and cabin illumination units.</p><div class="spec"><b>Check:</b> Roof console design, switch layout, lens and connector</div><a class="btn" href="#request" onclick="choose('Interior / courtesy lights')">ENQUIRE</a></div></article>
-<article class="card" data-type="LED & control" data-search="ballast xenon hid led driver module headlamp control unit ecu levelling"><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Headlight_ballast.jpg" alt="Headlamp ballast and control unit" loading="lazy" onclick="openPhoto(this)" onerror="imageFallback(this)"><div class="fallback">Ballast/module reference photo unavailable</div></div><div class="body"><span class="tag">LIGHTING ELECTRONICS</span><h3>Ballasts, LED Drivers & Control Units</h3><p class="desc">HID ballasts, LED drivers, headlamp ECUs and levelling modules.</p><div class="spec"><b>Check:</b> OEM number, software/hardware revision, plug and coding needs</div><a class="btn" href="#request" onclick="choose('Ballast / LED driver / headlamp control unit')">ENQUIRE</a></div></article>
+<article class="card" data-type="Front lighting" data-search="headlights headlamps halogen xenon hid led projector adaptive left right"><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Close-up_view_of_a_sophisticated_car_headlight_reveals_intricate_components_and_reflections.jpg" alt="Close-up automotive headlight assembly" loading="lazy" onclick="openPhoto(this)" onerror="imageFallback(this)"><div class="fallback">Headlight reference photo unavailable</div></div><div class="body"><span class="tag">FRONT LIGHTING</span><h3>Headlights & Headlamp Assemblies</h3><div class="price-panel" data-was-price="" data-offer-price="">
+ <span class="origin-label">EX-JAPAN SPARE PARTS</span>
+ <div class="price-display">Price on Request</div>
+ <label class="bargain-label">Your offer / Bargain price (KSh)
+ <input class="bargain-input" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter your offer">
+ </label>
+ <button class="bargain-button" type="button" onclick="sendBargain(this)">SUBMIT YOUR OFFER</button>
+ </div><p class="desc">Halogen, HID/Xenon, LED and projector headlamp assemblies.</p><div class="spec"><b>Check:</b> Left/right, RHD/LHD beam pattern, lamp type, connector and OEM number</div><a class="btn" href="#request" onclick="choose('Headlights / headlamp assembly')">ENQUIRE</a></div></article>
+<article class="card" data-type="Rear lighting" data-search="tail lights rear lamps combination stop brake reverse parking"><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/%22car_tail_lamp.jpg" alt="Automotive rear tail lamp" loading="lazy" onclick="openPhoto(this)" onerror="imageFallback(this)"><div class="fallback">Tail lamp reference photo unavailable</div></div><div class="body"><span class="tag">REAR LIGHTING</span><h3>Tail Lights & Rear Lamps</h3><div class="price-panel" data-was-price="" data-offer-price="">
+ <span class="origin-label">EX-JAPAN SPARE PARTS</span>
+ <div class="price-display">Price on Request</div>
+ <label class="bargain-label">Your offer / Bargain price (KSh)
+ <input class="bargain-input" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter your offer">
+ </label>
+ <button class="bargain-button" type="button" onclick="sendBargain(this)">SUBMIT YOUR OFFER</button>
+ </div><p class="desc">Complete rear lamp assemblies, outer and inner lamp sections.</p><div class="spec"><b>Check:</b> Body style, tailgate/quarter panel position, side and plug type</div><a class="btn" href="#request" onclick="choose('Tail lights / rear lamps')">ENQUIRE</a></div></article>
+<article class="card" data-type="Front lighting" data-search="fog lights fog lamps front bumper corner lamp"><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fog_light_with_headlight_on_(5367011341).jpg" alt="Automotive fog light" loading="lazy" onclick="openPhoto(this)" onerror="imageFallback(this)"><div class="fallback">Fog lamp reference photo unavailable</div></div><div class="body"><span class="tag">AUXILIARY LIGHTING</span><h3>Fog Lights & Corner Lamps</h3><div class="price-panel" data-was-price="" data-offer-price="">
+ <span class="origin-label">EX-JAPAN SPARE PARTS</span>
+ <div class="price-display">Price on Request</div>
+ <label class="bargain-label">Your offer / Bargain price (KSh)
+ <input class="bargain-input" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter your offer">
+ </label>
+ <button class="bargain-button" type="button" onclick="sendBargain(this)">SUBMIT YOUR OFFER</button>
+ </div><p class="desc">Front fog lamps, cornering lamps, bezels and mounting brackets.</p><div class="spec"><b>Check:</b> Bumper design, left/right side, bulb or LED type and bracket</div><a class="btn" href="#request" onclick="choose('Fog lights / corner lamps')">ENQUIRE</a></div></article>
+<article class="card" data-type="Signal lighting" data-search="indicators turn signals side repeaters mirror fender lamps"><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/SideMarkerLamp.jpg" alt="Vehicle side marker lamp" loading="lazy" onclick="openPhoto(this)" onerror="imageFallback(this)"><div class="fallback">Indicator reference photo unavailable</div></div><div class="body"><span class="tag">SIGNAL LIGHTING</span><h3>Indicators & Side Repeaters</h3><div class="price-panel" data-was-price="" data-offer-price="">
+ <span class="origin-label">EX-JAPAN SPARE PARTS</span>
+ <div class="price-display">Price on Request</div>
+ <label class="bargain-label">Your offer / Bargain price (KSh)
+ <input class="bargain-input" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter your offer">
+ </label>
+ <button class="bargain-button" type="button" onclick="sendBargain(this)">SUBMIT YOUR OFFER</button>
+ </div><p class="desc">Front indicators, fender repeaters and mirror-mounted signal lamps.</p><div class="spec"><b>Check:</b> Mounting location, lens colour, connector and side</div><a class="btn" href="#request" onclick="choose('Indicators / side repeaters')">ENQUIRE</a></div></article>
+<article class="card" data-type="Signal lighting" data-search="daytime running lights drl led daytime running lamp"><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/AudiParkLights1.jpg" alt="Automotive daytime running light" loading="lazy" onclick="openPhoto(this)" onerror="imageFallback(this)"><div class="fallback">DRL reference photo unavailable</div></div><div class="body"><span class="tag">DAYTIME VISIBILITY</span><h3>Daytime Running Lights (DRL)</h3><div class="price-panel" data-was-price="" data-offer-price="">
+ <span class="origin-label">EX-JAPAN SPARE PARTS</span>
+ <div class="price-display">Price on Request</div>
+ <label class="bargain-label">Your offer / Bargain price (KSh)
+ <input class="bargain-input" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter your offer">
+ </label>
+ <button class="bargain-button" type="button" onclick="sendBargain(this)">SUBMIT YOUR OFFER</button>
+ </div><p class="desc">LED daytime running light strips and integrated lamp units.</p><div class="spec"><b>Check:</b> Bumper/trim version, shape, wiring and control compatibility</div><a class="btn" href="#request" onclick="choose('Daytime running lights / DRL')">ENQUIRE</a></div></article>
+<article class="card" data-type="Rear lighting" data-search="brake stop reverse reversing lamps high mount stop lamp"><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Reversing_Lamps.jpg" alt="Vehicle reversing lamps" loading="lazy" onclick="openPhoto(this)" onerror="imageFallback(this)"><div class="fallback">Brake and reverse lamp reference unavailable</div></div><div class="body"><span class="tag">STOP & REVERSE</span><h3>Brake & Reverse Lamps</h3><div class="price-panel" data-was-price="" data-offer-price="">
+ <span class="origin-label">EX-JAPAN SPARE PARTS</span>
+ <div class="price-display">Price on Request</div>
+ <label class="bargain-label">Your offer / Bargain price (KSh)
+ <input class="bargain-input" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter your offer">
+ </label>
+ <button class="bargain-button" type="button" onclick="sendBargain(this)">SUBMIT YOUR OFFER</button>
+ </div><p class="desc">High-mounted stop lamps, reverse lamps and separate stop-light units.</p><div class="spec"><b>Check:</b> Mounting position, lamp function, lens and electrical connector</div><a class="btn" href="#request" onclick="choose('Brake / reverse lamps')">ENQUIRE</a></div></article>
+<article class="card" data-type="Interior" data-search="interior dome room map cabin courtesy reading lights"><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Vehicle_interior_lamp.jpg" alt="Vehicle interior lamp" loading="lazy" onclick="openPhoto(this)" onerror="imageFallback(this)"><div class="fallback">Interior lamp reference photo unavailable</div></div><div class="body"><span class="tag">CABIN LIGHTING</span><h3>Interior & Courtesy Lights</h3><div class="price-panel" data-was-price="" data-offer-price="">
+ <span class="origin-label">EX-JAPAN SPARE PARTS</span>
+ <div class="price-display">Price on Request</div>
+ <label class="bargain-label">Your offer / Bargain price (KSh)
+ <input class="bargain-input" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter your offer">
+ </label>
+ <button class="bargain-button" type="button" onclick="sendBargain(this)">SUBMIT YOUR OFFER</button>
+ </div><p class="desc">Dome lights, map lamps, reading lights and cabin illumination units.</p><div class="spec"><b>Check:</b> Roof console design, switch layout, lens and connector</div><a class="btn" href="#request" onclick="choose('Interior / courtesy lights')">ENQUIRE</a></div></article>
+<article class="card" data-type="LED & control" data-search="ballast xenon hid led driver module headlamp control unit ecu levelling"><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Headlight_ballast.jpg" alt="Headlamp ballast and control unit" loading="lazy" onclick="openPhoto(this)" onerror="imageFallback(this)"><div class="fallback">Ballast/module reference photo unavailable</div></div><div class="body"><span class="tag">LIGHTING ELECTRONICS</span><h3>Ballasts, LED Drivers & Control Units</h3><div class="price-panel" data-was-price="" data-offer-price="">
+ <span class="origin-label">EX-JAPAN SPARE PARTS</span>
+ <div class="price-display">Price on Request</div>
+ <label class="bargain-label">Your offer / Bargain price (KSh)
+ <input class="bargain-input" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter your offer">
+ </label>
+ <button class="bargain-button" type="button" onclick="sendBargain(this)">SUBMIT YOUR OFFER</button>
+ </div><p class="desc">HID ballasts, LED drivers, headlamp ECUs and levelling modules.</p><div class="spec"><b>Check:</b> OEM number, software/hardware revision, plug and coding needs</div><a class="btn" href="#request" onclick="choose('Ballast / LED driver / headlamp control unit')">ENQUIRE</a></div></article>
 </div>
 <div class="notice"><b style="color:#fff">IMPORTANT FITMENT NOTE</b><br>Lighting assemblies vary by trim, market, facelift, body style and steering configuration. Japanese-market lamps may have a different beam pattern from other markets. Confirm compatibility before ordering. Photos are illustrative references, not confirmation of stock or exact fitment.</div>
 <div class="notice">Reference image sources: <a href="https://commons.wikimedia.org/wiki/Category:Automobile_headlamps">headlamps</a>, <a href="https://commons.wikimedia.org/wiki/Category:Automobile_rear_lights">rear lights</a>, <a href="https://commons.wikimedia.org/wiki/Category:Automobile_fog_lights">fog lights</a>, and <a href="https://commons.wikimedia.org/wiki/Category:Automobile_lights">automotive lights</a>. Check individual file pages for attribution and licence requirements.</div>
@@ -54,4 +122,21 @@ function sendRequest(e){e.preventDefault();const ids=['part','make','model','yea
 function imageFallback(img){img.style.display='none';const f=img.nextElementSibling;if(f)f.style.display='block'}
 function openPhoto(img){if(img.complete&&img.naturalWidth){document.getElementById('lightbox-image').src=img.src;document.getElementById('lightbox').classList.add('open')}}
 function closePhoto(){document.getElementById('lightbox').classList.remove('open')}
-</script></body></html>
+</script>
+<script>
+/* OWNER PRICE EDITING: enter amounts in KSh in data-was-price and data-offer-price on each product's .price-panel. Leave blank for Price on Request. */
+document.querySelectorAll('.price-panel').forEach(panel=>{
+ const was=Number(panel.dataset.wasPrice), offer=Number(panel.dataset.offerPrice), display=panel.querySelector('.price-display');
+ if(was>0&&offer>0&&offer<was){
+  const saving=was-offer, percent=Math.round(saving/was*100);
+  display.innerHTML='<span class="was">KSh '+was.toLocaleString('en-KE')+'</span><span class="offer">KSh '+offer.toLocaleString('en-KE')+'</span><span class="saving">SAVE KSh '+saving.toLocaleString('en-KE')+' · '+percent+'% OFF</span>';
+ }else if(offer>0){display.innerHTML='<span class="offer">KSh '+offer.toLocaleString('en-KE')+'</span>';}
+});
+function sendBargain(button){
+ const panel=button.closest('.price-panel'), card=button.closest('.card'), input=panel.querySelector('.bargain-input'), part=card?.querySelector('h3')?.innerText||'Spare part', offer=input.value.trim();
+ if(!offer||Number(offer)<=0){input.focus();alert('Please enter your bargain offer in KSh.');return;}
+ const msg='Hello Spare Forge, I am interested in '+part+' (EX-Japan spare part). My offer is KSh '+Number(offer).toLocaleString('en-KE')+'. Please let me know if you can accept or negotiate.';
+ window.open('https://wa.me/254112752649?text='+encodeURIComponent(msg),'_blank');
+}
+</script>
+</body></html>
