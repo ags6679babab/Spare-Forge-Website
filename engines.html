@@ -37,6 +37,19 @@ h2{font-size:25px;margin-bottom:9px}h3{font-size:19px;margin-bottom:8px}
 .photo-viewer{display:none;position:fixed;inset:0;z-index:9999;background:rgba(2,5,10,.97);align-items:center;justify-content:center;flex-direction:column;padding:64px 12px 28px}.photo-viewer.open{display:flex}.viewer-stage{width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none}.viewer-stage img{max-width:100%;max-height:100%;object-fit:contain;transform:scale(1);transform-origin:center;user-select:none;-webkit-user-drag:none}.viewer-close{position:absolute;top:14px;right:18px;border:1px solid #56718a;background:#172434;color:white;border-radius:50%;width:44px;height:44px;font-size:30px;line-height:1;cursor:pointer}.viewer-tools{position:absolute;top:17px;left:15px;display:flex;gap:8px}.viewer-tools button{min-width:42px;height:40px;padding:0 12px;border:1px solid #56718a;background:#172434;color:white;border-radius:7px;font-size:19px;cursor:pointer}.viewer-tools button:nth-child(2){font-size:12px;font-weight:bold}.viewer-caption{color:#b8c3d1;font-size:12px;padding:9px}.photo-viewer button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}footer{text-align:center;padding:27px 6%;background:#05080c;color:var(--muted);line-height:1.9;font-size:13px}
 footer a{color:var(--blue);text-decoration:none}
 @media(max-width:600px){.tools{grid-template-columns:1fr}.hero{padding-top:42px}nav{gap:12px}}
+
+/* Compact product-card layout: image, tag, name and enquiry only */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.grid .card{padding:10px;min-width:0}
+.grid .card .desc,.grid .card .specs{display:none!important}
+.grid .card h3{font-size:16px;line-height:1.2;margin:0 0 9px}
+.grid .card .tag{display:inline-block;margin:0 0 8px;padding:4px 8px;font-size:10px}
+.grid .card .photo,.grid .card .part-photo{height:145px;margin:-10px -10px 10px;overflow:hidden}
+.grid .card .photo img,.grid .card .part-photo img{width:100%;height:100%;object-fit:contain;display:block}
+.grid .card .btn{display:block;width:100%;text-align:center;padding:10px 8px;font-size:12px;margin-top:8px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.grid .card{padding:9px}.grid .card .photo,.grid .card .part-photo{height:125px;margin:-9px -9px 9px}.grid .card h3{font-size:14px}.grid .card .btn{font-size:11px;padding:9px 5px}}
+
 </style>
 </head>
 <body>
