@@ -21,13 +21,16 @@ main{padding:35px 6% 60px}.intro{color:var(--muted);line-height:1.7;margin:8px 0
 .bargain-input{display:block;width:100%;margin-top:6px;padding:10px;border-radius:6px;border:1px solid #385875;background:#07111c;color:#fff;font-size:14px}
 .bargain-button{width:100%;margin-top:8px;padding:10px 8px;border:1px solid #5abaff;border-radius:6px;background:#087ff0;color:white;font-weight:800;font-size:11px;cursor:pointer}
 
+
+/* Separate subcategory directory links */
+.subcategory-link{display:block;margin:8px 0;text-align:center;background:#0b1a2a!important;border-color:#168cff!important;color:#8acaff!important}
 </style></head><body>
 <header><a class="logo" href="index.html">SPARE<span> FORGE</span></a><nav><a href="index.html">Home</a><a href="engines.html">Engines</a><a href="gearboxes.html">Gearboxes</a><a href="cooling.html">Cooling</a><a href="parts.html">Parts Catalogue</a><a href="https://wa.me/254112752649">WhatsApp</a></nav></header>
 <section class="hero"><div class="eyebrow">SPARE FORGE • EX-JAPAN SOURCING</div><h1>SUSPENSION & STEERING<br><span>COMPONENTS.</span></h1><p>Source replacement suspension and steering parts for cars, SUVs and commercial vehicles. Share your chassis, model and production details so we can check the correct application before confirming availability.</p><div class="actions"><a class="btn" href="#catalogue">BROWSE PARTS</a><a class="btn" href="#request">REQUEST A PART</a></div></section>
 <main id="catalogue"><h2>SUSPENSION & STEERING <span>CATALOGUE</span></h2><p class="intro">Browse the main component groups. Confirm fitment by chassis code, production year, side/position and part number.</p>
 <div class="tools"><input id="search" type="search" placeholder="Search shock, control arm, steering rack..." oninput="filterCards()"><select id="type" onchange="filterCards()"><option value="">All categories</option><option>Shock</option><option>Arm</option><option>Joint</option><option>Steering</option><option>Hub</option><option>Pump</option></select></div>
 <div class="grid" id="cards">
-<article class="card" data-type="Shock" data-search="shock absorber strut damper suspension front rear"><div class="part-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/NISSAN_FUGA_Y50_front_shock_absorber.jpg" alt="Automotive shock absorber" loading="lazy" onclick="openPhoto(this)" onerror="imageFallback(this)"></div><span class="tag">DAMPING</span><h3>Shock Absorbers & Struts</h3><div class="price-panel" data-was-price="" data-offer-price="">
+<article class="card" data-type="Shock" data-search="shock absorber strut damper suspension front rear"><div class="part-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/NISSAN_FUGA_Y50_front_shock_absorber.jpg" alt="Automotive shock absorber" loading="lazy" onclick="openPhoto(this)" onerror="imageFallback(this)"></div><span class="tag">DAMPING</span><h3>Shock Absorbers & Struts</h3><a class="btn subcategory-link" href="category-details.html?category=Suspension%20%26%20Steering&item=Shock%20Absorbers%20%26%20Struts">VIEW ALL PARTS & OPTIONS →</a><div class="price-panel" data-was-price="" data-offer-price="">
  <span class="origin-label">EX-JAPAN SPARE PARTS</span>
  <div class="price-display">Price on Request</div>
  <label class="bargain-label">Your offer / Bargain price (KSh)
@@ -35,7 +38,7 @@ main{padding:35px 6% 60px}.intro{color:var(--muted);line-height:1.7;margin:8px 0
  </label>
  <button class="bargain-button" type="button" onclick="sendBargain(this)">SUBMIT YOUR OFFER</button>
  </div><p class="desc">Front and rear dampers, complete strut assemblies and suspension units.</p><div class="specs"><strong>Check:</strong> Front/rear position, left/right side, length, mount type and chassis</div><a class="btn" href="#request" onclick="choose('Shock absorbers / struts')">ENQUIRE</a></article>
-<article class="card" data-type="Arm" data-search="control arm wishbone lower upper suspension arm"><div class="part-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Trapecios.jpg" alt="Automotive control arms" loading="lazy" onclick="openPhoto(this)" onerror="imageFallback(this)"></div><span class="tag">WHEEL LOCATION</span><h3>Control Arms</h3><div class="price-panel" data-was-price="" data-offer-price="">
+<article class="card" data-type="Arm" data-search="control arm wishbone lower upper suspension arm"><div class="part-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Trapecios.jpg" alt="Automotive control arms" loading="lazy" onclick="openPhoto(this)" onerror="imageFallback(this)"></div><span class="tag">WHEEL LOCATION</span><h3>Control Arms</h3><a class="btn subcategory-link" href="category-details.html?category=Suspension%20%26%20Steering&item=Control%20Arms">VIEW ALL PARTS & OPTIONS →</a><div class="price-panel" data-was-price="" data-offer-price="">
  <span class="origin-label">EX-JAPAN SPARE PARTS</span>
  <div class="price-display">Price on Request</div>
  <label class="bargain-label">Your offer / Bargain price (KSh)
@@ -43,7 +46,7 @@ main{padding:35px 6% 60px}.intro{color:var(--muted);line-height:1.7;margin:8px 0
  </label>
  <button class="bargain-button" type="button" onclick="sendBargain(this)">SUBMIT YOUR OFFER</button>
  </div><p class="desc">Upper and lower suspension arms, wishbones and related mounting assemblies.</p><div class="specs"><strong>Check:</strong> Upper/lower, left/right, ball-joint type and bushing positions</div><a class="btn" href="#request" onclick="choose('Control arm')">ENQUIRE</a></article>
-<article class="card" data-type="Joint" data-search="ball joint suspension lower upper joint"><div class="part-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Suspension.jpg" alt="Suspension and steering assembly showing wheel hub and joints" loading="lazy" onclick="openPhoto(this)" onerror="imageFallback(this)"></div><span class="tag">PIVOT JOINT</span><h3>Ball Joints</h3><div class="price-panel" data-was-price="" data-offer-price="">
+<article class="card" data-type="Joint" data-search="ball joint suspension lower upper joint"><div class="part-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Suspension.jpg" alt="Suspension and steering assembly showing wheel hub and joints" loading="lazy" onclick="openPhoto(this)" onerror="imageFallback(this)"></div><span class="tag">PIVOT JOINT</span><h3>Ball Joints</h3><a class="btn subcategory-link" href="category-details.html?category=Suspension%20%26%20Steering&item=Ball%20Joints">VIEW ALL PARTS & OPTIONS →</a><div class="price-panel" data-was-price="" data-offer-price="">
  <span class="origin-label">EX-JAPAN SPARE PARTS</span>
  <div class="price-display">Price on Request</div>
  <label class="bargain-label">Your offer / Bargain price (KSh)
@@ -51,7 +54,7 @@ main{padding:35px 6% 60px}.intro{color:var(--muted);line-height:1.7;margin:8px 0
  </label>
  <button class="bargain-button" type="button" onclick="sendBargain(this)">SUBMIT YOUR OFFER</button>
  </div><p class="desc">Upper and lower ball joints for steering knuckle and control-arm connections.</p><div class="specs"><strong>Check:</strong> Taper, thread, mounting pattern and suspension position</div><a class="btn" href="#request" onclick="choose('Ball joint')">ENQUIRE</a></article>
-<article class="card" data-type="Steering" data-search="steering rack rack and pinion power steering gear"><div class="part-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Steering_rack.jpg" alt="Steering rack assembly" loading="lazy" onclick="openPhoto(this)" onerror="imageFallback(this)"></div><span class="tag">STEERING GEAR</span><h3>Steering Racks</h3><div class="price-panel" data-was-price="" data-offer-price="">
+<article class="card" data-type="Steering" data-search="steering rack rack and pinion power steering gear"><div class="part-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Steering_rack.jpg" alt="Steering rack assembly" loading="lazy" onclick="openPhoto(this)" onerror="imageFallback(this)"></div><span class="tag">STEERING GEAR</span><h3>Steering Racks</h3><a class="btn subcategory-link" href="category-details.html?category=Suspension%20%26%20Steering&item=Steering%20Racks">VIEW ALL PARTS & OPTIONS →</a><div class="price-panel" data-was-price="" data-offer-price="">
  <span class="origin-label">EX-JAPAN SPARE PARTS</span>
  <div class="price-display">Price on Request</div>
  <label class="bargain-label">Your offer / Bargain price (KSh)
@@ -59,7 +62,7 @@ main{padding:35px 6% 60px}.intro{color:var(--muted);line-height:1.7;margin:8px 0
  </label>
  <button class="bargain-button" type="button" onclick="sendBargain(this)">SUBMIT YOUR OFFER</button>
  </div><p class="desc">Rack-and-pinion steering assemblies and related steering gear components.</p><div class="specs"><strong>Check:</strong> Hydraulic/electric type, connector, tie-rod length and chassis</div><a class="btn" href="#request" onclick="choose('Steering rack')">ENQUIRE</a></article>
-<article class="card" data-type="Steering" data-search="steering column shaft intermediate joint electric power"><div class="part-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Steering_column.jpg" alt="Steering column" loading="lazy" onclick="openPhoto(this)" onerror="imageFallback(this)"></div><span class="tag">DRIVER CONTROL</span><h3>Steering Columns</h3><div class="price-panel" data-was-price="" data-offer-price="">
+<article class="card" data-type="Steering" data-search="steering column shaft intermediate joint electric power"><div class="part-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Steering_column.jpg" alt="Steering column" loading="lazy" onclick="openPhoto(this)" onerror="imageFallback(this)"></div><span class="tag">DRIVER CONTROL</span><h3>Steering Columns</h3><a class="btn subcategory-link" href="category-details.html?category=Suspension%20%26%20Steering&item=Steering%20Columns">VIEW ALL PARTS & OPTIONS →</a><div class="price-panel" data-was-price="" data-offer-price="">
  <span class="origin-label">EX-JAPAN SPARE PARTS</span>
  <div class="price-display">Price on Request</div>
  <label class="bargain-label">Your offer / Bargain price (KSh)
@@ -67,7 +70,7 @@ main{padding:35px 6% 60px}.intro{color:var(--muted);line-height:1.7;margin:8px 0
  </label>
  <button class="bargain-button" type="button" onclick="sendBargain(this)">SUBMIT YOUR OFFER</button>
  </div><p class="desc">Steering column assemblies, shafts and intermediate steering joints.</p><div class="specs"><strong>Check:</strong> Column length, tilt/telescopic function, switches and connectors</div><a class="btn" href="#request" onclick="choose('Steering column')">ENQUIRE</a></article>
-<article class="card" data-type="Steering" data-search="tie rod end rack end inner outer track rod"><div class="part-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Truktionsstange.jpg" alt="Steering linkage rod" loading="lazy" onclick="openPhoto(this)" onerror="imageFallback(this)"></div><span class="tag">STEERING LINKAGE</span><h3>Tie Rod Ends & Rack Ends</h3><div class="price-panel" data-was-price="" data-offer-price="">
+<article class="card" data-type="Steering" data-search="tie rod end rack end inner outer track rod"><div class="part-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Truktionsstange.jpg" alt="Steering linkage rod" loading="lazy" onclick="openPhoto(this)" onerror="imageFallback(this)"></div><span class="tag">STEERING LINKAGE</span><h3>Tie Rod Ends & Rack Ends</h3><a class="btn subcategory-link" href="category-details.html?category=Suspension%20%26%20Steering&item=Tie%20Rod%20Ends%20%26%20Rack%20Ends">VIEW ALL PARTS & OPTIONS →</a><div class="price-panel" data-was-price="" data-offer-price="">
  <span class="origin-label">EX-JAPAN SPARE PARTS</span>
  <div class="price-display">Price on Request</div>
  <label class="bargain-label">Your offer / Bargain price (KSh)
@@ -75,7 +78,7 @@ main{padding:35px 6% 60px}.intro{color:var(--muted);line-height:1.7;margin:8px 0
  </label>
  <button class="bargain-button" type="button" onclick="sendBargain(this)">SUBMIT YOUR OFFER</button>
  </div><p class="desc">Inner and outer tie rods, rack ends and steering linkage components.</p><div class="specs"><strong>Check:</strong> Thread size, length, taper and inner/outer position</div><a class="btn" href="#request" onclick="choose('Tie rod end / rack end')">ENQUIRE</a></article>
-<article class="card" data-type="Hub" data-search="wheel hub bearing hub assembly wheel bearing"><div class="part-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Front_suspension_of_Toyota_Land_Cruiser_J60.jpg" alt="Wheel hub and suspension assembly" loading="lazy" onclick="openPhoto(this)" onerror="imageFallback(this)"></div><span class="tag">WHEEL END</span><h3>Wheel Hubs & Bearings</h3><div class="price-panel" data-was-price="" data-offer-price="">
+<article class="card" data-type="Hub" data-search="wheel hub bearing hub assembly wheel bearing"><div class="part-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Front_suspension_of_Toyota_Land_Cruiser_J60.jpg" alt="Wheel hub and suspension assembly" loading="lazy" onclick="openPhoto(this)" onerror="imageFallback(this)"></div><span class="tag">WHEEL END</span><h3>Wheel Hubs & Bearings</h3><a class="btn subcategory-link" href="category-details.html?category=Suspension%20%26%20Steering&item=Wheel%20Hubs%20%26%20Bearings">VIEW ALL PARTS & OPTIONS →</a><div class="price-panel" data-was-price="" data-offer-price="">
  <span class="origin-label">EX-JAPAN SPARE PARTS</span>
  <div class="price-display">Price on Request</div>
  <label class="bargain-label">Your offer / Bargain price (KSh)
@@ -83,7 +86,7 @@ main{padding:35px 6% 60px}.intro{color:var(--muted);line-height:1.7;margin:8px 0
  </label>
  <button class="bargain-button" type="button" onclick="sendBargain(this)">SUBMIT YOUR OFFER</button>
  </div><p class="desc">Hub assemblies, wheel bearings and related wheel-end components.</p><div class="specs"><strong>Check:</strong> ABS sensor, bolt pattern, spline count and front/rear axle</div><a class="btn" href="#request" onclick="choose('Wheel hub / bearing')">ENQUIRE</a></article>
-<article class="card" data-type="Pump" data-search="power steering pump hydraulic pump pulley"><div class="part-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Power_steering_pump.jpg" alt="Power steering pump" loading="lazy" onclick="openPhoto(this)" onerror="imageFallback(this)"></div><span class="tag">HYDRAULIC ASSIST</span><h3>Power Steering Pumps</h3><div class="price-panel" data-was-price="" data-offer-price="">
+<article class="card" data-type="Pump" data-search="power steering pump hydraulic pump pulley"><div class="part-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Power_steering_pump.jpg" alt="Power steering pump" loading="lazy" onclick="openPhoto(this)" onerror="imageFallback(this)"></div><span class="tag">HYDRAULIC ASSIST</span><h3>Power Steering Pumps</h3><a class="btn subcategory-link" href="category-details.html?category=Suspension%20%26%20Steering&item=Power%20Steering%20Pumps">VIEW ALL PARTS & OPTIONS →</a><div class="price-panel" data-was-price="" data-offer-price="">
  <span class="origin-label">EX-JAPAN SPARE PARTS</span>
  <div class="price-display">Price on Request</div>
  <label class="bargain-label">Your offer / Bargain price (KSh)
