@@ -65,3 +65,39 @@ with check (exists(select 1 from public.admin_users a where a.user_id = auth.uid
 -- After creating your admin user under Authentication > Users, replace
 -- YOUR_AUTH_USER_UUID below with that user's UUID and run this statement:
 -- insert into public.admin_users(user_id) values ('YOUR_AUTH_USER_UUID');
+
+
+-- Spare Forge catalogue content and real photo uploads
+alter table public.products add column if not exists group_name text;
+alter table public.products add column if not exists description text;
+alter table public.products add column if not exists image_url text;
+alter table public.products add column if not exists part_number text;
+alter table public.products add column if not exists active boolean not null default true;
+
+insert into storage.buckets (id,name,public,file_size_limit,allowed_mime_types)
+values ('spare-part-photos','spare-part-photos',true,10485760,array['image/jpeg','image/png','image/webp'])
+on conflict (id) do update set public=true,file_size_limit=10485760,allowed_mime_types=array['image/jpeg','image/png','image/webp'];
+
+drop policy if exists "Public can view Spare Forge part photos" on storage.objects;
+create policy "Public can view Spare Forge part photos" on storage.objects
+for select to public using (bucket_id='spare-part-photos');
+
+drop policy if exists "Admins can upload Spare Forge part photos" on storage.objects;
+create policy "Admins can upload Spare Forge part photos" on storage.objects
+for insert to authenticated with check (
+ bucket_id='spare-part-photos' and exists(select 1 from public.admin_users a where a.user_id=auth.uid())
+);
+
+drop policy if exists "Admins can update Spare Forge part photos" on storage.objects;
+create policy "Admins can update Spare Forge part photos" on storage.objects
+for update to authenticated using (
+ bucket_id='spare-part-photos' and exists(select 1 from public.admin_users a where a.user_id=auth.uid())
+) with check (
+ bucket_id='spare-part-photos' and exists(select 1 from public.admin_users a where a.user_id=auth.uid())
+);
+
+drop policy if exists "Admins can delete Spare Forge part photos" on storage.objects;
+create policy "Admins can delete Spare Forge part photos" on storage.objects
+for delete to authenticated using (
+ bucket_id='spare-part-photos' and exists(select 1 from public.admin_users a where a.user_id=auth.uid())
+);
