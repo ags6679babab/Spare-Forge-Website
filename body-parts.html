@@ -33,6 +33,27 @@ main{padding:40px 6% 65px}.intro{color:var(--muted);line-height:1.7;font-size:13
 .bargain-input{display:block;width:100%;margin-top:6px;padding:10px;border-radius:6px;border:1px solid #385875;background:#07111c;color:#fff;font-size:14px}
 .bargain-button{width:100%;margin-top:8px;padding:10px 8px;border:1px solid #5abaff;border-radius:6px;background:#087ff0;color:white;font-weight:800;font-size:11px;cursor:pointer}
 
+
+/* Wider, tighter body-part detail columns */
+#cards{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:10px}
+#cards .card{min-width:0;padding:0}
+#cards .card .body{padding:10px}
+#cards .card .desc,#cards .card .spec{display:none!important}
+#cards .card .subcats{display:block;width:100%;max-width:none;margin:7px 0;padding:8px;font-size:10px;line-height:1.35;overflow-wrap:break-word}
+#cards .card .subcats b{font-size:11px}
+#cards .card .subcats ul{margin:4px 0 0;padding-left:14px}
+#cards .card .subcats li{margin:1px 0;line-height:1.35}
+#cards .card h3{font-size:15px;line-height:1.2;margin:0 0 6px}
+#cards .card .tag{font-size:9px;padding:3px 7px;margin-bottom:6px}
+#cards .card .photo{height:125px}
+#cards .card .price-panel{padding:7px;margin:7px 0;font-size:10px}
+#cards .card .price-display{font-size:12px;margin:5px 0}
+#cards .card .bargain-input{padding:7px;font-size:12px}
+#cards .card .bargain-button{padding:8px 5px;font-size:10px}
+#cards .card .btn{font-size:10px;padding:9px 5px}
+@media(max-width:900px){#cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){#cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#cards .card .body{padding:7px}#cards .card .photo{height:105px}#cards .card .subcats{font-size:9px;line-height:1.3;padding:6px}#cards .card .subcats b{font-size:10px}#cards .card .subcats ul{padding-left:12px}#cards .card h3{font-size:13px}#cards .card .price-panel{padding:6px}#cards .card .origin-label{font-size:8px;padding:3px 5px}}
+
 </style></head><body>
 <header><a class="logo" href="index.html">SPARE<span> FORGE</span></a><nav><a href="index.html">HOME</a><a href="parts.html">ALL PARTS</a><a href="engines.html">ENGINES</a><a href="gearboxes.html">GEARBOXES</a><a href="braking.html">BRAKING</a><a href="lighting.html">LIGHTING</a><a href="https://wa.me/254112752649">WHATSAPP</a></nav></header>
 <section class="hero"><div class="eyebrow">SPARE FORGE / EX-JAPAN SOURCING / KENYA</div><h1>RESTORE THE LOOK.<br><span>REBUILD THE DETAIL.</span></h1><p>Explore exterior body panels, fittings and replacement components sourced for accurate vehicle fitment. Share the chassis number, body style and panel position so we can identify the correct part.</p><div class="actions"><a class="btn" href="#catalogue">BROWSE BODY PARTS</a><a class="btn alt" href="#request">REQUEST A PANEL</a></div></section>
