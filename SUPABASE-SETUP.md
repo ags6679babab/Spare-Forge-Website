@@ -31,3 +31,24 @@
 - Public visitors can view active products and submit bargain offers. Only user IDs listed in `public.admin_users` can change catalogue data or upload/delete photos.
 - Never share the owner password or service_role key.
 - The catalogue keeps its built-in part-option list. Saved products are added to that list, and matching saved products add their real photo and details.
+
+
+## Admin Portal: real spare-part photos and catalogue editing
+
+The updated `admin.html` is the private Owner Admin Portal. It lets an authenticated owner upload a real part photo (JPG, PNG or WebP, up to 10 MB), edit product name, category, subcategory/group, OEM/part number, description, was price and offer price, hide or show products, and review customer bargain offers.
+
+### Apply the latest database changes
+If you already ran the earlier SQL setup, run the **entire updated `supabase-setup.sql` file again** in Supabase SQL Editor. It adds the `group_name`, `description`, `image_url` and `part_number` columns, creates the photo bucket and adds storage access policies. The SQL is designed to be re-run.
+
+### Add a real part photo
+1. Open `admin.html` and sign in with the owner account.
+2. Enter the part name, main category and exact subcategory/group title.
+3. Choose **Upload real part photo** and select a clear photo from your phone.
+4. Add description, OEM/part number and optional prices.
+5. Press **SAVE PART**.
+6. Open the matching customer subcategory page. The saved product should appear with its photo and details.
+
+Use the exact group title shown on the customer page, for example `Tailgates & Boot Lids`, `Roof Lining / Headliners` or `Sunroof & Panoramic Roof Assemblies`. New product names are appended to that page automatically.
+
+### Security
+Only users whose Auth UUID is in `public.admin_users` can manage products and upload photos. Public visitors can view active products and their photos. Never put a Supabase service-role key in the website. Admin access is controlled by Supabase sign-in and database/storage policies.
