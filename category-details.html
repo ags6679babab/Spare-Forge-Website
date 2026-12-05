@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Part Details | Spare Forge</title><style>
+*{box-sizing:border-box}body{margin:0;background:#050a12;color:#f4f7fb;font-family:Arial,sans-serif}header{padding:14px 5%;background:#08111c;border-bottom:1px solid #29445d;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.logo{font-size:23px;font-weight:900;font-style:italic;text-decoration:none;color:#fff}.logo span{color:#168cff}nav{display:flex;gap:14px;flex-wrap:wrap}nav a{color:#dce8f4;text-decoration:none;font-size:12px}.hero{padding:30px 5%;background:radial-gradient(ellipse at 80% 10%,#16466d,transparent 55%),#081321}.eyebrow{color:#48aaff;font-size:11px;font-weight:bold;letter-spacing:2px}.hero h1{font-size:clamp(27px,5vw,42px);margin:10px 0}.hero p{color:#bccbda;line-height:1.6;max-width:780px;font-size:14px}.wrap{padding:24px 5% 50px}.list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.item{background:#111e2c;border:1px solid #2c4a66;border-radius:8px;padding:14px;min-height:84px}.item b{display:block;color:#8acaff;font-size:11px;text-transform:uppercase;letter-spacing:.7px;margin-bottom:7px}.item span{font-size:14px;line-height:1.4}.note{margin-top:20px;padding:15px;border:1px solid #29445d;border-radius:8px;color:#b8c8d8;background:#0b1520;font-size:13px;line-height:1.6}.btn{display:inline-block;background:#087ff0;color:#fff;padding:12px 17px;border-radius:6px;text-decoration:none;font-weight:bold;font-size:12px;margin-top:18px}footer{text-align:center;padding:20px;background:#03070c;color:#9eafc0;font-size:12px}@media(max-width:850px){.list{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.list{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.item{padding:10px;min-height:75px}.item span{font-size:12px}.hero{padding:24px 5%}}
+</style></head><body><header><a class="logo" href="index.html">SPARE <span>FORGE</span></a><nav><a href="index.html">HOME</a><a href="parts.html">ALL PARTS</a><a href="body-parts.html">BODY PARTS</a><a href="https://wa.me/254112752649">WHATSAPP</a></nav></header><section class="hero"><div class="eyebrow" id="eyebrow">EX-JAPAN SPARE PARTS</div><h1 id="heading">Part subcategories</h1><p id="intro">Browse the available components and configurations in this part group. Confirm the exact vehicle model, year, grade and chassis details before ordering.</p></section><main class="wrap"><div class="list" id="items"></div><div class="note"><b>Fitment reminder:</b> Parts may differ by vehicle make, model, production year, grade, chassis code, engine and connector or mounting configuration. Share these details when enquiring.</div><a class="btn" id="back" href="parts.html">← BACK TO CATEGORY</a></main><footer>SPARE FORGE · EX-JAPAN SPARE PARTS · KENYA</footer><script>
+const data={
+"Front & Rear Bumpers":["Front bumper cover","Rear bumper cover","Bumper reinforcement beam","Energy absorber and brackets","Parking sensor holes / sensor-free type","Fog-lamp and DRL openings","Tow-hook covers","Radar / front-camera provisions","Standard / sport / TRD / aero body-kit style"],
+"Fenders & Quarter Panels":["Front left fender","Front right fender","Rear left quarter panel","Rear right quarter panel","Side repeater opening / no opening","Wheel-arch flare / standard arch","Steel / aluminium panel","Standard / wide-body version"],
+"Bonnets & Hood Panels":["Bonnet / hood panel","Left bonnet hinge","Right bonnet hinge","Bonnet latch and striker","Air-scoop / vent version","Insulation pad and washer nozzles","Standard / facelift / sport-grade bonnet"],
+"Grilles & Front Trims":["Upper grille","Lower grille","Centre grille","Chrome / gloss-black / mesh finish","Front camera provision","Radar / emblem sensor mount","Emblem, garnish and mounting brackets","Pre-facelift / facelift / grade-specific grille"],
+"Doors & Door Components":["Front left door shell","Front right door shell","Rear left door shell","Rear right door shell","Sliding door left / right","Outside and inside door handles","Window regulator and glass","Door lock, hinges and wiring loom","Keyless-entry compatible / standard"],
+"Side Mirrors":["Left mirror assembly","Right mirror assembly","Camera / 360° surround-view mirror","Blind-spot indicator mirror","Electric / manual adjustment","Power-folding / fixed mirror","Indicator / heating / memory functions","Auto-dimming / standard glass","Mirror glass, cover, base and complete assembly","Connector plug shape and pin count"],
+"Tailgates & Boot Lids":["Tailgate / boot lid / hatch assembly","Rear camera / no camera","Rear wiper / no wiper","Spoiler and high-mount stop lamp","Power / manual tailgate","Tailgate glass","Hinges, latch, handle and gas struts"],
+"Wipers, Chromes & Exterior Trims":["Front wiper arms and blades","Rear wiper arm and blade","Wiper motor and linkage","Cowl / scuttle panel","Washer nozzles","Chrome grille / window / door trims","Side mouldings and garnish","Roof rails and exterior trims"],
+"Roofs & Roof Components":["Roof panel / roof skin","Sunroof assembly","Panoramic roof assembly","Roof rails and mouldings","Drip trims","Roof antenna and aerial base","Roof lining / headliner","Roof glass, motor, tracks and drains"],
+"Windows & Vehicle Glass":["Front windscreen","Rear screen","Front door glass left / right","Rear door glass left / right","Quarter glass / vent glass","Fixed / opening glass","Window regulator and motor","Glass seals and run channels"],
+"Toyota 2TR-FE":["Complete engine assembly","Bare engine / long block","Cylinder head","Engine block","Intake and exhaust manifolds","Alternator and starter","Engine sensors and wiring","Engine mounts and brackets"],
+"Toyota 1KD-FTV":["Complete diesel engine","Cylinder head and block","Turbocharger","Common-rail fuel system","Injectors and fuel pump","Intake / exhaust components","Sensors and engine wiring"],
+"Toyota 1NZ-FE":["Complete engine assembly","Cylinder head","Engine block","Pistons and connecting rods","Crankshaft and camshafts","Timing chain components","Oil and water pumps"],
+"Toyota 2JZ-GE":["Complete engine assembly","Cylinder head","Engine block","Pistons and rods","Crankshaft and camshafts","Intake manifold","Sensors and accessories"],
+"Toyota 2JZ-GTE":["Complete twin-turbo engine","Cylinder head and engine block","Twin turbochargers","Pistons and connecting rods","Fuel system components","Intake and intercooler parts"],
+"Toyota 1GR-FE":["Complete V6 engine","Cylinder heads","Engine block","Timing chain components","Oil and water pumps","Intake and exhaust parts"],
+"Automatic Gearboxes":["Torque converter","Valve body","Mechatronic unit","Clutch packs and bands","Oil pump","Solenoids and sensors","Transmission control module"],
+"Manual Gearboxes":["Gearbox assembly","Gear sets and shafts","Synchronizer rings","Clutch housing / bell housing","Shift forks and selector","Input and output bearings"],
+"CVT Transmissions":["CVT transmission assembly","Pulley and belt / chain set","Valve body","Step motor and solenoids","Oil pump and filter","CVT control module"],
+"DCT / DSG Transmissions":["Dual-clutch assembly","Mechatronic unit","Clutch packs","Gear selector components","Transmission sensors","Control module"],
+"4WD Gearboxes & Transfer Cases":["Transfer case assembly","Transfer gears and chain","Front output shaft","Actuator motor","4WD coupling","Transfer case control unit"],
+"Hybrid e-CVT Transaxles":["Hybrid transaxle assembly","Motor-generator components","Inverter connections","Hybrid transmission sensors","Reduction gears","e-CVT control components"],
+"Differentials & Final Drives":["Front differential","Rear differential","Differential carrier","Ring and pinion gears","Axle shafts","Limited-slip components"],
+"Gearbox Components":["Valve bodies and solenoids","Mechatronic units","Transmission oil pumps","Filters and strainers","Speed sensors","TCM / control units","Bearings, seals and gaskets"],
+"Radiators":["Engine radiator","Radiator core","Radiator top / bottom tanks","Radiator cap","Radiator mounting brackets","Automatic transmission cooler radiator"],
+"Cooling Fans & Shrouds":["Electric cooling fan","Fan motor","Fan blade","Fan shroud","Fan control module","Dual-fan assembly"],
+"Water Pumps":["Mechanical water pump","Electric water pump","Water pump housing","Pulley and gasket","Auxiliary coolant pump"],
+"Thermostats & Housings":["Thermostat","Thermostat housing","Water outlet neck","Temperature sensor","Gasket and seal"],
+"Intercoolers":["Front-mount intercooler","Top-mount intercooler","Intercooler core","End tanks","Intercooler piping connections"],
+"Coolant Hoses & Pipes":["Upper radiator hose","Lower radiator hose","Heater hoses","Bypass hoses","Metal coolant pipes","Hose connectors and clips"],
+"Expansion Tanks & Caps":["Coolant expansion tank","Radiator overflow bottle","Pressure cap","Coolant level sensor","Tank hose and fittings"],
+"Oil & Transmission Coolers":["Engine oil cooler","Automatic transmission cooler","Cooler core","Oil filter housing","Cooler hoses and pipes"],
+"Brake Pads":["Front brake pads","Rear brake pads","Ceramic / semi-metallic options","Pad wear sensors","Pad fitting hardware"],
+"Brake Discs & Rotors":["Front brake discs","Rear brake discs","Vented / solid rotors","Drilled / slotted rotors","Hub-integrated rotors"],
+"Brake Calipers":["Front left / right calipers","Rear left / right calipers","Caliper brackets","Pistons and seal kits","Electronic parking brake calipers"],
+"Master Cylinders":["Brake master cylinder","Reservoir tank","Cap and level sensor","Push rod and seals"],
+"ABS Pumps & Modules":["ABS hydraulic pump","ABS control module","ABS actuator","Wheel-speed sensors","ABS wiring and connectors"],
+"Brake Shoes & Drums":["Rear brake shoes","Brake drums","Wheel cylinders","Adjuster kits","Return springs and hardware"],
+"Headlights & Headlamp Assemblies":["Left headlamp assembly","Right headlamp assembly","Halogen / HID / Xenon / LED","Projector and reflector types","Headlamp control module","Ballast and LED driver","Adaptive / cornering headlamps"],
+"Tail Lights & Rear Lamps":["Left tail lamp","Right tail lamp","Outer / inner lamp sections","LED / bulb type","Tail lamp control module"],
+"Fog Lights & Corner Lamps":["Front left / right fog lamps","Rear fog lamps","Cornering lamps","Fog lamp bezels and brackets"],
+"Indicators & Side Repeaters":["Front indicators","Side repeaters","Mirror indicators","Rear indicators","LED / bulb type"],
+"Daytime Running Lights (DRL)":["Left / right DRL","Integrated headlamp DRL","Separate DRL modules","DRL control unit"],
+"Brake & Reverse Lamps":["High-mount stop lamp","Left / right brake lamps","Reverse lamps","Rear combination lamp units"],
+"Interior & Courtesy Lights":["Dome lamp","Map lights","Door courtesy lamps","Footwell lights","Boot / cargo lamp","Vanity mirror lights"],
+"Ballasts, LED Drivers & Control Units":["HID ballast","Xenon igniter","LED driver module","Headlamp control unit","AFS control module","Lighting ECU"],
+"Shock Absorbers & Struts":["Front left / right shock absorbers","Rear left / right shock absorbers","Complete strut assembly","Coil spring","Top mount and bearing","Dust boot and bump stop"],
+"Control Arms":["Upper control arm","Lower control arm","Front / rear control arms","Bushes and mounting bolts","Complete arm assembly"],
+"Ball Joints":["Upper ball joint","Lower ball joint","Press-in / bolt-on type","Dust boot and fitting hardware"],
+"Steering Racks":["Hydraulic steering rack","Electric power steering rack","Rack-and-pinion assembly","Inner tie rods","Rack boots and seals"],
+"Steering Columns":["Steering column assembly","Intermediate shaft","Universal joint","Electric steering motor","Column switches and couplings"],
+"Tie Rod Ends & Rack Ends":["Inner tie rod / rack end","Outer tie rod end","Left / right side","Adjusting sleeve and lock nut"],
+"Wheel Hubs & Bearings":["Front wheel hub","Rear wheel hub","Hub bearing assembly","ABS-integrated hub","Wheel studs and sensors"],
+"Power Steering Pumps":["Hydraulic power steering pump","Electric-hydraulic pump","Pump pulley","Reservoir and hoses","Pressure switch"]
+};
+const params=new URLSearchParams(location.search),category=params.get('category')||'Spare Parts',item=params.get('item')||'Part Subcategories';
+const list=data[item]||['Complete assembly','Left / right or front / rear options','Individual replacement components','Mounting brackets and fittings','Sensors, wiring and control units where applicable','Seals, gaskets and installation hardware'];
+document.getElementById('heading').textContent=item;
+document.getElementById('eyebrow').textContent='EX-JAPAN SPARE PARTS · '+category.toUpperCase();
+document.getElementById('intro').textContent='Explore what '+item+' includes. Choose the correct version for your vehicle and confirm fitment details with Spare Forge before ordering.';
+document.getElementById('items').innerHTML=list.map((x,i)=>'<div class="item"><b>PART / OPTION '+String(i+1).padStart(2,'0')+'</b><span>'+x+'</span></div>').join('');
+document.getElementById('back').href=category==='Body Parts'?'body-parts.html':category==='Engines'?'engines.html':category==='Gearboxes & Transmissions'?'gearboxes.html':category==='Cooling System'?'cooling.html':category==='Braking System'?'braking.html':category==='Lighting System'?'lighting.html':'suspension.html';
+</script></body></html>
