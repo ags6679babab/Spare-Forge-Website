@@ -169,13 +169,16 @@ footer{text-align:center;background:#05080c;padding:27px 6%;color:var(--muted);f
 <div class="field"><label for="partno">OEM / part number</label><input id="partno" placeholder="Enter if available"></div>
 <div class="field"><label for="quantity">Quantity</label><input id="quantity" type="number" min="1" value="1"></div>
 <div class="field wide"><label for="details">Additional details</label><textarea id="details" rows="3" placeholder="Share dimensions, connector details, photos available or condition preference"></textarea></div>
+<div class="field"><label for="customerName">Customer name *</label><input id="customerName" required placeholder="Customer name"></div>
+<div class="field"><label for="customerPhone">WhatsApp phone *</label><input id="customerPhone" required placeholder="WhatsApp phone"></div>
+<div class="field"><label for="customerLocation">Town / delivery location *</label><input id="customerLocation" required placeholder="Town / delivery location"></div>
 </div><button class="btn" type="submit">SEND COOLING PART ENQUIRY</button></form></section>
 </main>
 <footer><strong style="color:#fff">SPARE FORGE</strong><br>Premium Ex-Japan Automotive Spare Parts<br><a href="https://wa.me/254112752649">WhatsApp: +254 112 752 649</a><br>© 2026 Spare Forge</footer><div class="lightbox" id="photoViewer" onclick="closePhoto()"><button type="button" onclick="closePhoto()">CLOSE ✕</button><img id="largePhoto" alt="Enlarged cooling part photo"></div>
 <script>
 function openPhoto(img){document.getElementById('largePhoto').src=img.src;document.getElementById('largePhoto').alt=img.alt;document.getElementById('photoViewer').classList.add('open')}function closePhoto(){document.getElementById('photoViewer').classList.remove('open');document.getElementById('largePhoto').src=''}function filterCards(){const q=document.getElementById('search').value.toLowerCase().trim(),t=document.getElementById('type').value;document.querySelectorAll('#cards .card').forEach(c=>{c.style.display=(!q||(c.innerText+' '+c.dataset.search).toLowerCase().includes(q))&&(!t||c.dataset.type===t)?'block':'none'})}
 function choose(v){document.getElementById('part').value=v}
-function sendRequest(e){e.preventDefault();const fields=[['Cooling part','part'],['Vehicle make','make'],['Vehicle model','model'],['Production year','year'],['Engine code','engine'],['Chassis / frame','chassis'],['OEM / part number','partno'],['Quantity','quantity'],['Additional details','details']];let msg='Hello Spare Forge, I need a cooling system part.';fields.forEach(([label,id])=>{const v=document.getElementById(id).value.trim();if(v)msg+='\n'+label+': '+v});window.location.href='https://wa.me/254112752649?text='+encodeURIComponent(msg)}
+function sendRequest(e){e.preventDefault();const fields=[['Customer name','customerName'],['WhatsApp phone','customerPhone'],['Town / delivery location','customerLocation'],['Cooling part','part'],['Vehicle make','make'],['Vehicle model','model'],['Production year','year'],['Engine code','engine'],['Chassis / frame','chassis'],['OEM / part number','partno'],['Quantity','quantity'],['Additional details','details']];let msg='Hello Spare Forge, I need a cooling system part.';fields.forEach(([label,id])=>{const v=document.getElementById(id).value.trim();if(v)msg+='\n'+label+': '+v});window.location.href='https://wa.me/254112752649?text='+encodeURIComponent(msg)}
 </script>
 
 <script>
