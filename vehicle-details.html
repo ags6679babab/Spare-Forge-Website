@@ -7,7 +7,12 @@
 <div class="field"><label for="component">Component</label><input id="component" required placeholder="e.g. Radiator assembly"></div>
 <div class="field"><label for="partType">Part type</label><input id="partType" required placeholder="e.g. Aluminium radiator"></div>
 <div class="field"><label for="vehicle">Vehicle make & model</label><input id="vehicle" required placeholder="e.g. Toyota Land Cruiser Prado"></div>
-<div class="field"><label for="engineNumber">Engine number</label><input id="engineNumber" placeholder="Enter the stamped engine serial number"></div>
+<div class="field"><label for="productionYear">Production year</label><input id="productionYear" inputmode="numeric" placeholder="e.g. 2018"></div>
+<div class="field"><label for="engineNumber">Engine code / number</label><input id="engineNumber" placeholder="e.g. 2TR-FE or stamped engine number"></div>
+<div class="field"><label for="chassis">Chassis / frame number</label><input id="chassis" placeholder="Enter if available"></div>
+<div class="field"><label for="transmission">Transmission / gearbox code</label><input id="transmission" placeholder="e.g. A750F"></div>
+<div class="field"><label for="partNumber">OEM / part number</label><input id="partNumber" placeholder="Enter if available"></div>
+<div class="field"><label for="position">Position / side</label><input id="position" placeholder="Front / rear / left / right"></div>
 <div class="field wide"><label for="customerName">Customer full name *</label><input id="customerName" required autocomplete="name" placeholder="Enter your full name"></div>
 <div class="field"><label for="customerPhone">Phone / WhatsApp number *</label><input id="customerPhone" required type="tel" autocomplete="tel" placeholder="e.g. +254 7XX XXX XXX"></div>
 <div class="field"><label for="customerEmail">Email address</label><input id="customerEmail" type="email" autocomplete="email" placeholder="name@example.com"></div>
@@ -20,5 +25,5 @@ document.getElementById('category').value=v('group');
 document.getElementById('component').value=v('component');
 document.getElementById('partType').value=v('type');
 document.getElementById('vehicle').value=[v('make'),v('model')].filter(Boolean).join(' ');
-function sendRequest(e){e.preventDefault();const rows=[['Category','category'],['Component','component'],['Part type','partType'],['Vehicle make and model','vehicle'],['Engine number','engineNumber'],['Customer name','customerName'],['Customer phone / WhatsApp','customerPhone'],['Customer email','customerEmail'],['Town / delivery location','customerLocation'],['Quantity required','quantity']];let msg='Hello Spare Forge, please help me with this spare part enquiry:\\n'+rows.map(([label,id])=>label+': '+document.getElementById(id).value.trim()).join('\\n');location.href='https://wa.me/254112752649?text='+encodeURIComponent(msg)}
+function sendRequest(e){e.preventDefault();const rows=[['Category','category'],['Component','component'],['Part type','partType'],['Vehicle make and model','vehicle'],['Production year','productionYear'],['Engine code / number','engineNumber'],['Chassis / frame number','chassis'],['Transmission / gearbox code','transmission'],['OEM / part number','partNumber'],['Position / side','position'],['Customer name','customerName'],['Customer phone / WhatsApp','customerPhone'],['Customer email','customerEmail'],['Town / delivery location','customerLocation'],['Quantity required','quantity']];const lines=rows.map(([label,id])=>{const value=document.getElementById(id).value.trim();return value?label+': '+value:''}).filter(Boolean);const msg='Hello Spare Forge, please help me with this spare part enquiry:\\n\\n'+lines.join('\\n');window.open('https://wa.me/254112752649?text='+encodeURIComponent(msg),'_blank','noopener')}
 </script></body></html>
