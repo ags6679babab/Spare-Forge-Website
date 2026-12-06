@@ -65,6 +65,33 @@ footer a{color:var(--blue);text-decoration:none}
 
 /* Separate subcategory directory links */
 .subcategory-link{display:block;margin:8px 0;text-align:center;background:#0b1a2a!important;border-color:#168cff!important;color:#8acaff!important}
+
+/* Spare Forge compact horizontal engine-card layout */
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:14px}
+.grid .card{display:flex;flex-direction:row;align-items:stretch;padding:0;min-width:0}
+.grid .card>.engine-photo{width:38%;height:auto;min-height:190px;max-height:260px;object-fit:contain;padding:8px;border:0;border-right:1px solid var(--line);background:radial-gradient(circle at center,#23496d,#101923 70%)}
+.grid .card>.photo-hint,.grid .card>.photo-credit{display:none}
+.grid .card>.content{flex:1;min-width:0;padding:13px;display:flex;flex-direction:column;justify-content:center}
+.grid .card .desc{display:none!important}
+.grid .card .specs{display:block!important;columns:2;column-gap:16px;color:#c2cfdd;font-size:11px;line-height:1.65;margin:9px 0;padding:9px;background:#0c1520;border:1px solid #263849;border-radius:6px}
+.grid .card .tag{font-size:10px;align-self:flex-start}
+.grid .card h3{font-size:17px;line-height:1.25;margin:0 0 8px}
+.grid .card .subcategory-link{font-size:11px;padding:9px 7px;margin:5px 0}
+.grid .card .price-panel{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0;padding:9px}
+.grid .card .origin-label,.grid .card .price-display{grid-column:1/-1}
+.grid .card .price-display{font-size:14px;margin:0}
+.grid .card .bargain-label{grid-column:1/-1;margin:0;font-size:10px}
+.grid .card .bargain-input{padding:8px;font-size:12px}
+.grid .card .bargain-button{grid-column:1/-1;margin:0;padding:9px;font-size:10px}
+.grid .card .btn:not(.subcategory-link){margin-top:7px;padding:10px 7px;font-size:11px}
+@media(max-width:600px){
+ .grid{grid-template-columns:1fr;gap:11px}
+ .grid .card>.engine-photo{width:34%;min-height:180px;max-height:230px}
+ .grid .card>.content{padding:10px}
+ .grid .card h3{font-size:16px}
+ .grid .card .specs{font-size:10px;column-gap:10px}
+}
+
 </style>
 </head>
 <body>
