@@ -12,10 +12,9 @@ alter table public.products add column if not exists offer_price numeric(12,2);
 alter table public.products add column if not exists active boolean not null default true;
 alter table public.products add column if not exists updated_at timestamptz not null default now();
 
--- Ensure the admin's name-based upsert has a matching unique constraint.
-create unique index if not exists products_name_unique_idx
-  on public.products (name)
-  where name is not null;
+-- Product names are intentionally NOT unique: the same label can occur in different groups.
+-- The admin portal inserts new rows and edits existing rows by their UUID.
+drop index if exists public.products_name_unique_idx;
 
 -- Refresh the API schema cache so the website can see the new columns.
 notify pgrst, 'reload schema';
