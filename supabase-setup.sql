@@ -4,7 +4,7 @@ create extension if not exists pgcrypto;
 
 create table if not exists public.products (
   id uuid primary key default gen_random_uuid(),
-  name text not null unique,
+  name text not null,
   category text not null,
   was_price numeric(12,2),
   offer_price numeric(12,2),
@@ -73,6 +73,10 @@ alter table public.products add column if not exists description text;
 alter table public.products add column if not exists image_url text;
 alter table public.products add column if not exists part_number text;
 alter table public.products add column if not exists active boolean not null default true;
+
+-- A part name may repeat across different vehicle groups/categories.
+alter table public.products drop constraint if exists products_name_key;
+drop index if exists public.products_name_unique_idx;
 
 insert into storage.buckets (id,name,public,file_size_limit,allowed_mime_types)
 values ('spare-part-photos','spare-part-photos',true,10485760,array['image/jpeg','image/png','image/webp'])
