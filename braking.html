@@ -47,6 +47,36 @@ footer{text-align:center;padding:28px 6%;background:#04070b;border-top:1px solid
 
 /* Separate subcategory directory links */
 .subcategory-link{display:block;margin:8px 0;text-align:center;background:#0b1a2a!important;border-color:#168cff!important;color:#8acaff!important}
+
+/* Spare Forge unified spare-part card format */
+.card{display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(155deg,#142130,#0d1722 72%);border:1px solid #304b63;border-radius:16px;box-shadow:0 10px 28px #0005}
+.card>.photo,.card>.part-photo{display:block;width:100%;height:clamp(230px,34vw,390px);min-height:230px;position:relative;overflow:hidden;background:#08121d;border-bottom:1px solid #304b63}
+.card>.photo img,.card>.part-photo img{display:block;width:100%;height:100%;max-height:none;object-fit:cover;object-position:center}
+.card>.content,.card>.body,.card>.card-body{display:flex;flex-direction:column;gap:12px;padding:18px}
+.card .tag{align-self:flex-start;margin:0}
+.card h3{font-size:clamp(22px,3vw,30px);line-height:1.15;margin:0;color:#f5f8fc}
+.card .subcategory-link{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;width:100%;margin:0}
+.card .price-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"origin origin" "price offer" "price submit";align-items:center;gap:9px 14px;padding:16px;margin:0;border:1px solid #34536e;border-radius:14px;background:#091522}
+.card .origin-label{grid-area:origin;display:inline-flex;justify-self:start;align-items:center;border:1px solid #3b82b7;border-radius:30px;padding:7px 13px;color:#9bd1ff;font-weight:800;letter-spacing:.5px}
+.card .price-display{grid-area:price;font-size:clamp(20px,3vw,28px);font-weight:800;line-height:1.2;margin:0}
+.card .bargain-label{grid-area:offer;display:block;margin:0;font-size:13px;color:#c8d5e3}
+.card .bargain-input{display:block;width:100%;margin-top:7px;min-height:46px;padding:11px 13px;border:1px solid #3b5872;border-radius:9px;background:#07111b;color:#fff}
+.card .bargain-button{grid-area:submit;width:100%;min-height:46px;margin:0;padding:11px;font-weight:800}
+.card .specs,.card .spec,.card .check{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 16px;padding:16px;margin:0;border:1px solid #30485d;border-radius:13px;background:#091521;color:#dce7f2;font-size:14px;line-height:1.6}
+.card .specs>*{min-width:0}
+.card .desc{margin:0;padding:12px 14px;border-left:3px solid #168cff;background:#0b1724;color:#c4d0dc;line-height:1.65}
+.card .btn:not(.subcategory-link){display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin:0;text-align:center;font-weight:800}
+@media(max-width:620px){
+ .card>.photo,.card>.part-photo{height:260px;min-height:230px}
+ .card>.content,.card>.body,.card>.card-body{padding:13px;gap:10px}
+ .card .price-panel{grid-template-columns:1fr 1fr;gap:8px;padding:12px}
+ .card .price-display{font-size:19px}
+ .card .bargain-label{font-size:12px}
+ .card .bargain-input{font-size:13px;padding:10px 8px}
+ .card .bargain-button{font-size:12px;padding:10px 5px}
+ .card .specs,.card .spec,.card .check{grid-template-columns:1fr 1fr;gap:7px 9px;padding:12px;font-size:12px}
+}
+
 </style></head><body>
 <header><a class="logo" href="index.html">SPARE<span> FORGE</span></a><nav><a href="index.html">HOME</a><a href="engines.html">ENGINES</a><a href="gearboxes.html">GEARBOXES</a><a href="cooling.html">COOLING</a><a href="suspension.html">SUSPENSION</a><a href="parts.html">ALL PARTS</a><a href="https://wa.me/254112752649">WHATSAPP</a></nav></header>
 <section class="hero"><div class="kicker">SPARE FORGE / EX-JAPAN SOURCING / KENYA</div><h1>STOP WITH<br><span>CONFIDENCE.</span></h1><p>Explore braking components sourced for passenger vehicles, SUVs, pickups and commercial applications. We check the vehicle identification and component references before confirming fitment or availability.</p><div class="actions"><a class="btn" href="#catalogue">EXPLORE BRAKE PARTS</a><a class="btn alt" href="#request">REQUEST A COMPONENT</a></div></section>
