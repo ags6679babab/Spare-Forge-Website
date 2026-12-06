@@ -1,6 +1,6 @@
-// Public Supabase project settings. The anon key is designed for browser use;
-// never place a service_role key or GitHub personal access token here.
+// Public Supabase project settings. The publishable key is intended for browser use.
+// Never place a secret/service_role key or GitHub token here.
 window.SPARE_FORGE_SUPABASE = {
-  url: "https://xpcgqkpzrfykrcuuhmly.supabase.co",
-  anonKey: "sb_publishable_Q52j9gqL9AofQj4eT_23Mg_wY94DrNH"
+  url: "https://xpcgqkpzrfvkrcuuhmly.supabase.co",
+  anonKey: "sb_publishable_9VbyS8VrNpLVpwH1Qj-MKg_EdCKekx_"
 };
