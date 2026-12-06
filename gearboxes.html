@@ -83,6 +83,77 @@ h3{font-size:19px;margin:0 0 8px}.desc{font-size:13px;color:var(--muted);line-he
  .card .specs,.card .spec,.card .check{grid-template-columns:1fr 1fr;gap:7px 9px;padding:12px;font-size:12px}
 }
 
+
+/* Final responsive gearbox catalogue grid */
+#cards.grid{
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ align-items:stretch;
+ gap:22px!important;
+ width:100%;
+}
+#cards.grid>.card{
+ display:flex!important;
+ flex-direction:column!important;
+ min-width:0!important;
+ width:auto!important;
+ padding:0!important;
+ overflow:hidden!important;
+ border:1px solid #304b63;
+ border-radius:15px;
+ background:linear-gradient(155deg,#142130,#0d1722 72%);
+ box-shadow:0 8px 24px #0004;
+}
+#cards.grid>.card>.photo{
+ width:100%!important;
+ height:220px!important;
+ min-height:220px!important;
+ margin:0!important;
+ flex:none;
+}
+#cards.grid>.card>.photo img{
+ width:100%!important;height:100%!important;object-fit:cover!important;
+}
+#cards.grid>.card>.content{
+ display:flex!important;flex:1;flex-direction:column;gap:12px!important;
+ padding:17px!important;min-width:0;
+}
+#cards.grid>.card .tag{margin:0!important;align-self:flex-start}
+#cards.grid>.card h3{font-size:21px!important;line-height:1.2;margin:0!important}
+#cards.grid>.card .desc{
+ display:block!important;min-height:0!important;margin:0!important;
+ color:#b8c3d1;font-size:13px;line-height:1.5;
+}
+#cards.grid>.card .subcategory-link{width:100%;min-height:46px;margin:0!important}
+#cards.grid>.card .price-panel{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+ grid-template-areas:"origin origin" "price price" "offer offer" "submit submit"!important;
+ gap:8px!important;padding:13px!important;margin:0!important;min-width:0;
+}
+#cards.grid>.card .price-display{font-size:19px!important;margin:0!important}
+#cards.grid>.card .bargain-label{font-size:12px!important;min-width:0;margin:0!important}
+#cards.grid>.card .bargain-input{width:100%;min-width:0;font-size:14px;padding:11px!important}
+#cards.grid>.card .bargain-button{width:100%;min-height:42px;font-size:12px;padding:10px!important;margin:0!important}
+#cards.grid>.card .specs{
+ display:block!important;margin:0!important;padding:12px!important;
+ border:1px solid #293f53;border-radius:9px;background:#0b1520;
+ font-size:12px;line-height:1.6;overflow-wrap:anywhere;
+}
+#cards.grid>.card .btn:not(.subcategory-link){width:100%;margin-top:auto;text-align:center}
+@media(max-width:1000px){
+ #cards.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}
+}
+@media(max-width:620px){
+ #cards.grid{grid-template-columns:minmax(0,1fr)!important;gap:18px!important}
+ #cards.grid>.card>.photo{height:250px!important;min-height:250px!important}
+ #cards.grid>.card>.content{padding:16px!important;gap:11px!important}
+ #cards.grid>.card h3{font-size:22px!important}
+ #cards.grid>.card .price-panel{grid-template-areas:"origin origin" "price price" "offer submit"!important;align-items:end}
+ #cards.grid>.card .bargain-label{grid-area:offer}
+ #cards.grid>.card .bargain-button{grid-area:submit}
+}
+
 </style>
 </head>
 <body>
