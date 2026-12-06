@@ -190,6 +190,30 @@ footer a{color:var(--blue);text-decoration:none}
  .grid .card .bargain-button{font-size:11px;padding:11px 5px}
  .grid .card .specs{grid-template-columns:1fr 1fr;gap:7px 10px;padding:12px;font-size:12px;line-height:1.65}
 }
+
+/* Final alignment for every engine card to the supplied reference */
+.grid .card .reference-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:2px 0 8px}
+.grid .card .reference-actions .subcategory-link{flex:1 1 280px;width:auto;display:flex;justify-content:center;margin:0}
+.grid .card .reference-actions .origin-label{display:inline-flex;justify-self:auto;grid-column:auto;font-size:13px;padding:8px 14px;white-space:nowrap}
+.grid .card .price-panel{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;align-items:center;gap:8px 18px;padding:16px;margin:4px 0;border:1px solid #304d67;border-radius:13px;background:#0b1724}
+.grid .card .price-panel>.origin-label{display:none}
+.grid .card .price-display{grid-column:1;grid-row:1/3;font-size:clamp(21px,3vw,28px);margin:0}
+.grid .card .bargain-label{grid-column:2;grid-row:1;font-size:14px;margin:0}
+.grid .card .bargain-button{grid-column:2;grid-row:2;padding:13px;font-size:14px}
+.grid .card .specs{display:grid!important;grid-template-columns:1fr 1fr;columns:initial;gap:7px 18px;padding:16px;margin:4px 0;border:1px solid #30475d;border-radius:13px;background:#0a1520;color:#e1eaf4;font-size:14px;line-height:1.65}
+.grid .card .specs>div{min-width:0;break-inside:avoid}
+@media(max-width:600px){
+ .grid .card .reference-actions{align-items:stretch}
+ .grid .card .reference-actions .subcategory-link{flex-basis:100%}
+ .grid .card .reference-actions .origin-label{align-self:flex-start}
+ .grid .card .price-panel{grid-template-columns:1fr 1fr;padding:12px;gap:8px}
+ .grid .card .price-display{font-size:20px}
+ .grid .card .bargain-label{font-size:12px}
+ .grid .card .bargain-input{padding:11px 8px;font-size:13px}
+ .grid .card .bargain-button{font-size:11px;padding:11px 5px}
+ .grid .card .specs{grid-template-columns:1fr 1fr;gap:7px 10px;padding:12px;font-size:12px;line-height:1.65}
+}
+
 </style>
 </head>
 <body>
@@ -220,45 +244,40 @@ footer a{color:var(--blue);text-decoration:none}
  <button class="bargain-button" type="button" onclick="sendBargain(this)">SUBMIT YOUR OFFER</button>
  </div><div class="specs"><div>⚙️ &nbsp; Engine family: &nbsp; TR</div><div>⛽ &nbsp; Fuel: &nbsp; Petrol</div><div>▣ &nbsp; Displacement: &nbsp; 2,694 cc (2.7L)</div><div>🛡️ &nbsp; Condition: &nbsp; Ex-Japan (Used)</div><div>🔧 &nbsp; Configuration: &nbsp; Inline-4</div><div>🏅 &nbsp; Warranty: &nbsp; Confirm on quotation</div><div>🚘 &nbsp; Application: &nbsp; Confirm by chassis and year</div><div>📦 &nbsp; Stock: &nbsp; Check availability</div></div><a class="btn" href="https://wa.me/254112752649?text=Hello%20Spare%20Forge%2C%20please%20check%20availability%20and%20price%20for%20a%20Toyota%202TR-FE%20complete%20engine.">☏ &nbsp; ENQUIRE ABOUT THIS ENGINE</a></div></article>
 <article class="card" data-search="toyota 1kd-ftv 1kd ftv 3.0 diesel turbo" data-fuel="diesel"><img class="engine-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Toyota_1KD-FTV_Engine.jpg?width=900" alt="Toyota 1KD-FTV complete engine photograph" loading="lazy"><p class="photo-credit"><a href="https://commons.wikimedia.org/wiki/File:Toyota_1KD-FTV_Engine.jpg" target="_blank" rel="noopener">Photo: Iamjosemon • CC BY 4.0 — source & licence</a></p><div class="content"><span class="tag">DIESEL • 3.0L TURBO</span><h3>Toyota 1KD-FTV</h3><a class="btn subcategory-link" href="category-details.html?category=Engines&item=Toyota%201KD-FTV">VIEW ALL PARTS & OPTIONS →</a><div class="price-panel" data-was-price="" data-offer-price="">
- <span class="origin-label">EX-JAPAN SPARE PARTS</span>
  <div class="price-display">Price on Request</div>
  <label class="bargain-label">Your offer / Bargain price (KSh)
  <input class="bargain-input" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter your offer">
  </label>
  <button class="bargain-button" type="button" onclick="sendBargain(this)">SUBMIT YOUR OFFER</button>
- </div><p class="specs">Engine family: KD<br>Displacement: 2,982 cc<br>Configuration: Inline-4 turbo diesel<br>Application: Confirm by chassis and year<br>Condition: Confirm per unit<br>Price: Request quotation<br>Warranty: Confirm on quotation<br>Stock: Check availability</p><a class="btn" href="https://wa.me/254112752649?text=Hello%20Spare%20Forge%2C%20please%20check%20availability%20and%20price%20for%20a%20Toyota%201KD-FTV%20complete%20engine.">ENQUIRE ABOUT THIS ENGINE</a></div></article>
+ </div><div class="specs"><div>Engine family: KD</div><div>Displacement: 2,982 cc</div><div>Configuration: Inline-4 turbo diesel</div><div>Application: Confirm by chassis and year</div><div>Condition: Confirm per unit</div><div>Price: Request quotation</div><div>Warranty: Confirm on quotation</div><div>Stock: Check availability</div></div><a class="btn" href="https://wa.me/254112752649?text=Hello%20Spare%20Forge%2C%20please%20check%20availability%20and%20price%20for%20a%20Toyota%201KD-FTV%20complete%20engine.">ENQUIRE ABOUT THIS ENGINE</a></div></article>
 <article class="card" data-search="toyota 1nz-fe 1nz fe 1.5 petrol" data-fuel="petrol"><img class="engine-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Toyota_1NZ-FE_engine_001.JPG?width=900" alt="Toyota 1NZ-FE complete engine photograph" loading="lazy"><p class="photo-credit"><a href="https://commons.wikimedia.org/wiki/File:Toyota_1NZ-FE_engine_001.JPG" target="_blank" rel="noopener">Photo: Tennen-Gas • CC BY-SA / GFDL — source & licence</a></p><div class="content"><span class="tag">PETROL • 1.5L</span><h3>Toyota 1NZ-FE</h3><a class="btn subcategory-link" href="category-details.html?category=Engines&item=Toyota%201NZ-FE">VIEW ALL PARTS & OPTIONS →</a><div class="price-panel" data-was-price="" data-offer-price="">
- <span class="origin-label">EX-JAPAN SPARE PARTS</span>
  <div class="price-display">Price on Request</div>
  <label class="bargain-label">Your offer / Bargain price (KSh)
  <input class="bargain-input" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter your offer">
  </label>
  <button class="bargain-button" type="button" onclick="sendBargain(this)">SUBMIT YOUR OFFER</button>
- </div><p class="specs">Engine family: NZ<br>Displacement: 1,496 cc<br>Configuration: Inline-4<br>Application: Confirm by chassis and year<br>Condition: Confirm per unit<br>Price: Request quotation<br>Warranty: Confirm on quotation<br>Stock: Check availability</p><a class="btn" href="https://wa.me/254112752649?text=Hello%20Spare%20Forge%2C%20please%20check%20availability%20and%20price%20for%20a%20Toyota%201NZ-FE%20complete%20engine.">ENQUIRE ABOUT THIS ENGINE</a></div></article>
+ </div><div class="specs"><div>Engine family: NZ</div><div>Displacement: 1,496 cc</div><div>Configuration: Inline-4</div><div>Application: Confirm by chassis and year</div><div>Condition: Confirm per unit</div><div>Price: Request quotation</div><div>Warranty: Confirm on quotation</div><div>Stock: Check availability</div></div><a class="btn" href="https://wa.me/254112752649?text=Hello%20Spare%20Forge%2C%20please%20check%20availability%20and%20price%20for%20a%20Toyota%201NZ-FE%20complete%20engine.">ENQUIRE ABOUT THIS ENGINE</a></div></article>
 <article class="card" data-search="toyota 2jz-ge 2jz ge 3.0 petrol" data-fuel="petrol"><img class="engine-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/2WD_Hilux_2JZ.jpg?width=900" alt="Toyota 2JZ-GE complete engine photograph" loading="lazy"><p class="photo-credit"><a href="https://commons.wikimedia.org/wiki/File:2WD_Hilux_2JZ.jpg" target="_blank" rel="noopener">Photo: Miguel Sanchez 2JZ • CC BY-SA 3.0 — source & licence</a></p><div class="content"><span class="tag">PETROL • 3.0L</span><h3>Toyota 2JZ-GE</h3><a class="btn subcategory-link" href="category-details.html?category=Engines&item=Toyota%202JZ-GE">VIEW ALL PARTS & OPTIONS →</a><div class="price-panel" data-was-price="" data-offer-price="">
- <span class="origin-label">EX-JAPAN SPARE PARTS</span>
  <div class="price-display">Price on Request</div>
  <label class="bargain-label">Your offer / Bargain price (KSh)
  <input class="bargain-input" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter your offer">
  </label>
  <button class="bargain-button" type="button" onclick="sendBargain(this)">SUBMIT YOUR OFFER</button>
- </div><p class="specs">Engine family: JZ<br>Displacement: 2,997 cc<br>Configuration: Inline-6 naturally aspirated<br>Application: Confirm by chassis and year<br>Condition: Confirm per unit<br>Price: Request quotation<br>Warranty: Confirm on quotation<br>Stock: Check availability</p><a class="btn" href="https://wa.me/254112752649?text=Hello%20Spare%20Forge%2C%20please%20check%20availability%20and%20price%20for%20a%20Toyota%202JZ-GE%20complete%20engine.">ENQUIRE ABOUT THIS ENGINE</a></div></article>
+ </div><div class="specs"><div>Engine family: JZ</div><div>Displacement: 2,997 cc</div><div>Configuration: Inline-6 naturally aspirated</div><div>Application: Confirm by chassis and year</div><div>Condition: Confirm per unit</div><div>Price: Request quotation</div><div>Warranty: Confirm on quotation</div><div>Stock: Check availability</div></div><a class="btn" href="https://wa.me/254112752649?text=Hello%20Spare%20Forge%2C%20please%20check%20availability%20and%20price%20for%20a%20Toyota%202JZ-GE%20complete%20engine.">ENQUIRE ABOUT THIS ENGINE</a></div></article>
 <article class="card" data-search="toyota 2jz-gte 2jz gte 3.0 petrol twin turbo" data-fuel="petrol"><img class="engine-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Tuned_2JZ-GTE_engine.jpg?width=900" alt="Toyota 2JZ-GTE complete engine photograph" loading="lazy"><p class="photo-credit"><a href="https://commons.wikimedia.org/wiki/File:Tuned_2JZ-GTE_engine.jpg" target="_blank" rel="noopener">Photo: chen chin • CC BY 2.0 — source & licence</a></p><div class="content"><span class="tag">PETROL • 3.0L TWIN TURBO</span><h3>Toyota 2JZ-GTE</h3><a class="btn subcategory-link" href="category-details.html?category=Engines&item=Toyota%202JZ-GTE">VIEW ALL PARTS & OPTIONS →</a><div class="price-panel" data-was-price="" data-offer-price="">
- <span class="origin-label">EX-JAPAN SPARE PARTS</span>
  <div class="price-display">Price on Request</div>
  <label class="bargain-label">Your offer / Bargain price (KSh)
  <input class="bargain-input" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter your offer">
  </label>
  <button class="bargain-button" type="button" onclick="sendBargain(this)">SUBMIT YOUR OFFER</button>
- </div><p class="specs">Engine family: JZ<br>Displacement: 2,997 cc<br>Configuration: Inline-6 twin turbo<br>Application: Confirm by chassis and year<br>Condition: Confirm per unit<br>Price: Request quotation<br>Warranty: Confirm on quotation<br>Stock: Check availability</p><a class="btn" href="https://wa.me/254112752649?text=Hello%20Spare%20Forge%2C%20please%20check%20availability%20and%20price%20for%20a%20Toyota%202JZ-GTE%20complete%20engine.">ENQUIRE ABOUT THIS ENGINE</a></div></article>
+ </div><div class="specs"><div>Engine family: JZ</div><div>Displacement: 2,997 cc</div><div>Configuration: Inline-6 twin turbo</div><div>Application: Confirm by chassis and year</div><div>Condition: Confirm per unit</div><div>Price: Request quotation</div><div>Warranty: Confirm on quotation</div><div>Stock: Check availability</div></div><a class="btn" href="https://wa.me/254112752649?text=Hello%20Spare%20Forge%2C%20please%20check%20availability%20and%20price%20for%20a%20Toyota%202JZ-GTE%20complete%20engine.">ENQUIRE ABOUT THIS ENGINE</a></div></article>
 <article class="card" data-search="toyota 1gr-fe 1gr fe 4.0 petrol v6" data-fuel="petrol"><img class="engine-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Toyota_1GR-FE_engine_001.JPG?width=900" alt="Toyota 1GR-FE complete engine photograph" loading="lazy"><p class="photo-credit"><a href="https://commons.wikimedia.org/wiki/File:Toyota_1GR-FE_engine_001.JPG" target="_blank" rel="noopener">Photo: Tennen-Gas • CC BY-SA / GFDL — source & licence</a></p><div class="content"><span class="tag">PETROL • 4.0L V6</span><h3>Toyota 1GR-FE</h3><a class="btn subcategory-link" href="category-details.html?category=Engines&item=Toyota%201GR-FE">VIEW ALL PARTS & OPTIONS →</a><div class="price-panel" data-was-price="" data-offer-price="">
- <span class="origin-label">EX-JAPAN SPARE PARTS</span>
  <div class="price-display">Price on Request</div>
  <label class="bargain-label">Your offer / Bargain price (KSh)
  <input class="bargain-input" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter your offer">
  </label>
  <button class="bargain-button" type="button" onclick="sendBargain(this)">SUBMIT YOUR OFFER</button>
- </div><p class="specs">Engine family: GR<br>Displacement: 3,956 cc<br>Configuration: V6<br>Application: Confirm by chassis and year<br>Condition: Confirm per unit<br>Price: Request quotation<br>Warranty: Confirm on quotation<br>Stock: Check availability</p><a class="btn" href="https://wa.me/254112752649?text=Hello%20Spare%20Forge%2C%20please%20check%20availability%20and%20price%20for%20a%20Toyota%201GR-FE%20complete%20engine.">ENQUIRE ABOUT THIS ENGINE</a></div></article>
+ </div><div class="specs"><div>Engine family: GR</div><div>Displacement: 3,956 cc</div><div>Configuration: V6</div><div>Application: Confirm by chassis and year</div><div>Condition: Confirm per unit</div><div>Price: Request quotation</div><div>Warranty: Confirm on quotation</div><div>Stock: Check availability</div></div><a class="btn" href="https://wa.me/254112752649?text=Hello%20Spare%20Forge%2C%20please%20check%20availability%20and%20price%20for%20a%20Toyota%201GR-FE%20complete%20engine.">ENQUIRE ABOUT THIS ENGINE</a></div></article>
 </div>
 <div class="empty" id="empty">No matching engine reference found. Send us your engine code on WhatsApp and we can help source it.</div>
 <div class="note"><strong style="color:#fff">Important fitment check:</strong> Engine code alone may not confirm a direct fit. Before ordering, share the vehicle make/model, production year, chassis or frame number, transmission type and current engine code. Price, condition, warranty and availability must be confirmed for each enquiry.</div>
