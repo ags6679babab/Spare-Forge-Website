@@ -66,6 +66,46 @@ main{padding:40px 6% 65px}.intro{color:var(--muted);line-height:1.7;font-size:13
  .card .specs,.card .spec,.card .check{grid-template-columns:1fr 1fr;gap:7px 9px;padding:12px;font-size:12px}
 }
 
+
+/* Mobile sideways catalogue: full-width readable cards in a horizontal swipe row */
+@media(max-width:700px){
+ #cards.grid{
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  align-items:stretch;
+  gap:14px!important;
+  width:100%;
+  overflow-x:auto!important;
+  overflow-y:hidden;
+  padding:2px 2px 16px;
+  scroll-snap-type:x mandatory;
+  scroll-padding-inline:2px;
+  -webkit-overflow-scrolling:touch;
+ }
+ #cards.grid>.card{
+  flex:0 0 min(86vw,430px)!important;
+  width:min(86vw,430px)!important;
+  min-width:min(86vw,430px)!important;
+  scroll-snap-align:start;
+  overflow:hidden;
+ }
+ #cards.grid>.card>.photo{height:250px!important;min-height:250px!important}
+ #cards.grid>.card>.body{padding:14px!important;gap:11px!important}
+ #cards.grid>.card .price-panel{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  grid-template-areas:"origin origin" "price offer" "price submit"!important;
+  gap:9px 12px!important;
+  padding:13px!important;
+  min-width:0;
+ }
+ #cards.grid>.card .price-display{font-size:clamp(19px,5vw,24px)!important;overflow-wrap:anywhere}
+ #cards.grid>.card .bargain-label{font-size:12px!important;min-width:0}
+ #cards.grid>.card .bargain-input{min-width:0;width:100%;font-size:13px!important;padding:10px 8px!important}
+ #cards.grid>.card .bargain-button{font-size:11px!important;padding:10px 5px!important;min-width:0}
+ #cards.grid>.card .spec{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;gap:7px 10px!important;padding:12px!important;font-size:12px!important;overflow-wrap:anywhere}
+ #cards.grid>.card .desc{display:block!important}
+}
+
 </style></head><body>
 <header><a class="logo" href="index.html">SPARE<span> FORGE</span></a><nav><a href="index.html">HOME</a><a href="engines.html">ENGINES</a><a href="gearboxes.html">GEARBOXES</a><a href="cooling.html">COOLING</a><a href="suspension.html">SUSPENSION</a><a href="braking.html">BRAKING</a><a href="parts.html">ALL PARTS</a><a href="https://wa.me/254112752649">WHATSAPP</a></nav></header>
 <section class="hero"><div class="eyebrow">SPARE FORGE / EX-JAPAN SOURCING / KENYA</div><h1>SEE CLEARLY.<br><span>DRIVE WITH STYLE.</span></h1><p>Explore replacement and upgrade lighting for Japanese and other vehicle makes. From complete headlamp assemblies to LED modules and indicators, send the chassis number and lamp details so we can check the correct fitment.</p><div class="actions"><a class="btn" href="#catalogue">BROWSE LIGHTING</a><a class="btn alt" href="#request">REQUEST A LIGHT</a></div></section>
