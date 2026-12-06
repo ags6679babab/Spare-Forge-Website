@@ -136,6 +136,38 @@ footer a{color:var(--blue);text-decoration:none}
  .grid .card .specs{columns:1;font-size:10px;line-height:1.5}
 }
 
+
+/* FINAL ENGINE CARD FORMAT — match the supplied reference */
+.grid{display:grid;grid-template-columns:1fr;gap:20px;max-width:1100px;margin:0 auto}
+.grid .card{display:flex;flex-direction:column;width:100%;padding:0;border:1px solid #30475d;border-radius:16px;overflow:hidden;background:linear-gradient(145deg,#15202c,#0b141e)}
+.grid .card>.engine-photo{display:block;width:100%;height:clamp(260px,48vw,500px);min-height:0;max-height:none;object-fit:contain;padding:14px;margin:0;border:0;border-bottom:1px solid #30475d;background:radial-gradient(ellipse at center,#294d70 0%,#132438 58%,#09111b 100%);cursor:zoom-in}
+.grid .card>.content{width:100%;padding:18px;display:flex;flex-direction:column;gap:10px}
+.grid .card .tag{font-size:13px;margin:0;align-self:flex-start;padding:7px 12px}
+.grid .card h3{font-size:clamp(23px,4vw,34px);margin:0;line-height:1.2}
+.grid .card .subcategory-link{display:inline-flex;width:auto;align-self:flex-start;margin:8px 0;padding:13px 18px;font-size:14px}
+.grid .card .price-panel{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:10px 18px;padding:16px;margin:4px 0;border:1px solid #304d67;border-radius:13px;background:#0b1724}
+.grid .card .origin-label{grid-column:1/-1;font-size:13px;padding:7px 13px;justify-self:start}
+.grid .card .price-display{grid-column:1;font-size:clamp(21px,3vw,28px);margin:0}
+.grid .card .bargain-label{grid-column:2;grid-row:2/4;font-size:14px;margin:0}
+.grid .card .bargain-input{padding:13px;font-size:15px}
+.grid .card .bargain-button{grid-column:2;grid-row:4;padding:13px;font-size:14px}
+.grid .card .specs{display:grid;columns:initial;grid-template-columns:1fr 1fr;column-gap:22px;row-gap:0;padding:17px;margin:4px 0;border:1px solid #30475d;border-radius:13px;background:#0a1520;color:#e1eaf4;font-size:14px;line-height:1.9}
+.grid .card .btn:not(.subcategory-link){width:100%;padding:17px;font-size:17px;border-radius:10px;text-align:center;margin:4px 0 0}
+.grid .card .photo-hint,.grid .card>.photo-credit{display:none!important}
+@media(max-width:600px){
+ .grid{grid-template-columns:1fr;gap:15px}
+ .grid .card>.engine-photo{height:290px;min-height:290px;padding:10px;object-fit:contain}
+ .grid .card>.content{padding:13px;gap:9px}
+ .grid .card .subcategory-link{width:100%;justify-content:center;font-size:13px}
+ .grid .card .price-panel{grid-template-columns:1fr 1fr;gap:8px;padding:12px}
+ .grid .card .price-display{grid-column:1;align-self:center;font-size:20px}
+ .grid .card .bargain-label{grid-column:2;grid-row:2/4;font-size:12px}
+ .grid .card .bargain-input{padding:11px 8px;font-size:13px}
+ .grid .card .bargain-button{grid-column:2;grid-row:4;font-size:11px;padding:11px 5px}
+ .grid .card .specs{grid-template-columns:1fr 1fr;column-gap:12px;font-size:12px;line-height:1.75;padding:12px}
+ .grid .card .btn:not(.subcategory-link){font-size:15px;padding:16px}
+}
+
 </style>
 </head>
 <body>
