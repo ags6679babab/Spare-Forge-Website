@@ -185,6 +185,9 @@ main{padding:40px 6% 65px}.intro{color:var(--muted);line-height:1.7;font-size:13
 <div class="field"><label for="plug">Connector / plug details</label><input id="plug" placeholder="Shape, colour or photo available?"></div>
 <div class="field"><label for="colour">Colour / paint code (if needed)</label><input id="colour" placeholder="e.g. paint code"></div><div class="field"><label for="partno">OEM / part number</label><input id="partno" placeholder="Enter if available"></div>
 <div class="field wide"><label for="details">Additional details</label><textarea id="details" rows="3" placeholder="Grade, facelift, sensors, camera, condition preference and quantity"></textarea></div>
+<div class="field"><label for="customerName">Customer name *</label><input id="customerName" required placeholder="Customer name"></div>
+<div class="field"><label for="customerPhone">WhatsApp phone *</label><input id="customerPhone" required placeholder="WhatsApp phone"></div>
+<div class="field"><label for="customerLocation">Town / delivery location *</label><input id="customerLocation" required placeholder="Town / delivery location"></div>
 </div><button class="btn" type="submit">SEND BODY PART REQUEST ON WHATSAPP</button></form></section>
 </main><div class="lightbox" id="lightbox" onclick="closePhoto()"><button type="button" onclick="closePhoto()">CLOSE ✕</button><img id="largePhoto" alt="Expanded body part reference"></div>
 <footer><strong style="color:white">SPARE FORGE</strong><br>Premium Ex-Japan Automotive Spare Parts<br><a href="https://wa.me/254112752649">WhatsApp: +254 112 752 649</a><br>© 2026 Spare Forge</footer>
@@ -194,7 +197,7 @@ function choose(v){document.getElementById('part').value=v}
 function imageFallback(img){img.style.display='none';img.nextElementSibling.style.display='block'}
 function openPhoto(img){if(img.naturalWidth>0){document.getElementById('largePhoto').src=img.src;document.getElementById('lightbox').classList.add('open')}}
 function closePhoto(){document.getElementById('lightbox').classList.remove('open')}
-function sendRequest(e){e.preventDefault();const ids=['part','make','model','year','chassis','side','mirrorcamera','mirrorfeatures','pins','plug','colour','partno','details'],labels=['Body part','Vehicle make','Model','Production year','Chassis/frame','Position/side','Mirror camera','Mirror features','Connector pin count','Connector / plug details','Colour/paint code','OEM/part number','Additional details'];let msg='Hello Spare Forge, please help me source a body part.';ids.forEach((id,i)=>{const v=document.getElementById(id).value.trim();if(v)msg+='\n'+labels[i]+': '+v});window.location.href='https://wa.me/254112752649?text='+encodeURIComponent(msg)}
+function sendRequest(e){e.preventDefault();const ids=['customerName','customerPhone','customerLocation','part','make','model','year','chassis','side','mirrorcamera','mirrorfeatures','pins','plug','colour','partno','details'],labels=['Customer name','WhatsApp phone','Town / delivery location','Body part','Vehicle make','Model','Production year','Chassis/frame','Position/side','Mirror camera','Mirror features','Connector pin count','Connector / plug details','Colour/paint code','OEM/part number','Additional details'];let msg='Hello Spare Forge, please help me source a body part.';ids.forEach((id,i)=>{const v=document.getElementById(id).value.trim();if(v)msg+='\n'+labels[i]+': '+v});window.location.href='https://wa.me/254112752649?text='+encodeURIComponent(msg)}
 </script>
 <script>
 /* OWNER PRICE EDITING: enter amounts in KSh in data-was-price and data-offer-price on each product's .price-panel. Leave blank for Price on Request. */
