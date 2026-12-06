@@ -52,3 +52,19 @@ Use the exact group title shown on the customer page, for example `Tailgates & B
 
 ### Security
 Only users whose Auth UUID is in `public.admin_users` can manage products and upload photos. Public visitors can view active products and their photos. Never put a Supabase service-role key in the website. Admin access is controlled by Supabase sign-in and database/storage policies.
+
+## Existing project: current migration and credential safety
+
+If the website and Admin Portal are already connected and saving products, do not replace the project URL or publishable key. The browser configuration belongs in `assets/supabase-config.js` and contains only the Supabase Project URL plus the publishable (formerly anon/public) key. These are intended for browser use and must be protected by Row Level Security (RLS).
+
+Never add a Supabase `service_role` / secret key, database password, GitHub token, or owner password to this repository or any browser JavaScript. A static GitHub Pages website does not need a service-role credential. Do not create payment credentials until a payment provider and checkout flow have been selected.
+
+The migration `supabase-fix-products-columns.sql` also removes the old unique constraint on product name. This allows the same part name to exist in different categories or groups. If this is needed on the live database, open Supabase SQL Editor and run that migration once; it preserves existing product rows.
+
+## Current customer enquiry flow
+
+- Product catalogue and part-category pages allow customers to build enquiries.
+- The enquiry cart asks for customer name, phone and delivery town before opening WhatsApp.
+- Vehicle fitment requests collect make/model, production year, engine code, chassis, transmission, OEM reference and part position where supplied.
+- WhatsApp messages are prepared for the customer to review and send; an enquiry is not a paid or confirmed order.
+- Customer information and general enquiry terms are published at `policies.html`.
