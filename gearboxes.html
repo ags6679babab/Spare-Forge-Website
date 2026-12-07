@@ -155,27 +155,48 @@ h3{font-size:19px;margin:0 0 8px}.desc{font-size:13px;color:var(--muted);line-he
 }
 
 
-/* SPARE FORGE SITE-WIDE CATALOGUE GRID: products displayed in rows and columns */
-.grid,.products-grid,.catalogue-grid,.product-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important;align-items:stretch}
-.grid>.card,.products-grid>.card,.catalogue-grid>.card,.product-grid>.card{display:flex;flex-direction:column;min-width:0;overflow:hidden}
-.grid .card>.photo,.grid .card>.part-photo,.grid .card>.engine-photo{width:100%;height:clamp(105px,13vw,165px);min-height:0;max-height:none;flex:0 0 auto;object-fit:contain;padding:7px;margin:0;border:0;border-bottom:1px solid var(--line,#30465c)}
-.grid .card>.content,.grid .card>.body,.grid .card>.card-body{width:100%;min-width:0;padding:10px;display:flex;flex-direction:column;gap:5px}
-.grid .card h3,.grid .card h2{font-size:14px;line-height:1.2;margin:0 0 4px}
-.grid .card .tag{font-size:9px;padding:4px 6px;margin:0 0 4px}
-.grid .card .desc,.grid .card .spec,.grid .card .check,.grid .card .specs{font-size:10px;line-height:1.35;min-height:0;margin:4px 0}
-.grid .card .btn{width:100%;padding:8px 5px;font-size:10px;line-height:1.2;margin-top:auto}
-.list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.list .item{min-width:0}
-@media(max-width:1000px){
- .grid,.products-grid,.catalogue-grid,.product-grid,.list{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+
+/* SPARE FORGE REFINED CATALOGUE — spacious cards, useful columns */
+.grid,.products-grid,.catalogue-grid,.product-grid,.list{
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:18px!important;
+ align-items:stretch!important;
 }
-@media(max-width:650px){
- .grid,.products-grid,.catalogue-grid,.product-grid,.list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
- .grid .card>.photo,.grid .card>.part-photo,.grid .card>.engine-photo{height:105px;min-height:0;padding:5px}
- .grid .card>.content,.grid .card>.body,.grid .card>.card-body{padding:8px;gap:4px}
- .grid .card h3,.grid .card h2{font-size:12px}
- .grid .card .btn{font-size:9px;padding:7px 3px}
- .list .item img,.list .item .photo-placeholder,.list .item .photo-empty{height:100px}
+.grid>.card,.products-grid>.card,.catalogue-grid>.card,.product-grid>.card{
+ display:flex!important;flex-direction:column!important;min-width:0!important;
+ padding:0!important;overflow:hidden!important;
+}
+.grid>.card>.photo,.grid>.card>.part-photo,.grid>.card>.engine-photo,
+.products-grid>.card>.photo,.catalogue-grid>.card>.photo,.product-grid>.card>.photo{
+ display:block;width:100%;height:190px;min-height:0;max-height:190px;
+ object-fit:contain;padding:10px;margin:0;border:0;
+ border-bottom:1px solid #30475d;background:#101c2a;
+}
+.grid>.card>.content,.grid>.card>.body,.grid>.card>.card-body{
+ width:100%;min-width:0;padding:14px;display:flex;flex-direction:column;gap:8px;
+}
+.grid>.card h2,.grid>.card h3{font-size:17px;line-height:1.25;margin:0}
+.grid>.card .tag{font-size:10px;padding:5px 8px;margin:0;align-self:flex-start}
+.grid>.card .desc,.grid>.card .spec,.grid>.card .check,.grid>.card .specs{
+ font-size:12px;line-height:1.5;min-height:0;margin:4px 0;
+}
+.grid>.card .btn{width:100%;font-size:12px;padding:11px 9px;margin-top:auto}
+.list .item{min-width:0}
+@media(max-width:900px){
+ .grid,.products-grid,.catalogue-grid,.product-grid,.list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+}
+@media(max-width:600px){
+ main{padding-left:4%;padding-right:4%}
+ .grid,.products-grid,.catalogue-grid,.product-grid,.list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .grid>.card>.photo,.grid>.card>.part-photo,.grid>.card>.engine-photo,
+ .products-grid>.card>.photo,.catalogue-grid>.card>.photo,.product-grid>.card>.photo{
+  height:140px;min-height:140px;max-height:140px;padding:8px;
+ }
+ .grid>.card>.content,.grid>.card>.body,.grid>.card>.card-body{padding:10px;gap:6px}
+ .grid>.card h2,.grid>.card h3{font-size:14px}
+ .grid>.card .desc,.grid>.card .spec,.grid>.card .check,.grid>.card .specs{font-size:11px;line-height:1.4}
+ .grid>.card .btn{font-size:10px;padding:9px 6px}
 }
 
 </style>
