@@ -54,6 +54,30 @@ main{padding:35px 6% 60px}.intro{color:var(--muted);line-height:1.7;margin:8px 0
  .card .specs,.card .spec,.card .check{grid-template-columns:1fr 1fr;gap:7px 9px;padding:12px;font-size:12px}
 }
 
+
+/* SPARE FORGE SITE-WIDE CATALOGUE GRID: products displayed in rows and columns */
+.grid,.products-grid,.catalogue-grid,.product-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important;align-items:stretch}
+.grid>.card,.products-grid>.card,.catalogue-grid>.card,.product-grid>.card{display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.grid .card>.photo,.grid .card>.part-photo,.grid .card>.engine-photo{width:100%;height:clamp(105px,13vw,165px);min-height:0;max-height:none;flex:0 0 auto;object-fit:contain;padding:7px;margin:0;border:0;border-bottom:1px solid var(--line,#30465c)}
+.grid .card>.content,.grid .card>.body,.grid .card>.card-body{width:100%;min-width:0;padding:10px;display:flex;flex-direction:column;gap:5px}
+.grid .card h3,.grid .card h2{font-size:14px;line-height:1.2;margin:0 0 4px}
+.grid .card .tag{font-size:9px;padding:4px 6px;margin:0 0 4px}
+.grid .card .desc,.grid .card .spec,.grid .card .check,.grid .card .specs{font-size:10px;line-height:1.35;min-height:0;margin:4px 0}
+.grid .card .btn{width:100%;padding:8px 5px;font-size:10px;line-height:1.2;margin-top:auto}
+.list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.list .item{min-width:0}
+@media(max-width:1000px){
+ .grid,.products-grid,.catalogue-grid,.product-grid,.list{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+}
+@media(max-width:650px){
+ .grid,.products-grid,.catalogue-grid,.product-grid,.list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .grid .card>.photo,.grid .card>.part-photo,.grid .card>.engine-photo{height:105px;min-height:0;padding:5px}
+ .grid .card>.content,.grid .card>.body,.grid .card>.card-body{padding:8px;gap:4px}
+ .grid .card h3,.grid .card h2{font-size:12px}
+ .grid .card .btn{font-size:9px;padding:7px 3px}
+ .list .item img,.list .item .photo-placeholder,.list .item .photo-empty{height:100px}
+}
+
 </style></head><body>
 <header><a class="logo" href="index.html">SPARE<span> FORGE</span></a><nav><a href="index.html">Home</a><a href="engines.html">Engines</a><a href="gearboxes.html">Gearboxes</a><a href="cooling.html">Cooling</a><a href="parts.html">Parts Catalogue</a><a href="https://wa.me/254112752649">WhatsApp</a></nav></header>
 <section class="hero"><div class="eyebrow">SPARE FORGE • EX-JAPAN SOURCING</div><h1>SUSPENSION & STEERING<br><span>COMPONENTS.</span></h1><p>Source replacement suspension and steering parts for cars, SUVs and commercial vehicles. Share your chassis, model and production details so we can check the correct application before confirming availability.</p><div class="actions"><a class="btn" href="#catalogue">BROWSE PARTS</a><a class="btn" href="#request">REQUEST A PART</a></div></section>
