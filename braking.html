@@ -254,6 +254,60 @@ footer{text-align:center;padding:28px 6%;background:#04070b;border-top:1px solid
  }
 }
 
+
+/* SPARE FORGE — CONSISTENT RESPONSIVE CATALOGUE GRID */
+.grid:not(.formgrid),#product-list,.catalogue-grid,.products-grid,.product-grid,.products{
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:20px!important;
+ align-items:stretch!important;
+}
+.grid:not(.formgrid)>.card,.grid:not(.formgrid)>article.card,
+#product-list>.product,.catalogue-grid>.product-card,.products-grid>.product-card,
+.product-grid>.product-card,.products>.product{
+ min-width:0!important;display:flex!important;flex-direction:column!important;
+ height:100%!important;overflow:hidden!important;border-radius:12px!important;
+}
+.grid:not(.formgrid)>.card>img,.grid:not(.formgrid)>article.card>img,
+.grid:not(.formgrid)>.card>.photo,.grid:not(.formgrid)>article.card>.photo,
+#product-list>.product-card>.product-image,.catalogue-grid .product-image,
+.products-grid .product-image,.product-grid .product-image{
+ width:100%!important;height:180px!important;min-height:180px!important;
+ max-height:180px!important;object-fit:contain!important;flex:0 0 180px!important;
+}
+.grid:not(.formgrid)>.card>.photo img,.grid:not(.formgrid)>article.card>.photo img{
+ width:100%!important;height:180px!important;object-fit:contain!important;
+}
+.grid:not(.formgrid)>.card>.content,.grid:not(.formgrid)>article.card>.content,
+#product-list>.product>.product-body,.catalogue-grid .product-body,
+.products-grid .product-body,.product-grid .product-body{
+ padding:16px!important;display:flex!important;flex-direction:column!important;
+ gap:10px!important;flex:1 1 auto!important;
+}
+.grid:not(.formgrid)>.card h3,.grid:not(.formgrid)>article.card h3,
+#product-list>.product h3{font-size:17px!important;line-height:1.35!important}
+.grid:not(.formgrid)>.card .btn,.grid:not(.formgrid)>article.card .btn,
+#product-list>.product button{width:100%;margin-top:auto}
+@media(max-width:900px){
+ .grid:not(.formgrid),#product-list,.catalogue-grid,.products-grid,.product-grid,.products{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important;
+ }
+}
+@media(max-width:520px){
+ .grid:not(.formgrid),#product-list,.catalogue-grid,.products-grid,.product-grid,.products{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;
+ }
+ .grid:not(.formgrid)>.card>img,.grid:not(.formgrid)>article.card>img,
+ .grid:not(.formgrid)>.card>.photo,.grid:not(.formgrid)>article.card>.photo,
+ .grid:not(.formgrid)>.card>.photo img,.grid:not(.formgrid)>article.card>.photo img{
+  height:135px!important;min-height:135px!important;max-height:135px!important;flex-basis:135px!important;
+ }
+ .grid:not(.formgrid)>.card>.content,.grid:not(.formgrid)>article.card>.content,
+ #product-list>.product>.product-body{padding:11px!important;gap:8px!important}
+ .grid:not(.formgrid)>.card h3,.grid:not(.formgrid)>article.card h3,
+ #product-list>.product h3{font-size:14px!important}
+}
+
 </style></head><body>
 <header><a class="logo" href="index.html">SPARE<span> FORGE</span></a><nav><a href="index.html">HOME</a><a href="engines.html">ENGINES</a><a href="gearboxes.html">GEARBOXES</a><a href="cooling.html">COOLING</a><a href="suspension.html">SUSPENSION</a><a href="parts.html">ALL PARTS</a><a href="https://wa.me/254112752649">WHATSAPP</a></nav></header>
 <section class="hero"><div class="kicker">SPARE FORGE / EX-JAPAN SOURCING / KENYA</div><h1>STOP WITH<br><span>CONFIDENCE.</span></h1><p>Explore braking components sourced for passenger vehicles, SUVs, pickups and commercial applications. We check the vehicle identification and component references before confirming fitment or availability.</p><div class="actions"><a class="btn" href="#catalogue">EXPLORE BRAKE PARTS</a><a class="btn alt" href="#request">REQUEST A COMPONENT</a></div></section>
