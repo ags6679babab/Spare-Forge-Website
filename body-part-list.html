@@ -47,6 +47,16 @@
 @media(max-width:680px){.grid,#engineGrid,.list#items,.product-list,.makes,.types{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}.grid>.card img,.grid>.product img,.grid>article img,.list#items>.item img,.product-list>.product img{height:125px!important;min-height:125px!important;padding:8px!important}.grid>.card .content,.grid>.product .content,.list#items>.item .item-copy,.product-list>.product>*{padding:11px!important}.grid .card h3,.grid .product h3,.list#items .item h3,.product-list .product h3{font-size:14px!important}#engineGrid .engine-photo{height:130px!important;min-height:130px!important}}
 @media(max-width:350px){.grid,#engineGrid,.list#items,.product-list,.makes,.types{grid-template-columns:1fr!important}}
 
+
+/* SPARE FORGE — CONSISTENT RESPONSIVE CATALOGUE GRID */
+.grid:not(.formgrid){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:20px!important;align-items:stretch!important}
+.grid:not(.formgrid)>.card,.grid:not(.formgrid)>article.card{min-width:0!important;display:flex!important;flex-direction:column!important;height:100%!important;overflow:hidden!important;border-radius:12px!important}
+.grid:not(.formgrid)>.card>img,.grid:not(.formgrid)>article.card>img,.grid:not(.formgrid)>.card>.photo,.grid:not(.formgrid)>article.card>.photo{width:100%!important;height:180px!important;min-height:180px!important;max-height:180px!important;object-fit:contain!important;flex:0 0 180px!important}
+.grid:not(.formgrid)>.card>.photo img,.grid:not(.formgrid)>article.card>.photo img{width:100%!important;height:180px!important;object-fit:contain!important}
+.grid:not(.formgrid)>.card>.content,.grid:not(.formgrid)>article.card>.content{padding:16px!important;display:flex!important;flex-direction:column!important;gap:10px!important;flex:1 1 auto!important}
+@media(max-width:900px){.grid:not(.formgrid){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}}
+@media(max-width:520px){.grid:not(.formgrid){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}.grid:not(.formgrid)>.card>img,.grid:not(.formgrid)>article.card>img,.grid:not(.formgrid)>.card>.photo,.grid:not(.formgrid)>article.card>.photo,.grid:not(.formgrid)>.card>.photo img,.grid:not(.formgrid)>article.card>.photo img{height:135px!important;min-height:135px!important;max-height:135px!important;flex-basis:135px!important}.grid:not(.formgrid)>.card>.content,.grid:not(.formgrid)>article.card>.content{padding:11px!important;gap:8px!important}}
+
 </style></head><body>
 <header><a class="logo" href="index.html">SPARE<span> FORGE</span></a><nav><a href="index.html">HOME</a><a href="body-parts.html">BODY PARTS</a><a href="parts.html">ALL PARTS</a><a href="https://wa.me/254112752649">WHATSAPP</a></nav></header>
 <section class="hero"><div class="eyebrow">SPARE FORGE / BODY PARTS DATABASE</div><h1 id="heading">BODY PART <span>LIST</span></h1><p>Select a vehicle make and browse the available types and variations. This is a catalogue structure for listing parts; actual stock and compatibility must be confirmed by chassis number and OEM reference.</p></section>
