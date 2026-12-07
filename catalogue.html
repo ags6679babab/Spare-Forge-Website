@@ -76,11 +76,18 @@ header{background:#111720;padding:17px 6%;display:flex;justify-content:space-bet
 <a class="part-tile" href="parts.html#catalogue"><img loading="lazy" src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=720&q=80" alt="Motorcycles and other vehicles"><div class="tile-copy"><h3>Other Vehicles</h3><p>Motorcycles, tractors, trucks and bicycles.</p><span>VIEW RANGE →</span></div></a>
 <a class="part-tile" href="parts.html#find-part"><img loading="lazy" src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=720&q=80" alt="Car restoration and performance"><div class="tile-copy"><h3>Car Restoration & Performance</h3><p>Engine builds, upgrades, tuning and restoration projects.</p><span>ENQUIRE NOW →</span></div></a>
 </div></section>
-<section class="products" id="products"><h2 class="section-title">POPULAR <span>PART REQUESTS</span></h2><p class="intro">Add an item to your enquiry cart, then send the list to our team on WhatsApp. Items are requests, not confirmed stock.</p><div class="grid" id="product-list">
-<div class="product"><h3>Toyota Complete Engines</h3><p>Engine code and chassis-based sourcing enquiries.</p><button onclick="addCart('Toyota Complete Engine')">ADD TO ENQUIRY CART</button></div>
-<div class="product"><h3>Automatic Gearboxes</h3><p>Automatic transmission and gearbox sourcing.</p><button onclick="addCart('Automatic Gearbox')">ADD TO ENQUIRY CART</button></div>
-<div class="product"><h3>Engine Components</h3><p>Internal engine parts and replacement components.</p><button onclick="addCart('Engine Components')">ADD TO ENQUIRY CART</button></div>
-<div class="product"><h3>Automotive Lighting</h3><p>Headlights, tail lights and lighting modules.</p><button onclick="addCart('Automotive Lighting')">ADD TO ENQUIRY CART</button></div>
+<section class="products" id="products"><h2 class="section-title">POPULAR <span>PART REQUESTS</span></h2><p class="intro">Add an item to your enquiry cart, then send the list to our team on WhatsApp. Items are requests, not confirmed stock.</p><div class="filters catalogue-filters" aria-label="Filter popular part requests">
+<button class="filter-btn active" type="button" data-category="all">ALL</button>
+<button class="filter-btn" type="button" data-category="engines">ENGINES</button>
+<button class="filter-btn" type="button" data-category="gearboxes">GEARBOXES</button>
+<button class="filter-btn" type="button" data-category="components">COMPONENTS</button>
+<button class="filter-btn" type="button" data-category="lighting">LIGHTING</button>
+</div>
+<div class="grid" id="product-list">
+<div class="product product-card" data-category="engines"><h3>Toyota Complete Engines</h3><p>Engine code and chassis-based sourcing enquiries.</p><button onclick="addCart('Toyota Complete Engine')">ADD TO ENQUIRY CART</button></div>
+<div class="product product-card" data-category="gearboxes"><h3>Automatic Gearboxes</h3><p>Automatic transmission and gearbox sourcing.</p><button onclick="addCart('Automatic Gearbox')">ADD TO ENQUIRY CART</button></div>
+<div class="product product-card" data-category="components"><h3>Engine Components</h3><p>Internal engine parts and replacement components.</p><button onclick="addCart('Engine Components')">ADD TO ENQUIRY CART</button></div>
+<div class="product product-card" data-category="lighting"><h3>Automotive Lighting</h3><p>Headlights, tail lights and lighting modules.</p><button onclick="addCart('Automotive Lighting')">ADD TO ENQUIRY CART</button></div>
 </div>
 <div id="cart-panel"><h3>YOUR ENQUIRY CART</h3><p class="intro">Review your selected parts and add your contact details before sending the request.</p><div id="cart-items">Your enquiry cart is empty.</div><div class="cart-contact"><label for="cart-customer">Your name</label><input id="cart-customer" autocomplete="name" placeholder="Full name"><label for="cart-phone">Phone / WhatsApp</label><input id="cart-phone" type="tel" autocomplete="tel" placeholder="+254 7XX XXX XXX"><label for="cart-location">Town / delivery location</label><input id="cart-location" autocomplete="address-level2" placeholder="e.g. Nairobi"><label for="cart-notes">Vehicle / fitment details (optional)</label><textarea id="cart-notes" rows="3" placeholder="Make, model, year, engine code, chassis or part number"></textarea></div><button class="btn" onclick="sendCart()">SEND ENQUIRY TO WHATSAPP</button> <button class="btn secondary" onclick="clearCart()">CLEAR CART</button></div></section>
 <section class="about" id="about"><h2>ABOUT SPARE FORGE</h2><p>Your automotive spare-parts sourcing partner. We specialise in Ex-Japan automotive components, serving garages, mechanics, dealers and vehicle owners with a focus on quality, accurate fitment checks and reliable sourcing.</p></section>
@@ -94,6 +101,24 @@ function removeCart(i){cart.splice(i,1);saveCart()}
 function clearCart(){cart=[];saveCart()}
 function renderCart(){document.getElementById('cart-count').textContent=cart.length;const box=document.getElementById('cart-items');if(!cart.length){box.textContent='Your enquiry cart is empty.';return}box.innerHTML=cart.map((name,i)=>'<div class="cart-row"><span>'+name.replace(/[&<>"]/g,'')+'</span><button class="remove" onclick="removeCart('+i+')">Remove</button></div>').join('')}
 function sendCart(){if(!cart.length){alert('Add an item to your enquiry cart first.');return}const name=document.getElementById('cart-customer').value.trim(),phone=document.getElementById('cart-phone').value.trim(),town=document.getElementById('cart-location').value.trim(),notes=document.getElementById('cart-notes').value.trim();if(!name||!phone||!town){alert('Please enter your name, phone number and delivery location.');return}const lines=['Hello Spare Forge, I would like to enquire about these spare parts:','',...cart.map((x,i)=>(i+1)+'. '+x),'','Customer: '+name,'Phone / WhatsApp: '+phone,'Town / delivery location: '+town,notes?'Vehicle / fitment details: '+notes:''];const url='https://wa.me/254112752649?text='+encodeURIComponent(lines.join('\\n'));window.open(url,'_blank','noopener')}
+
+function initCatalogueFilters(){
+ const buttons=document.querySelectorAll(".filter-btn");
+ const cards=document.querySelectorAll("#product-list .product-card");
+ buttons.forEach(button=>{
+  button.addEventListener("click",()=>{
+   const selected=button.dataset.category;
+   buttons.forEach(btn=>btn.classList.remove("active"));
+   button.classList.add("active");
+   cards.forEach(card=>{
+    const matches=selected==="all"||card.dataset.category===selected;
+    card.style.display=matches?"flex":"none";
+   });
+  });
+ });
+}
+
 function searchParts(){const q=document.getElementById('search').value.toLowerCase().trim();document.querySelectorAll('#categories .part-tile').forEach(c=>c.style.display=c.innerText.toLowerCase().includes(q)?'':'none')}
 renderCart();
+initCatalogueFilters();
 </script></body></html>
