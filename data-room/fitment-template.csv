@@ -1,0 +1,2 @@
+fitment_id,part_id,vehicle_id,make,model,model_code,chassis_code,production_year_from,production_year_to,engine_code,transmission_code,position,side,fitment_notes,source,verified_on,verification_status
+FIT-000001,PART-000001,VEH-000001,,,,,,,,,,, ,,,VERIFY,Template row only; fitment must be independently verified
