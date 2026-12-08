@@ -8,19 +8,24 @@ A lightweight, GitHub-first workspace for managing Ex-Japan spare-parts catalogu
 | File | Use |
 |---|---|
 | `vehicle-master.csv` | One row per vehicle configuration |
+| `engine-master.csv` | Toyota and other engine-code specifications with source links |
 | `parts-master.csv` | One row per sellable part or catalogue item |
 | `fitment-template.csv` | One row per verified vehicle/part fitment |
 | `CHANGELOG.md` | Human-readable data and process changes |
 
 ## Record standards
 
-- IDs: use stable IDs such as `VEH-000001`, `PART-000001`, and `FIT-000001`.
+- IDs: use stable IDs such as `VEH-000001`, `ENG-TY-0001`, `PART-000001`, and `FIT-000001`.
 - Units: engine displacement in both cc and litres where known; years as four-digit years.
 - Side/position: use controlled values such as `LEFT`, `RIGHT`, `FRONT`, `REAR`, `FRONT_LEFT`, `FRONT_RIGHT`, `REAR_LEFT`, `REAR_RIGHT`, `N/A`.
 - Condition: use `USED`, `NEW`, `REFURBISHED`, `AFTERMARKET`, or `VERIFY`.
 - Availability: use `IN_STOCK`, `ON_ORDER`, `SOURCING`, `OUT_OF_STOCK`, or `VERIFY`.
 - Unknown values: leave blank or use `VERIFY`; never infer compatibility from a similar model name.
 - Currency: prices are numeric KES values in the catalogue source; do not include currency symbols in CSV cells.
+
+## Research and verification policy
+
+Engine specifications may be recorded as verified independently of vehicle fitment. A verified displacement does **not** prove that an engine fits a particular year, chassis or market variant. Model/chassis/year/engine combinations must be supported by a model-specific source before entering the vehicle master or fitment table.
 
 ## Recommended workflow (mobile-friendly)
 
