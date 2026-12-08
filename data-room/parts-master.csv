@@ -1,0 +1,2 @@
+part_id,sku,title,category,subcategory,make,model,model_code,chassis_code,engine_code,part_number,oem_reference,aftermarket_reference,condition,origin,position,side,price_kes,quantity_in_stock,availability,warranty,location,image_url,description,technical_specifications,source,verified_on,verification_status
+PART-000001,,,,,,,,,,,,,,VERIFY,,N/A,,0,VERIFY,,, ,,,,,VERIFY,Template row only; do not publish until completed and checked
