@@ -1,0 +1,2 @@
+vehicle_id,make,model,model_code,chassis_code,production_year_from,production_year_to,engine_code,displacement_cc,displacement_l,fuel,transmission,transmission_code,drive_type,market,source,verified_on,verification_status,notes
+VEH-000001,Toyota,Hiace,,,,,,,,,,,,Kenya,,,,VERIFY,Template row only; replace with verified configuration
