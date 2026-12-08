@@ -72,14 +72,14 @@
 <main>
 <section class="panel"><h2>VEHICLE <span>MAKES</span></h2><p class="muted">Use the make list to organise your catalogue. The same body-part category can be listed under each make, then narrowed by model, year, grade and chassis code.</p><div class="filters"><input id="makeSearch" placeholder="Search vehicle make..." oninput="filterMakes()"><select id="region" onchange="filterMakes()"><option value="">All makes</option><option value="Japan">Japanese makes</option><option value="Other">Other makes</option></select></div><div class="makes" id="makes"></div></section>
 <section class="panel"><h2 id="typesHeading">PART <span>TYPES & VARIATIONS</span></h2><p class="muted">Select the exact type when creating a product listing. Side, sensor, camera, connector and trim differences must be recorded separately.</p><div class="types" id="types"></div></section>
-<section class="panel"><h2>ADD A PART <span>LISTING / ENQUIRY</span></h2><p class="muted">This form sends a product sourcing request to WhatsApp. It does not publish a product to the website automatically.</p><form onsubmit="send(event)"><div class="formgrid">
-<div class="field"><label>Body part category *</label><input id="category" required></div><div class="field"><label>Vehicle make *</label><input id="makeInput" required placeholder="e.g. Toyota"></div>
-<div class="field"><label>Model / grade *</label><input id="model" required placeholder="e.g. Harrier Premium"></div><div class="field"><label>Production year</label><input id="year" placeholder="e.g. 2018–2020"></div>
-<div class="field"><label>Chassis / frame code</label><input id="chassis" placeholder="e.g. ZSU60W"></div><div class="field"><label>Position / side</label><select id="side"><option>Not specified</option><option>Front</option><option>Rear</option><option>Left</option><option>Right</option><option>Front left</option><option>Front right</option><option>Rear left</option><option>Rear right</option></select></div>
-<div class="field"><label>Part type / variation</label><input id="variation" placeholder="e.g. Front bumper with sensor holes"></div><div class="field"><label>OEM / reference number</label><input id="oem" placeholder="If available"></div>
-<div class="field"><label>Condition</label><select id="condition"><option>Used - Ex-Japan</option><option>New</option><option>Aftermarket</option><option>Reconditioned</option><option>Not sure</option></select></div><div class="field"><label>Quantity required</label><input id="qty" placeholder="e.g. 1"></div>
-<div class="field wide"><label>Extra specifications</label><textarea id="notes" rows="3" placeholder="Colour, camera, sensors, plug pins, glass type, trim, photos available..."></textarea></div>
-</div><button class="btn" type="submit">SEND LISTING REQUEST TO WHATSAPP</button></form><p class="note">For exact fitment, supply the full chassis/frame number and clear photos of the old part and its connectors/mounting points.</p></section>
+<section class="panel"><h2>ADD A PART <span>LISTING / ENQUIRY</span></h2>
+<p class="muted">Enter the vehicle and the part you need. Your request will open in WhatsApp.</p>
+<form onsubmit="send(event)"><div class="formgrid">
+<div class="field"><label for="makeInput">Car make *</label><input id="makeInput" required placeholder="e.g. Toyota"></div>
+<div class="field"><label for="model">Car model *</label><input id="model" required placeholder="e.g. Harrier"></div>
+<div class="field"><label for="partNumber">Part number</label><input id="partNumber" placeholder="OEM or reference number"></div>
+<div class="field"><label for="part">Part *</label><input id="part" required placeholder="e.g. Front bumper, headlight, engine"></div>
+</div><button class="btn" type="submit">SEND ENQUIRY VIA WHATSAPP</button></form></section>
 <a class="btn" href="body-parts.html">← BACK TO BODY PARTS</a>
 </main><footer><b>SPARE FORGE</b><br>Premium Ex-Japan Automotive Spare Parts · Kenya<br><a href="https://wa.me/254112752649">WhatsApp +254 112 752 649</a></footer>
 <script>
@@ -98,5 +98,11 @@ const catalog={
 const makes=[
 ['Toyota','Japan','toyota','TOY'],['Nissan','Japan','nissan','NIS'],['Honda','Japan','honda','HON'],['Mazda','Japan','mazda','MAZ'],['Subaru','Japan','subaru','SUB'],['Mitsubishi','Japan','mitsubishi','MIT'],['Suzuki','Japan','suzuki','SUZ'],['Isuzu','Japan','isuzu','ISU','https://commons.wikimedia.org/wiki/Special:FilePath/Isuzu.svg?width=128'],['Lexus','Japan','lexus','LEX','https://commons.wikimedia.org/wiki/Special:FilePath/Lexus%20Logo.svg?width=128'],['Daihatsu','Japan','daihatsu','DAI','https://commons.wikimedia.org/wiki/Special:FilePath/Daihatsu%20symbol.svg?width=128'],['Hino','Japan','hino','HIN','https://commons.wikimedia.org/wiki/Special:FilePath/Hino%20Motors%20logo%202026.svg?width=128'],
 ['Mercedes-Benz','Other','mercedesbenz','MB','https://commons.wikimedia.org/wiki/Special:FilePath/Mercedes-Benz%20(2025).svg?width=128'],['BMW','Other','bmw','BMW'],['Volkswagen','Other','volkswagen','VW'],['Audi','Other','audi','AUD'],['Land Rover','Other','landrover','LR'],['Volvo','Other','volvo','VOL'],['Ford','Other','ford','FOR'],['Chevrolet','Other','chevrolet','CHE'],['Hyundai','Other','hyundai','HYU'],['Kia','Other','kia','KIA'],['Peugeot','Other','peugeot','PEU'],['Renault','Other','renault','REN'],['Jeep','Other','jeep','JEE'],['Porsche','Other','porsche','POR']
-]let msg='Hello Spare Forge, I want to add/source a body-part listing.';fields.forEach((id,i)=>{const el=document.getElementById(id),v=el?el.value.trim():'';if(v)msg+='\\n'+names[i]+': '+v});location.href='https://wa.me/254112752649?text='+encodeURIComponent(msg)}
+]
+function renderMakes(){const q=document.getElementById('makeSearch').value.toLowerCase();const region=document.getElementById('region').value;document.getElementById('makes').innerHTML=makes.filter(m=>(!q||m[0].toLowerCase().includes(q))&&(!region||m[1]===region)).map(m=>'<button class="make" type="button" onclick="selectMake(\''+m[0].replace(/'/g,"\\'")+'\')">'+m[0]+'</button>').join('')}
+function filterMakes(){renderMakes()}
+function selectMake(name){document.getElementById('makeInput').value=name}
+function renderTypes(){const item=catalog[key]||catalog.bumpers;document.getElementById('typesHeading').innerHTML=item.title.toUpperCase()+' <span>TYPES & VARIATIONS</span>';document.getElementById('types').innerHTML=item.types.map(t=>'<div class="type">'+t+'</div>').join('')}
+function send(e){e.preventDefault();const make=document.getElementById('makeInput').value.trim(),model=document.getElementById('model').value.trim(),number=document.getElementById('partNumber').value.trim(),part=document.getElementById('part').value.trim();let msg='Hello Spare Forge, I need a part.\\nCar make: '+make+'\\nCar model: '+model+'\\nPart number: '+(number||'Not provided')+'\\nPart: '+part;window.location.href='https://wa.me/254112752649?text='+encodeURIComponent(msg)}
+renderMakes();renderTypes();
 </script></body></html>
