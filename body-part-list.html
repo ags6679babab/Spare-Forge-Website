@@ -47,16 +47,20 @@
 @media(max-width:700px){.grid:not(.formgrid),#product-list,#engineGrid,.catalogue-grid,.products-grid,.product-grid,.products,.list#items,.product-list,.makes,.types,#categories,#items,#types{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))!important;gap:14px!important}}
 
 
-/* REAL MAKE LOGOS — brand-led vehicle selection */
-.makes{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.make{position:relative;min-height:124px;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:14px 8px;background:linear-gradient(145deg,#202a35,#111923);border:1px solid #526171;border-radius:12px;color:#edf3f8;font-size:14px;font-weight:800;letter-spacing:.1px}
-.make:before{content:none}
-.make .make-logo{display:block;width:58px;height:48px;object-fit:contain;filter:drop-shadow(0 3px 5px #0008)}
-.make .make-initials{width:58px;height:48px;display:grid;place-items:center;color:#dce5ee;font-size:22px;font-weight:900;letter-spacing:1px;border:1px solid #718093;border-radius:9px;background:linear-gradient(145deg,#344252,#111923)}
-.make:hover,.make:focus-visible{transform:translateY(-3px);border-color:#168cff;background:linear-gradient(145deg,#263e55,#111923);box-shadow:0 9px 22px #0009;outline:none}
-.make.selected{border-color:#168cff;background:linear-gradient(145deg,#1b3a55,#101923);box-shadow:inset 0 0 0 1px #168cff,0 7px 20px #0007}
-@media(max-width:900px){.makes{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:600px){.makes{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.make{min-height:112px;font-size:13px}.make .make-logo,.make .make-initials{width:54px;height:44px}}
+
+/* VEHICLE MAKE GRID — centered logo tiles matching the original two-column layout */
+.makes{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;margin-top:16px!important;align-items:stretch!important}
+.makes>.make{box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:112px!important;height:auto!important;margin:0!important;padding:13px 8px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8px!important;text-align:center!important;border:1px solid #30465c!important;border-radius:10px!important;background:linear-gradient(145deg,#172638,#0d1723)!important;color:#edf3f8!important;font-size:13px!important;font-weight:700!important;box-shadow:none!important}
+.makes>.make:before{display:none!important;content:none!important}
+.makes>.make .make-logo{display:block!important;width:54px!important;height:46px!important;max-width:54px!important;object-fit:contain!important;filter:none!important;background:transparent!important}
+.makes>.make .make-initials[hidden]{display:none!important}
+.makes>.make .make-initials:not([hidden]){display:grid!important;width:48px!important;height:42px!important;place-items:center!important;color:#dce5ee!important;font-size:17px!important;font-weight:900!important;border:1px solid #718093!important;border-radius:8px!important;background:linear-gradient(145deg,#344252,#111923)!important}
+.makes>.make>span:last-child{display:block!important;line-height:1.25!important}
+.makes>.make:hover,.makes>.make:focus-visible{transform:translateY(-2px)!important;border-color:#168cff!important;background:linear-gradient(145deg,#193858,#0c1725)!important;box-shadow:0 7px 18px #0008!important;outline:none!important}
+.makes>.make.selected{border-color:#168cff!important;background:linear-gradient(145deg,#17436b,#0c1b2b)!important;box-shadow:inset 0 0 0 1px #168cff!important}
+@media(min-width:601px){.makes{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:600px){.makes{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.makes>.make{min-height:104px!important;padding:10px 6px!important}.makes>.make .make-logo{width:48px!important;height:42px!important}}
+
 </style></head><body>
 <header><a class="logo" href="index.html">SPARE<span> FORGE</span></a><nav><a href="index.html">HOME</a><a href="body-parts.html">BODY PARTS</a><a href="parts.html">ALL PARTS</a><a href="https://wa.me/254112752649">WHATSAPP</a></nav></header>
 <section class="hero"><div class="eyebrow">SPARE FORGE / BODY PARTS DATABASE</div><h1 id="heading">BODY PART <span>LIST</span></h1><p>Select a vehicle make and browse the available types and variations. This is a catalogue structure for listing parts; actual stock and compatibility must be confirmed by chassis number and OEM reference.</p></section>
@@ -87,16 +91,16 @@ const catalog={
 'roofs':{title:'Roofs & Roof Components',types:['Roof panel / roof skin','Sunroof assembly','Panoramic roof glass','Roof rails left / right','Roof mouldings and drip trims','Roof antenna / aerial base','Headliner / roof lining','Sunroof motor, tracks and drains']},
 'windows':{title:'Windows & Vehicle Glass',types:['Front windscreen / windshield','Rear screen / back glass','Front left / right door glass','Rear left / right door glass','Quarter glass / vent glass','Fixed glass / opening glass','Window regulator and motor','Glass seals / run channels']}}
 const makes=[
-['Toyota','Japan','toyota.com','TOY'],['Nissan','Japan','nissan-global.com','NIS'],['Honda','Japan','global.honda','HON'],['Mazda','Japan','mazda.com','MAZ'],['Subaru','Japan','subaru.com','SUB'],['Mitsubishi','Japan','mitsubishi-motors.com','MIT'],['Suzuki','Japan','globalsuzuki.com','SUZ'],['Isuzu','Japan','isuzu.co.jp','ISU'],['Lexus','Japan','lexus.com','LEX'],['Daihatsu','Japan','daihatsu.com','DAI'],['Hino','Japan','hino-global.com','HIN'],
-['Mercedes-Benz','Other','mercedes-benz.com','MB'],['BMW','Other','bmw.com','BMW'],['Volkswagen','Other','volkswagen.com','VW'],['Audi','Other','audi.com','AUD'],['Land Rover','Other','landrover.com','LR'],['Volvo','Other','volvocars.com','VOL'],['Ford','Other','ford.com','FOR'],['Chevrolet','Other','chevrolet.com','CHE'],['Hyundai','Other','hyundai.com','HYU'],['Kia','Other','kia.com','KIA'],['Peugeot','Other','peugeot.com','PEU'],['Renault','Other','renault.com','REN'],['Jeep','Other','jeep.com','JEE'],['Porsche','Other','porsche.com','POR']
-];
+['Toyota','Japan','toyota','TOY'],['Nissan','Japan','nissan','NIS'],['Honda','Japan','honda','HON'],['Mazda','Japan','mazda','MAZ'],['Subaru','Japan','subaru','SUB'],['Mitsubishi','Japan','mitsubishi','MIT'],['Suzuki','Japan','suzuki','SUZ'],['Isuzu','Japan','isuzu','ISU'],['Lexus','Japan','lexus','LEX'],['Daihatsu','Japan','daihatsu','DAI'],['Hino','Japan','hino','HIN'],
+['Mercedes-Benz','Other','mercedesbenz','MB'],['BMW','Other','bmw','BMW'],['Volkswagen','Other','volkswagen','VW'],['Audi','Other','audi','AUD'],['Land Rover','Other','landrover','LR'],['Volvo','Other','volvo','VOL'],['Ford','Other','ford','FOR'],['Chevrolet','Other','chevrolet','CHE'],['Hyundai','Other','hyundai','HYU'],['Kia','Other','kia','KIA'],['Peugeot','Other','peugeot','PEU'],['Renault','Other','renault','REN'],['Jeep','Other','jeep','JEE'],['Porsche','Other','porsche','POR']
+]
 const item=catalog[key]||catalog.bumpers;
 document.title=item.title+' | Spare Forge';
 document.getElementById('heading').innerHTML=item.title.toUpperCase()+' <span>LIST</span>';
 document.getElementById('typesHeading').innerHTML=item.title.toUpperCase()+' <span>TYPES & VARIATIONS</span>';
 document.getElementById('category').value=item.title;
 document.getElementById('types').innerHTML=item.types.map(x=>'<div class="type">'+x+'</div>').join('');
-document.getElementById('makes').innerHTML=makes.map(m=>'<button type="button" class="make" data-region="'+m[1]+'" onclick="chooseMake(this)" aria-label="Select '+m[0]+'"><img class="make-logo" src="https://www.google.com/s2/favicons?domain='+m[2]+'&sz=128" alt="'+m[0]+' logo" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="make-initials" hidden>'+m[3]+'</span><span>'+m[0]+'</span></button>').join('');
+document.getElementById('makes').innerHTML=makes.map(m=>'<button type="button" class="make" data-region="'+m[1]+'" onclick="chooseMake(this)" aria-label="Select '+m[0]+'"><img class="make-logo" src="https://cdn.simpleicons.org/'+m[2]+'" alt="'+m[0]+' emblem" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="make-initials" hidden>'+m[3]+'</span><span>'+m[0]+'</span></button>').join('');
 function chooseMake(el){document.querySelectorAll('.make').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');document.getElementById('makeInput').value=el.querySelector('span:last-child').textContent;}
 function filterMakes(){const q=document.getElementById('makeSearch').value.toLowerCase(),r=document.getElementById('region').value;document.querySelectorAll('.make').forEach(x=>x.style.display=x.textContent.toLowerCase().includes(q)&&(!r||x.dataset.region===r)?'flex':'none')}
 function send(e){e.preventDefault();const fields=['category','makeInput','model','year','chassis','side','variation','oem','condition','qty','notes'],names=['Category','Vehicle make','Model / grade','Year','Chassis','Position','Part type','OEM reference','Condition','Quantity','Extra specifications'];let msg='Hello Spare Forge, I want to add/source a body-part listing.';fields.forEach((id,i)=>{const el=document.getElementById(id),v=el?el.value.trim():'';if(v)msg+='\\n'+names[i]+': '+v});location.href='https://wa.me/254112752649?text='+encodeURIComponent(msg)}
