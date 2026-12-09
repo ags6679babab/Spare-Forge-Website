@@ -140,8 +140,7 @@ grant select on public.bank_payment_channels to anon,authenticated;
 grant insert,update,delete on public.bank_payment_channels to authenticated;
 
 create unique index if not exists ledger_entries_reference_unique
- on public.ledger_entries(entry_type,reference_type,reference_id)
- where reference_id is not null;
+ on public.ledger_entries(entry_type,reference_type,reference_id);
 
 create table if not exists public.exchange_rates (
  id uuid primary key default gen_random_uuid(),
