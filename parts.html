@@ -86,6 +86,8 @@ footer{background:#070a0e!important;border-top:1px solid #4a5663!important}
 <header><a class="logo" href="index.html">SPARE<span> FORGE</span></a><nav><a href="index.html">Home</a><a href="engines.html">Complete Engines</a><a href="cooling.html">Cooling System</a><a href="suspension.html">Suspension & Steering</a><a href="braking.html">Braking System</a><a href="lighting.html">Automotive Lighting</a><a href="body-parts.html">Body Parts</a><a href="#catalogue">Parts Catalogue</a><a href="#find-part">Find My Part</a><a href="https://wa.me/254112752649">WhatsApp</a></nav></header>
 <section class="hero"><div class="eyebrow">EX-JAPAN • QUALITY SOURCING • KENYA</div><h1>THE PART YOU NEED.<br><span>THE SERVICE YOU TRUST.</span></h1><p>Explore our major spare-parts categories. For accurate fitment, share your vehicle details, chassis number and part reference. Catalogue categories do not guarantee current stock.</p></section>
 <main id="catalogue"><h2>EXPLORE <span>PARTS CATEGORIES</span></h2><div class="tools"><input id="q" type="search" placeholder="Search a part e.g. steering rack, radiator..." oninput="filterCards()"><button class="btn" onclick="filterCards()">SEARCH</button></div>
+<div id="savedSearchResults" class="saved-search-results" aria-live="polite" style="display:none;margin:0 auto 24px;max-width:1100px"></div>
+
 <div class="grid" id="categories">
 <article class="card" data-terms="gearboxes & transmissions automatic, manual and electronically controlled transmission assemblies."><div class="category-photo"><img src="https://assets.mitsubishi-fuso.com/fusoassets/2019/07/AeroQueen_AMT_iso-1.jpg" alt="Gearboxes & Transmissions automotive spare parts" loading="lazy"><span>SPARE FORGE · EX-JAPAN</span></div><div class="symbol">⚙</div><h2>Gearboxes & Transmissions</h2><p>Automatic, manual and electronically controlled transmission assemblies.</p><a class="btn" href="part-components.html?group=gearboxes">EXPLORE COMPONENTS</a></article>
 <article class="card" data-terms="engine components internal engine parts, cylinder assemblies, timing and lubrication components."><div class="category-photo"><img src="https://shopfasttrack.com/cdn/shop/collections/Engine_Components.webp?v=1768578801" alt="Engine Components automotive spare parts" loading="lazy"><span>SPARE FORGE · EX-JAPAN</span></div><div class="symbol">🔩</div><h2>Engine Components</h2><p>Internal engine parts, cylinder assemblies, timing and lubrication components.</p><a class="btn" href="part-components.html?group=engine-components">EXPLORE COMPONENTS</a></article>
@@ -112,8 +114,43 @@ footer{background:#070a0e!important;border-top:1px solid #4a5663!important}
 <div class="field wide"><label for="details">Part description and other details</label><textarea id="details" rows="3" placeholder="Tell us the part, side/position, condition preference and quantity"></textarea></div>
 </div><button class="btn" type="submit">SEND PART REQUEST ON WHATSAPP</button></form></section>
 </main><footer><strong style="color:white">SPARE FORGE</strong><br>Premium Ex-Japan Automotive Spare Parts<br><a href="https://wa.me/254112752649">WhatsApp: +254 112 752 649</a><br>© 2026 Spare Forge · <a href="policies.html">Customer Information & Policies</a></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/supabase-config.js"></script>
 <script>
-function filterCards(){const q=document.getElementById('q').value.toLowerCase().trim();document.querySelectorAll('#categories .card').forEach(c=>{c.style.display=(c.innerText+' '+c.dataset.terms).toLowerCase().includes(q)?'block':'none'})}
+let savedSearchProducts=[];
+let savedSearchLoaded=false;
+let savedSearchLoading=false;
+function safeSearchText(s){return String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function savedProductUrl(p){return 'category-details.html?category='+encodeURIComponent(p.category||'Spare Parts')+'&item='+encodeURIComponent(p.group_name||'Part Subcategories');}
+async function loadSavedSearchProducts(){
+ if(savedSearchLoaded||savedSearchLoading)return;
+ savedSearchLoading=true;
+ const cfg=window.SPARE_FORGE_SUPABASE||{};
+ if(!cfg.url||!cfg.anonKey||!window.supabase){savedSearchLoading=false;return;}
+ try{
+  const db=window.supabase.createClient(cfg.url,cfg.anonKey);
+  const {data,error}=await db.from('products').select('name,category,group_name,part_number,car_make,car_model,engine_code,production_year,offer_price,was_price,active').eq('active',true).limit(1000);
+  if(error)throw error;
+  savedSearchProducts=data||[];
+  savedSearchLoaded=true;
+ }catch(e){console.warn('Spare Forge saved-product search failed:',e);document.getElementById('savedSearchResults').innerHTML='<p class="muted">Saved-product search is temporarily unavailable. Please try again.</p>';}
+ finally{savedSearchLoading=false;}
+}
+function renderSavedSearchResults(q){
+ const box=document.getElementById('savedSearchResults');
+ if(!q){box.style.display='none';box.innerHTML='';return;}
+ box.style.display='block';
+ const matches=savedSearchProducts.filter(p=>[p.name,p.category,p.group_name,p.part_number,p.car_make,p.car_model,p.engine_code,p.production_year].some(v=>String(v||'').toLowerCase().includes(q))).slice(0,50);
+ if(!matches.length){box.innerHTML='<p class="muted">No saved products match “'+safeSearchText(q)+'”. Try a part name, OEM number, car make, model or engine code.</p>';return;}
+ box.innerHTML='<h2>SEARCH RESULTS <span>('+matches.length+(matches.length===50?'+':'')+')</span></h2><div class="grid">'+matches.map(p=>'<article class="card"><h2>'+safeSearchText(p.name)+'</h2><p>'+safeSearchText([p.car_make,p.car_model,p.part_number?'Part no. '+p.part_number:'',p.engine_code?'Engine '+p.engine_code:'',p.category,p.group_name].filter(Boolean).join(' · '))+'</p><a class="btn" href="'+savedProductUrl(p)+'">VIEW PART</a></article>').join('')+'</div>';
+}
+async function filterCards(){
+ const raw=document.getElementById('q').value.toLowerCase().trim();
+ document.querySelectorAll('#categories .card').forEach(c=>{c.style.display=(c.innerText+' '+c.dataset.terms).toLowerCase().includes(raw)?'block':'none'});
+ if(!raw){renderSavedSearchResults('');return;}
+ await loadSavedSearchProducts();
+ renderSavedSearchResults(raw);
+}
 function choose(v){document.getElementById('category').value=v}
 function sendRequest(e){e.preventDefault();const ids=['category','make','model','year','engine','chassis','transmission','partno','details','customerName','customerPhone','customerLocation'];const labels=['Part category','Vehicle make','Model','Production year','Engine code','Chassis / frame','Transmission','Part number','Details','Customer name','Customer phone / WhatsApp','Town / delivery location'];let msg='Hello Spare Forge, I would like help finding a spare part.%0A';ids.forEach((id,i)=>{const v=document.getElementById(id).value.trim();if(v)msg+='%0A'+encodeURIComponent(labels[i]+': '+v)});window.location.href='https://wa.me/254112752649?text='+msg}
 </script></body></html>
