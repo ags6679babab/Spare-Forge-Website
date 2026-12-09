@@ -207,11 +207,16 @@ const data={
 "Wheel Hubs & Bearings":["Front wheel hub","Rear wheel hub","Hub bearing assembly","ABS-integrated hub","Wheel studs and sensors"],
 "Power Steering Pumps":["Hydraulic power steering pump","Electric-hydraulic pump","Pump pulley","Reservoir and hoses","Pressure switch"]
 };
-const params=new URLSearchParams(location.search),category=params.get('category')||'Spare Parts',item=params.get('item')||'Part Subcategories';
-const list=data[item]||['Complete assembly','Left / right or front / rear options','Individual replacement components','Mounting brackets and fittings','Sensors, wiring and control units where applicable','Seals, gaskets and installation hardware'];
-document.getElementById('heading').textContent=item;
-document.getElementById('eyebrow').textContent='EX-JAPAN SPARE PARTS · '+category.toUpperCase();
-document.getElementById('intro').textContent='Explore what '+item+' includes. Choose the correct version for your vehicle and confirm fitment details with Spare Forge before ordering.';
+const params=new URLSearchParams(location.search);
+const hasCategory=params.has('category')&&!!params.get('category');
+const hasItem=params.has('item')&&!!params.get('item');
+const category=params.get('category')||'Spare Parts';
+const item=params.get('item')||'';
+const hasExactContext=hasCategory&&hasItem;
+const list=item?(data[item]||[]):[];
+document.getElementById('heading').textContent=hasExactContext?item:'Available Spare Parts';
+document.getElementById('eyebrow').textContent='EX-JAPAN SPARE PARTS · '+(hasCategory?category.toUpperCase():'KENYA');
+document.getElementById('intro').textContent=hasExactContext?'Explore '+item+'. Choose the correct version for your vehicle and confirm fitment details with Spare Forge before ordering.':'Browse active parts saved in the Spare Forge catalogue. Open a part to view its details and enquire on WhatsApp.';
 function safe(s){return String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 const partImages=[
  {keys:['alternator'],url:'https://commons.wikimedia.org/wiki/Special:FilePath/Automotive_alternator.jpg?width=1000'},
@@ -243,14 +248,19 @@ async function renderCatalogue(){
  if(cfg.url&&cfg.anonKey&&!cfg.url.includes('PASTE_')&&!cfg.anonKey.includes('PASTE_')&&window.supabase){
   try{
    const db=window.supabase.createClient(cfg.url,cfg.anonKey);
-   const {data,error}=await db.from('products').select('name,category,group_name,description,image_url,part_number,was_price,offer_price,car_make,car_model,vehicle_type,production_year,engine_code').eq('active',true).eq('category',category).eq('group_name',item);
-   if(!error)saved=data||[];
+   let query=db.from('products').select('name,category,group_name,description,image_url,part_number,was_price,offer_price,car_make,car_model,vehicle_type,production_year,engine_code').eq('active',true);
+   if(hasCategory)query=query.eq('category',category);
+   if(hasItem)query=query.eq('group_name',item);
+   const {data,error}=await query.order('updated_at',{ascending:false}).limit(500);
+   if(error)throw error;
+   saved=data||[];
   }catch(e){console.warn('Could not load saved Spare Forge parts',e)}
  }
  const map=new Map(saved.map(p=>[p.name.trim().toLowerCase(),p]));
- const combined=list.map(x=>({name:x,product:map.get(x.toLowerCase())})); 
- saved.forEach(p=>{if(!list.some(x=>x.toLowerCase()===p.name.toLowerCase()))combined.push({name:p.name,product:p})});
- document.getElementById('items').innerHTML=combined.map((x,i)=>card(x.name,i,x.product)).join('');
+ const combined=list.map(x=>({name:x,product:map.get(x.toLowerCase())}));
+ saved.forEach(p=>{if(!combined.some(x=>x.name.toLowerCase()===p.name.toLowerCase()))combined.push({name:p.name,product:p})});
+ const items=document.getElementById('items');
+ items.innerHTML=combined.length?combined.map((x,i)=>card(x.name,i,x.product)).join(''):'<div class="note">No active parts are currently available in this catalogue view. Check the Admin Portal to confirm the product is saved and active.</div>';
 }
 renderCatalogue();
 document.getElementById('back').href=category==='Body Parts'?'body-parts.html':category==='Engines'?'engines.html':category==='Gearboxes & Transmissions'?'gearboxes.html':category==='Cooling System'?'cooling.html':category==='Braking System'?'braking.html':category==='Lighting System'?'lighting.html':'suspension.html';
