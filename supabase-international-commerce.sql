@@ -110,6 +110,39 @@ create table if not exists public.settlements (
  created_at timestamptz not null default now()
 );
 
+create table if not exists public.bank_payment_channels (
+ id uuid primary key default gen_random_uuid(),
+ channel_type text not null check (channel_type in ('bank_transfer','mpesa_paybill','mpesa_till','mobile_money','other')),
+ display_name text not null,
+ provider_or_bank text not null,
+ country text not null default 'Kenya',
+ currency text not null default 'KES',
+ account_holder text,
+ account_identifier text not null,
+ branch text,
+ swift_bic text,
+ iban text,
+ instructions text,
+ is_active boolean not null default true,
+ customer_visible boolean not null default true,
+ created_at timestamptz not null default now(),
+ updated_at timestamptz not null default now()
+);
+alter table public.bank_payment_channels enable row level security;
+drop policy if exists "Public can view active payment channels" on public.bank_payment_channels;
+create policy "Public can view active payment channels" on public.bank_payment_channels
+ for select to anon,authenticated using (is_active=true and customer_visible=true);
+drop policy if exists "Admins manage bank payment channels" on public.bank_payment_channels;
+create policy "Admins manage bank payment channels" on public.bank_payment_channels
+ for all to authenticated using (exists(select 1 from public.admin_users a where a.user_id=auth.uid()))
+ with check (exists(select 1 from public.admin_users a where a.user_id=auth.uid()));
+grant select on public.bank_payment_channels to anon,authenticated;
+grant insert,update,delete on public.bank_payment_channels to authenticated;
+
+create unique index if not exists ledger_entries_reference_unique
+ on public.ledger_entries(entry_type,reference_type,reference_id)
+ where reference_id is not null;
+
 create table if not exists public.exchange_rates (
  id uuid primary key default gen_random_uuid(),
  base_currency text not null,
