@@ -14,17 +14,17 @@ Deno.serve(async(req)=>{
   if(name.length<2||!email.includes("@")||!country||items.length<1||items.length>20) return json({error:"Enter valid customer details and between 1 and 20 cart items."},400);
   const ids=[...new Set(items.map((x:any)=>String(x.product_id||"")))];
   if(ids.some((x:string)=>!/^[0-9a-f-]{36}$/i.test(x)))return json({error:"Invalid product in cart."},400);
-  const {data:products,error}=await db.from("products").select("id,name,part_number,offer_price,cost_price,active").in("id",ids).eq("active",true);
+  const {data:products,error}=await db.from("products").select("id,name,part_number,offer_price,was_price,cost_price,active").in("id",ids).eq("active",true);
   if(error)throw error;
   if(!products||products.length!==ids.length) return json({error:"One or more parts are no longer available. Refresh your cart."},409);
   const byId=new Map(products.map((p:any)=>[p.id,p]));
-  let subtotal=0;const lines=[];
+  let subtotal=0,discount=0;const lines=[];
   for(const item of items){
    const p:any=byId.get(String(item.product_id)),qty=Number(item.quantity);
    if(!p||!Number.isInteger(qty)||qty<1||qty>99) return json({error:"Invalid quantity or product."},400);
    const unit=Number(p.offer_price);
    if(!Number.isFinite(unit)||unit<=0)return json({error:"A cart item does not have a confirmed selling price."},400);
-   const line=Math.round(unit*qty*100)/100;subtotal+=line;
+   const original=Math.max(unit,Number(p.was_price||unit));const line=Math.round(unit*qty*100)/100;subtotal+=Math.round(original*qty*100)/100;discount+=Math.round((original-unit)*qty*100)/100;
    lines.push({product_id:p.id,product_name:p.name,part_number:p.part_number,quantity:qty,unit_price_kes:unit,unit_cost_kes:p.cost_price,line_total_kes:line});
   }
   subtotal=Math.round(subtotal*100)/100;
@@ -35,12 +35,12 @@ Deno.serve(async(req)=>{
    order_number:orderNumber,customer_name:name,customer_email:email,customer_phone:String(body.customer_phone||"").slice(0,40),
    country,city:String(body.city||"").slice(0,100),address:String(body.address||"").slice(0,500),
    display_currency:allowed.includes(displayCurrency)?displayCurrency:"KES",exchange_rate_to_kes:1,
-   subtotal_kes:subtotal,discount_kes:0,shipping_kes:null,total_kes:null,status:"awaiting_shipping_quote",
+   subtotal_kes:subtotal,discount_kes:discount,shipping_kes:null,total_kes:null,status:"awaiting_shipping_quote",
    payment_status:"unpaid",notes:String(body.notes||"").slice(0,1000)
   }).select("id,order_number").single();
   if(orderError)throw orderError;
   const {error:itemError}=await db.from("order_items").insert(lines.map(x=>({...x,order_id:order.id})));
   if(itemError){await db.from("orders").delete().eq("id",order.id);throw itemError;}
-  return json({order_id:order.id,order_number:order.order_number,subtotal_kes:subtotal,status:"awaiting_shipping_quote"});
+  return json({order_id:order.id,order_number:order.order_number,subtotal_kes:subtotal,discount_kes:discount,status:"awaiting_shipping_quote"});
  }catch(e){console.error(e);return json({error:e instanceof Error?e.message:"Unable to create order."},500);}
 });
