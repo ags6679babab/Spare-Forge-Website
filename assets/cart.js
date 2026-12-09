@@ -14,7 +14,7 @@
  document.addEventListener('DOMContentLoaded',()=>{
   updateBadges();
   document.querySelectorAll('[data-add-cart]').forEach(btn=>btn.addEventListener('click',()=>{
-   add({id:btn.dataset.productId,name:btn.dataset.productName,price:Number(btn.dataset.productPrice),image:btn.dataset.productImage||'',partNumber:btn.dataset.partNumber||'',make:btn.dataset.make||'',model:btn.dataset.model||''});
+   add({id:btn.dataset.productId,name:btn.dataset.productName,price:Number(btn.dataset.productPrice),wasPrice:Number(btn.dataset.productWasPrice||btn.dataset.productPrice),image:btn.dataset.productImage||'',partNumber:btn.dataset.partNumber||'',make:btn.dataset.make||'',model:btn.dataset.model||''});
   }));
  });
 })();
