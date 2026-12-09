@@ -3,6 +3,7 @@
 create extension if not exists pgcrypto;
 
 alter table public.products add column if not exists cost_price numeric(12,2);
+alter table public.products drop constraint if exists products_cost_price_nonnegative;
 alter table public.products add constraint products_cost_price_nonnegative check (cost_price is null or cost_price >= 0);
 
 create table if not exists public.orders (
