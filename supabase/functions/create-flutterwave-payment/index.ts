@@ -25,6 +25,7 @@ Deno.serve(async(req)=>{
   if(!response.ok||result.status!=="success"||!result.data?.link)throw new Error(result.message||"Flutterwave could not create the payment link.");
   const {error:insertError}=await db.from("payments").insert({order_id:order.id,provider:"flutterwave",provider_reference:txRef,amount_kes:Number(order.total_kes),charged_currency:"KES",status:"pending",checkout_url:result.data.link});
   if(insertError)throw insertError;
+  await db.from("orders").update({payment_status:"pending",updated_at:new Date().toISOString()}).eq("id",order.id);
   return json({checkout_url:result.data.link,tx_ref:txRef});
  }catch(e){console.error(e);return json({error:e instanceof Error?e.message:"Unable to start payment."},500);}
 });
