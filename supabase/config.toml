@@ -1,0 +1,16 @@
+project_id = "spare-forge"
+
+[functions.create-order]
+verify_jwt = false
+
+[functions.create-flutterwave-payment]
+verify_jwt = false
+
+[functions.flutterwave-webhook]
+verify_jwt = false
+
+[functions.create-mpesa-stk]
+verify_jwt = false
+
+[functions.mpesa-callback]
+verify_jwt = false
