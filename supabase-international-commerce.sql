@@ -34,7 +34,7 @@ create index if not exists orders_payment_status_idx on public.orders(payment_st
 create table if not exists public.order_items (
  id uuid primary key default gen_random_uuid(),
  order_id uuid not null references public.orders(id) on delete cascade,
- product_id uuid references public.products(id) on delete set null,
+ product_id integer references public.products(id) on delete set null,
  product_name text not null,
  part_number text,
  quantity integer not null check (quantity > 0),
