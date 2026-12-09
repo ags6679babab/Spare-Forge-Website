@@ -8,7 +8,7 @@ Deno.serve(async(req)=>{
   const secret=Deno.env.get("FLW_SECRET_KEY"),redirect=Deno.env.get("FLW_REDIRECT_URL");
   if(!secret||!redirect)return json({error:"International card payments are not activated. The owner must configure Flutterwave credentials securely."},503);
   const db=createClient(Deno.env.get("SUPABASE_URL")!,Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,{auth:{persistSession:false}});
-  const authHeader=req.headers.get("Authorization")||"";const jwt=authHeader.replace(/^Bearer\\s+/i,"");if(!jwt)return json({error:"Owner authentication required."},401);const {data:userData,error:userError}=await db.auth.getUser(jwt);if(userError||!userData.user)return json({error:"Invalid owner session."},401);const {data:admin}=await db.from("admin_users").select("user_id").eq("user_id",userData.user.id).maybeSingle();if(!admin)return json({error:"Owner authorization required."},403);
+  const authHeader=req.headers.get("Authorization")||"";const jwt=authHeader.replace(/^Bearer\s+/i,"");if(!jwt)return json({error:"Owner authentication required."},401);const {data:userData,error:userError}=await db.auth.getUser(jwt);if(userError||!userData.user)return json({error:"Invalid owner session."},401);const {data:admin}=await db.from("admin_users").select("user_id").eq("user_id",userData.user.id).maybeSingle();if(!admin)return json({error:"Owner authorization required."},403);
   const {order_id}=await req.json();
   const {data:order,error}=await db.from("orders").select("*").eq("id",order_id).single();
   if(error||!order)return json({error:"Order not found."},404);
