@@ -16,20 +16,22 @@
    - `supabase functions deploy create-order`
    - `supabase functions deploy create-flutterwave-payment`
    - `supabase functions deploy flutterwave-webhook`
+   - `supabase functions deploy create-mpesa-stk`
+   - `supabase functions deploy mpesa-callback`
 3. Set Edge Function secrets (never commit them):
    - `SUPABASE_URL` (normally supplied by Supabase)
    - `SUPABASE_SERVICE_ROLE_KEY` (normally supplied by Supabase)
    - `FLW_SECRET_KEY` (from the approved Flutterwave merchant account)
    - `FLW_SECRET_HASH` (webhook secret hash configured in Flutterwave)
    - `FLW_REDIRECT_URL` (the absolute HTTPS URL to `payment-return.html`)
-- `MPESA_CONSUMER_KEY`
-- `MPESA_CONSUMER_SECRET`
-- `MPESA_SHORTCODE`
-- `MPESA_PASSKEY`
-- `MPESA_CALLBACK_TOKEN` (long random secret)
-- `MPESA_CALLBACK_URL` (the deployed `mpesa-callback` function URL)
-- `MPESA_ENV` (`sandbox` until fully tested, then `production`)
-- `MPESA_TRANSACTION_TYPE` (`CustomerPayBillOnline` for PayBill; confirm the correct value for your Till setup)
+   - `MPESA_CONSUMER_KEY`
+   - `MPESA_CONSUMER_SECRET`
+   - `MPESA_SHORTCODE`
+   - `MPESA_PASSKEY`
+   - `MPESA_CALLBACK_TOKEN` (long random secret)
+   - `MPESA_CALLBACK_URL` (the deployed `mpesa-callback` function URL)
+   - `MPESA_ENV` (`sandbox` until fully tested, then `production`)
+   - `MPESA_TRANSACTION_TYPE` (`CustomerPayBillOnline` for PayBill; confirm the correct value for your Till setup)
 4. Configure the Flutterwave webhook URL to the deployed `flutterwave-webhook` function URL and use the same secret hash.
 5. In Flutterwave, confirm that the merchant account supports international card acceptance and KES settlement to the verified Kenyan business bank account. Do not assume approval or settlement availability until the provider confirms it.
 6. Test in provider test mode: success, decline, wrong amount, duplicate webhook, and refund handling before enabling live mode.
