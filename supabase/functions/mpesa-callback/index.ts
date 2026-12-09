@@ -9,6 +9,7 @@ Deno.serve(async(req)=>{
   const eventKey=String(callback.CheckoutRequestID);
   const {data:payment,error}=await db.from("payments").select("*").eq("provider","mpesa").eq("provider_reference",eventKey).single();
   if(error||!payment)return new Response("Payment reference not found",{status:404});
+  const saved=payment.provider_payload||{};if(String(saved.checkout_request_id||"")!==eventKey||String(saved.merchant_request_id||"")!==String(callback.MerchantRequestID||""))return new Response("M-PESA request mismatch",{status:403});
   const resultCode=Number(callback.ResultCode);
   if(resultCode===0){
    const metadata=callback.CallbackMetadata?.Item||[];
