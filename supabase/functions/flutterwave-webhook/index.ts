@@ -24,6 +24,7 @@ Deno.serve(async(req)=>{
   if(paymentError)throw paymentError;
   await db.from("orders").update({payment_status:"paid",status:"paid",updated_at:new Date().toISOString()}).eq("id",payment.order_id);
   await db.from("ledger_entries").upsert({entry_type:"payment",reference_type:"payment",reference_id:payment.id,description:"Flutterwave payment "+txRef,credit_kes:Number(payment.amount_kes)},{onConflict:"entry_type,reference_type,reference_id"});
-  const {error:eventError}=await db.from("payment_events").insert({provider:"flutterwave",event_key:eventKey,payment_id:payment.id,verified:true,payload});if(eventError&&eventError.code!=="23505")throw eventError;\n  return new Response("OK",{status:200});
+  const {error:eventError}=await db.from("payment_events").insert({provider:"flutterwave",event_key:eventKey,payment_id:payment.id,verified:true,payload});if(eventError&&eventError.code!=="23505")throw eventError;
+  return new Response("OK",{status:200});
  }catch(e){console.error(e);return new Response("Verification failed",{status:400});}
 });
