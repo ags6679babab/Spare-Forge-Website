@@ -143,7 +143,7 @@
 .item .part-title-link:hover,.item a:hover{color:#4bb2ff}
 .item .item-copy>a:last-child{display:inline-flex;align-items:center;justify-content:center;margin-top:12px;padding:10px 12px;border:1px solid #258fe0;border-radius:8px;background:#087fdb;color:#fff;text-align:center}
 @media(max-width:560px){.chapter-photo{height:132px}}
-</style></head><body><header><a class="logo" href="index.html">SPARE <span>FORGE</span></a><nav><a href="index.html">HOME</a><a href="parts.html">ALL PARTS</a><a href="body-parts.html">BODY PARTS</a><a href="https://wa.me/254112752649">WHATSAPP</a></nav></header><section class="hero"><div class="eyebrow" id="eyebrow">EX-JAPAN SPARE PARTS</div><h1 id="heading">Part subcategories</h1><p id="intro">Browse the available components and configurations in this part group. Confirm the exact vehicle model, year, grade and chassis details before ordering.</p></section><main class="wrap"><div class="list" id="items"></div><div class="note"><b>Fitment reminder:</b> Parts may differ by vehicle make, model, production year, grade, chassis code, engine and connector or mounting configuration. Share these details when enquiring.</div><a class="btn" id="back" href="parts.html">← BACK TO CATEGORY</a></main><footer>SPARE FORGE · EX-JAPAN SPARE PARTS · KENYA</footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/supabase-config.js"></script>
+.add-cart-btn{display:block;width:100%;margin-top:10px;padding:12px;border:1px solid #35a5ff;border-radius:8px;background:#087fdb;color:#fff;font-weight:900;cursor:pointer}.add-cart-btn:active{transform:scale(.99)}\n</style></head><body><header><a class="logo" href="index.html">SPARE <span>FORGE</span></a><nav><a href="index.html">HOME</a><a href="parts.html">ALL PARTS</a><a href="cart.html">CART (<span data-cart-count>0</span>)</a><a href="body-parts.html">BODY PARTS</a><a href="https://wa.me/254112752649">WHATSAPP</a></nav></header><section class="hero"><div class="eyebrow" id="eyebrow">EX-JAPAN SPARE PARTS</div><h1 id="heading">Part subcategories</h1><p id="intro">Browse the available components and configurations in this part group. Confirm the exact vehicle model, year, grade and chassis details before ordering.</p></section><main class="wrap"><div class="list" id="items"></div><div class="note"><b>Fitment reminder:</b> Parts may differ by vehicle make, model, production year, grade, chassis code, engine and connector or mounting configuration. Share these details when enquiring.</div><a class="btn" id="back" href="parts.html">← BACK TO CATEGORY</a></main><footer>SPARE FORGE · EX-JAPAN SPARE PARTS · KENYA</footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/supabase-config.js"></script><script src="assets/cart.js"></script>
 <script>
 const data={
 "Front & Rear Bumpers":["Front bumper cover","Rear bumper cover","Bumper reinforcement beam","Energy absorber and brackets","Parking sensor holes / sensor-free type","Fog-lamp and DRL openings","Tow-hook covers","Radar / front-camera provisions","Standard / sport / TRD / aero body-kit style"],
@@ -241,7 +241,8 @@ function card(x,i,p){
  const number=p&&p.part_number?'<small class="part-no">OEM / PART NO: '+safe(p.part_number)+'</small>':'';
  const fitment=p?'<small class="part-no">'+safe([p.car_make,p.car_model,p.vehicle_type,p.production_year,p.engine_code].filter(Boolean).join(' · '))+'</small>':'';
  const price=p&&p.offer_price?'<div class="item-price">'+(p.was_price&&p.was_price>p.offer_price?'<del>KSh '+Number(p.was_price).toLocaleString('en-KE')+'</del> ':'')+'<b>KSh '+Number(p.offer_price).toLocaleString('en-KE')+'</b></div>':'';
- return '<article class="item">'+photo+'<div class="item-copy"><b>PART / OPTION '+String(i+1).padStart(2,'0')+'</b><a class="part-title-link" href="'+chapter+'">'+safe(x)+'</a>'+desc+number+fitment+price+'<a href="'+chapter+'">VIEW PART CHAPTER →</a></div></article>';
+ const add=p&&p.id&&p.offer_price?'<button type="button" class="add-cart-btn" data-add-cart data-product-id="'+safe(p.id)+'" data-product-name="'+safe(p.name)+'" data-product-price="'+Number(p.offer_price)+'" data-product-image="'+safe(p.image_url||image)+'" data-part-number="'+safe(p.part_number||'')+'" data-make="'+safe(p.car_make||'')+'" data-model="'+safe(p.car_model||'')+'">ADD TO CART +</button>':'';
+ return '<article class="item">'+photo+'<div class="item-copy"><b>PART / OPTION '+String(i+1).padStart(2,'0')+'</b><a class="part-title-link" href="'+chapter+'">'+safe(x)+'</a>'+desc+number+fitment+price+add+'<a href="'+chapter+'">VIEW PART CHAPTER →</a></div></article>';
 }
 async function renderCatalogue(){
  let saved=[];
@@ -249,7 +250,7 @@ async function renderCatalogue(){
  if(cfg.url&&cfg.anonKey&&!cfg.url.includes('PASTE_')&&!cfg.anonKey.includes('PASTE_')&&window.supabase){
   try{
    const db=window.supabase.createClient(cfg.url,cfg.anonKey);
-   let query=db.from('products').select('name,category,group_name,description,image_url,part_number,was_price,offer_price,car_make,car_model,vehicle_type,production_year,engine_code').eq('active',true);
+   let query=db.from('products').select('id,name,category,group_name,description,image_url,part_number,was_price,offer_price,car_make,car_model,vehicle_type,production_year,engine_code').eq('active',true);
    if(hasCategory)query=query.eq('category',category);
    if(hasItem)query=query.eq('group_name',item);
    const {data,error}=await query.order('updated_at',{ascending:false}).limit(500);
