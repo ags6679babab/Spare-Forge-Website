@@ -18,6 +18,8 @@
    - `supabase functions deploy flutterwave-webhook`
    - `supabase functions deploy create-mpesa-stk`
    - `supabase functions deploy mpesa-callback`
+   - `supabase functions deploy create-mpesa-stk`
+   - `supabase functions deploy mpesa-callback`
 3. Set Edge Function secrets (never commit them):
    - `SUPABASE_URL` (normally supplied by Supabase)
    - `SUPABASE_SERVICE_ROLE_KEY` (normally supplied by Supabase)
