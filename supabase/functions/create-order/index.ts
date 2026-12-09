@@ -31,14 +31,17 @@ Deno.serve(async(req)=>{
   const orderNumber="SF-"+new Date().toISOString().slice(0,10).replaceAll("-","")+"-"+crypto.randomUUID().slice(0,6).toUpperCase();
   const displayCurrency=String(body.display_currency||"KES").toUpperCase();
   const allowed=["KES","USD","EUR","GBP","JPY","AED","CAD","ZAR","TZS","UGX"];
+  let rateToKes=1,rateSource="KES base";
+  if(allowed.includes(displayCurrency)&&displayCurrency!=="KES"){const fxResponse=await fetch("https://open.er-api.com/v6/latest/KES");const fx=await fxResponse.json();const foreignPerKes=Number(fx?.rates?.[displayCurrency]);if(!fxResponse.ok||fx?.result!=="success"||!(foreignPerKes>0))return json({error:"Exchange-rate service is unavailable. Please submit the order in KES or try again."},503);rateToKes=1/foreignPerKes;rateSource="open.er-api.com";}
   const {data:order,error:orderError}=await db.from("orders").insert({
    order_number:orderNumber,customer_name:name,customer_email:email,customer_phone:String(body.customer_phone||"").slice(0,40),
    country,city:String(body.city||"").slice(0,100),address:String(body.address||"").slice(0,500),
-   display_currency:allowed.includes(displayCurrency)?displayCurrency:"KES",exchange_rate_to_kes:1,
+   display_currency:allowed.includes(displayCurrency)?displayCurrency:"KES",exchange_rate_to_kes:rateToKes,
    subtotal_kes:subtotal,discount_kes:discount,shipping_kes:null,total_kes:null,status:"awaiting_shipping_quote",
    payment_status:"unpaid",notes:String(body.notes||"").slice(0,1000)
   }).select("id,order_number").single();
   if(orderError)throw orderError;
+  if(displayCurrency!=="KES"){const {error:rateError}=await db.from("exchange_rates").insert({base_currency:displayCurrency,quote_currency:"KES",rate:rateToKes,source:rateSource});if(rateError)console.error("Could not save FX snapshot",rateError);}
   const {error:itemError}=await db.from("order_items").insert(lines.map(x=>({...x,order_id:order.id})));
   if(itemError){await db.from("orders").delete().eq("id",order.id);throw itemError;}
   return json({order_id:order.id,order_number:order.order_number,subtotal_kes:subtotal,discount_kes:discount,status:"awaiting_shipping_quote"});
