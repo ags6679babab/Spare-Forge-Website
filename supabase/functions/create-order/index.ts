@@ -13,7 +13,7 @@ Deno.serve(async(req)=>{
   const items=Array.isArray(body.items)?body.items:[];
   if(name.length<2||!email.includes("@")||!country||items.length<1||items.length>20) return json({error:"Enter valid customer details and between 1 and 20 cart items."},400);
   const ids=[...new Set(items.map((x:any)=>String(x.product_id||"")))];
-  if(ids.some((x:string)=>!/^[0-9a-f-]{36}$/i.test(x)))return json({error:"Invalid product in cart."},400);
+  if(ids.some((x:string)=>!/^[1-9][0-9]*$/.test(x)))return json({error:"Invalid product in cart."},400);
   const {data:products,error}=await db.from("products").select("id,name,part_number,offer_price,was_price,cost_price,active").in("id",ids).eq("active",true);
   if(error)throw error;
   if(!products||products.length!==ids.length) return json({error:"One or more parts are no longer available. Refresh your cart."},409);
