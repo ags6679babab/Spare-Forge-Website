@@ -9,9 +9,6 @@ Deno.serve(async(req)=>{
   const eventKey=String(callback.CheckoutRequestID);
   const {data:payment,error}=await db.from("payments").select("*").eq("provider","mpesa").eq("provider_reference",eventKey).single();
   if(error||!payment)return new Response("Payment reference not found",{status:404});
-  const {error:eventError}=await db.from("payment_events").insert({provider:"mpesa",event_key:eventKey,payment_id:payment.id,verified:true,payload});
-  if(eventError&&eventError.code==="23505")return new Response("OK",{status:200});
-  if(eventError)throw eventError;
   const resultCode=Number(callback.ResultCode);
   if(resultCode===0){
    const metadata=callback.CallbackMetadata?.Item||[];
@@ -25,6 +22,7 @@ Deno.serve(async(req)=>{
    await db.from("payments").update({status:"failed",provider_payload:payload}).eq("id",payment.id);
    await db.from("orders").update({payment_status:"failed",updated_at:new Date().toISOString()}).eq("id",payment.order_id);
   }
+  const {error:eventError}=await db.from("payment_events").insert({provider:"mpesa",event_key:eventKey,payment_id:payment.id,verified:true,payload});if(eventError&&eventError.code!=="23505")throw eventError;
   return new Response("OK",{status:200});
  }catch(e){console.error(e);return new Response("Callback processing failed",{status:500});}
 });
