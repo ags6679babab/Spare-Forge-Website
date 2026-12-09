@@ -19,11 +19,11 @@ Deno.serve(async(req)=>{
   const {data:payment,error}=await db.from("payments").select("*").eq("provider_reference",txRef).single();
   if(error||!payment)throw new Error("Payment reference not found");
   if(Number(verified.data.amount)<Number(payment.amount_kes))throw new Error("Verified payment amount is below order total");
+  const {error:eventError}=await db.from("payment_events").insert({provider:"flutterwave",event_key:eventKey,payment_id:payment.id,verified:true,payload});if(eventError){if(eventError.code==="23505")return new Response("Duplicate event",{status:200});throw eventError;}
   const {error:paymentError}=await db.from("payments").update({status:"successful",transaction_id:transactionId,paid_at:new Date().toISOString(),provider_payload:verified.data}).eq("id",payment.id);
   if(paymentError)throw paymentError;
   await db.from("orders").update({payment_status:"paid",status:"paid",updated_at:new Date().toISOString()}).eq("id",payment.order_id);
   await db.from("ledger_entries").insert({entry_type:"payment",reference_type:"payment",reference_id:payment.id,description:"Flutterwave payment "+txRef,credit_kes:Number(payment.amount_kes)});
-  await db.from("payment_events").insert({provider:"flutterwave",event_key:eventKey,payment_id:payment.id,verified:true,payload});
   return new Response("OK",{status:200});
  }catch(e){console.error(e);return new Response("Verification failed",{status:400});}
 });
