@@ -238,7 +238,8 @@ function card(x,i,p){
  const image=(p&&p.image_url)||imageForPart(x);
  const photo=image?'<a class="chapter-photo" href="'+chapter+'" aria-label="Open '+safe(x)+' details"><img loading="lazy" src="'+safe(image)+'" alt="'+safe(x)+' product reference photograph" onerror="this.parentElement.innerHTML=\'<div class=photo-empty><span>SPARE FORGE</span><small>PART PHOTO<br>BEING UPDATED</small></div>\'"></a>':'<a class="chapter-photo" href="'+chapter+'"><div class="photo-empty"><span>SPARE FORGE</span><small>PART IMAGE<br>BEING UPDATED</small></div></a>';
  const desc=p&&p.description?'<p class="item-desc">'+safe(p.description)+'</p>':'';
- const number=p&&p.part_number?'<small class="part-no">OEM / PART NO: '+safe(p.part_number)+'</small>':'';\n const fitment=p?'<small class="part-no">'+safe([p.car_make,p.car_model,p.vehicle_type,p.production_year,p.engine_code].filter(Boolean).join(' · '))+'</small>':'';
+ const number=p&&p.part_number?'<small class="part-no">OEM / PART NO: '+safe(p.part_number)+'</small>':'';
+ const fitment=p?'<small class="part-no">'+safe([p.car_make,p.car_model,p.vehicle_type,p.production_year,p.engine_code].filter(Boolean).join(' · '))+'</small>':'';
  const price=p&&p.offer_price?'<div class="item-price">'+(p.was_price&&p.was_price>p.offer_price?'<del>KSh '+Number(p.was_price).toLocaleString('en-KE')+'</del> ':'')+'<b>KSh '+Number(p.offer_price).toLocaleString('en-KE')+'</b></div>':'';
  return '<article class="item">'+photo+'<div class="item-copy"><b>PART / OPTION '+String(i+1).padStart(2,'0')+'</b><a class="part-title-link" href="'+chapter+'">'+safe(x)+'</a>'+desc+number+fitment+price+'<a href="'+chapter+'">VIEW PART CHAPTER →</a></div></article>';
 }
