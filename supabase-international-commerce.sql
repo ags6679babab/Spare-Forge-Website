@@ -139,9 +139,6 @@ create policy "Admins manage bank payment channels" on public.bank_payment_chann
 grant select on public.bank_payment_channels to anon,authenticated;
 grant insert,update,delete on public.bank_payment_channels to authenticated;
 
-create unique index if not exists ledger_entries_reference_unique
- on public.ledger_entries(entry_type,reference_type,reference_id);
-
 create table if not exists public.exchange_rates (
  id uuid primary key default gen_random_uuid(),
  base_currency text not null,
@@ -165,6 +162,9 @@ create table if not exists public.ledger_entries (
  check (debit_kes = 0 or credit_kes = 0)
 );
 create index if not exists ledger_entries_date_idx on public.ledger_entries(entry_date desc);
+
+create unique index if not exists ledger_entries_reference_unique
+ on public.ledger_entries(entry_type,reference_type,reference_id);
 
 -- Only authenticated owner/admin accounts may read or change financial records.
 do $$
