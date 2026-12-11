@@ -1,4 +1,3 @@
-import { createClient } from "npm:@supabase/supabase-js@2";
 const cors={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type","Access-Control-Allow-Methods":"POST, OPTIONS"};
 const json=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,headers:{...cors,"Content-Type":"application/json"}});
 Deno.serve(async(req)=>{
@@ -7,6 +6,7 @@ Deno.serve(async(req)=>{
  try{
   const url=Deno.env.get("SUPABASE_URL")!,key=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
   if(!url||!key)throw new Error("Order service is not configured.");
+  const { createClient } = await import("npm:@supabase/supabase-js@2");
   const db=createClient(url,key,{auth:{persistSession:false}});
   const body=await req.json();
   const name=String(body.customer_name||"").trim(),email=String(body.customer_email||"").trim(),country=String(body.country||"").trim();
