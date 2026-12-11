@@ -9,11 +9,14 @@
 <aside><section class="panel"><h2>Order summary</h2><div class="field"><label>Display currency</label><select id="currency"><option value="KES">KES – Kenyan Shilling</option><option value="USD">USD – US Dollar</option><option value="EUR">EUR – Euro</option><option value="GBP">GBP – British Pound</option><option value="JPY">JPY – Japanese Yen</option><option value="AED">AED – UAE Dirham</option></select></div>
 <div class="total"><span>Items in cart</span><b id="itemCount">0</b></div><div class="total"><span>Subtotal before discounts</span><b id="subtotal">KSh 0</b></div><div class="total"><span>Discounts saved</span><b id="discount">− KSh 0</b></div><div class="total"><span>Parts total after discount</span><b id="partsTotal">KSh 0</b></div><div class="total"><span>Shipping & delivery</span><b id="shippingTotal">Pending quote</b></div><div class="total grand"><span>Estimated order total</span><b id="grand">KSh 0</b></div><p class="muted" id="calculationNote">Shipping is added after the delivery destination is confirmed.</p><div class="notice" id="calculationBreakdown">Your cart calculation will appear here.</div><p id="converted" class="muted"></p><p class="muted"><a href="payment-methods.html">View available bank transfer and mobile payment instructions →</a></p><div class="notice">Foreign currencies are display estimates only. The final order and settlement are in KES. Your payment request will be issued after shipping is quoted.</div>
 <div class="pay-shortcuts">
-<h3>Choose your M-PESA payment option</h3>
-<p class="muted">Choose Family Bank or NCBA. View the PayBill details, copy them, then tap OPEN M-PESA to continue in the M-PESA menu.</p>
-<div id="payChoices" class="pay-choice"><span class="muted">Loading payment options...</span></div>
+<h3>Choose payment method</h3>
+<div class="pay-choice" id="payChoices">
+<button type="button" data-method="ncba">NCBA</button>
+<button type="button" data-method="family">Family Bank</button>
+<button type="button" data-method="mpesa">M-PESA STK</button>
+</div>
 <div id="payDetails" class="pay-detail" aria-live="polite"></div>
-<p class="pay-help">Please wait for Spare Forge to confirm your shipping charge and final order total before paying. Payment is confirmed only after we verify receipt. The M-PESA shortcut opens the *334# menu; it does not send money automatically.</p>
+<p class="pay-help" id="payHelp">Select one of the three payment methods above. M-PESA STK can only charge the confirmed order total after shipping has been quoted.</p>
 </div></section>
 <section class="panel"><h2>Customer and delivery details</h2><form id="orderForm">
 <div class="field"><label>Full name *</label><input name="customer_name" required maxlength="120"></div>
@@ -24,7 +27,7 @@
 <div class="field"><label>Delivery address</label><textarea name="address" rows="2" maxlength="500"></textarea></div>
 <div class="field"><label>Order notes</label><textarea name="notes" rows="2" maxlength="1000"></textarea></div>
 <button class="btn full" id="submitOrder" type="submit">SUBMIT ORDER REQUEST →</button><p id="status" class="muted" role="status"></p>
-</form></section><section id="receipt" class="receipt"><div id="receiptContent"></div><div class="receipt-actions"><button type="button" id="printReceipt">PRINT / SAVE RECEIPT</button></div></section></aside></div></main>
+</form></section><section id="receipt" class="receipt"><div id="receiptContent"></div><div class="receipt-actions"><button type="button" id="printReceipt">PRINT RECEIPT</button><button type="button" id="whatsappReceipt">SEND RECEIPT TO WHATSAPP</button></div></section></aside></div></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/supabase-config.js"></script><script src="assets/cart.js"></script>
 <script>
 const $=id=>document.getElementById(id);let rates={KES:1},currency='KES';
@@ -34,22 +37,24 @@ async function loadRates(){try{const r=await fetch('https://open.er-api.com/v6/l
 $('currency').onchange=()=>{currency=$('currency').value;render()};
 async function loadCartPayChoices(){
  const box=$('payChoices'),detail=$('payDetails'),cfg=window.SPARE_FORGE_SUPABASE||{};
- try{
-  const db=window.supabase.createClient(cfg.url,cfg.anonKey);
-  const {data,error}=await db.from('bank_payment_channels').select('channel_type,display_name,provider_or_bank,account_holder,account_identifier,instructions,is_active,customer_visible').eq('is_active',true).eq('customer_visible',true).eq('channel_type','mpesa_paybill').order('display_name');
-  if(error)throw error;
-  const rows=(data||[]).filter(x=>/family|ncba/i.test((x.provider_or_bank||'')+' '+(x.display_name||'')));
-  if(!rows.length){box.innerHTML='<span class="muted">Bank payment options are temporarily unavailable.</span>';return}
-  box.innerHTML=rows.map((x,i)=>'<button type="button" data-pay-index="'+i+'">'+esc(x.provider_or_bank||x.display_name)+'</button>').join('');
-  box.onclick=e=>{const b=e.target.closest('[data-pay-index]');if(!b)return;const x=rows[Number(b.dataset.payIndex)];box.querySelectorAll('button').forEach(y=>y.classList.toggle('active',y===b));
-   const text=String(x.instructions||''),account=(text.match(/Account number:\s*([^.;]+)/i)||[])[1]||'',business=(text.match(/Business number:\s*([^.;]+)/i)||[])[1]||x.account_identifier||'';
-   const copy=(v,label)=>'<button type="button" class="copy-pay" data-copy-pay="'+esc(v)+'">'+label+'</button>';
-   const mpesa='<a class="copy-pay" href="tel:*334%23">OPEN M-PESA (*334#)</a>';
-   detail.innerHTML='<b>'+esc(x.display_name)+'</b><div class="pay-line"><span class="pay-label">Account name</span><span class="pay-value">'+esc(x.account_holder)+'</span></div><div class="pay-line"><span class="pay-label">M-PESA PayBill / Business number</span><span class="pay-value">'+esc(business)+'</span>'+copy(business,'Copy')+'</div>'+(account?'<div class="pay-line"><span class="pay-label">Account number / reference</span><span class="pay-value">'+esc(account)+'</span>'+copy(account,'Copy')+'</div>':'')+mpesa+'<div class="pay-help">In M-PESA choose Lipa na M-PESA → Pay Bill. Enter the business number, then the account number as the account reference. Confirm the account name before sending.</div>';
-   detail.classList.add('show');
-  };
-  detail.onclick=async e=>{const b=e.target.closest('[data-copy-pay]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copyPay);b.textContent='Copied';}catch(_){b.textContent='Copy manually';}};
- }catch(e){box.textContent='Could not load payment choices. Please use the payment instructions page.';console.error(e)}
+ let channels=[];
+ try{const db=window.supabase.createClient(cfg.url,cfg.anonKey);const {data,error}=await db.from('bank_payment_channels').select('channel_type,display_name,provider_or_bank,account_holder,account_identifier,instructions,is_active,customer_visible').eq('is_active',true).eq('customer_visible',true);if(error)throw error;channels=data||[];}catch(e){console.error(e)}
+ box.onclick=async e=>{
+  const b=e.target.closest('[data-method]');if(!b)return;
+  box.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));
+  const method=b.dataset.method;
+  if(method==='mpesa'){
+   detail.innerHTML='<b>M-PESA STK PUSH</b><p class="pay-help">A payment prompt will be sent directly to the customer phone number after the order has been submitted and Spare Forge has confirmed the shipping charge and final KES total. Enter your M-PESA number in the phone field above. Do not share your PIN.</p><p class="pay-help">The current checkout creates an order for shipping review first. Customer-initiated STK is not yet enabled on the live checkout.</p>';
+   detail.classList.add('show');return;
+  }
+  const match=channels.find(x=>method==='ncba'?/ncba/i.test((x.provider_or_bank||'')+' '+(x.display_name||'')):/family/i.test((x.provider_or_bank||'')+' '+(x.display_name||'')));
+  if(!match){detail.innerHTML='<b>'+ (method==='ncba'?'NCBA':'Family Bank')+'</b><p class="pay-help">This payment account is not published yet. Please contact Spare Forge for verified payment instructions.</p>';detail.classList.add('show');return;}
+  const text=String(match.instructions||''),account=(text.match(/Account number:\\s*([^.;]+)/i)||[])[1]||'',business=(text.match(/Business number:\\s*([^.;]+)/i)||[])[1]||match.account_identifier||'';
+  const copy=(v)=>'<button type="button" class="copy-pay" data-copy-pay="'+esc(v)+'">COPY</button>';
+  detail.innerHTML='<b>'+esc(match.display_name||match.provider_or_bank)+'</b><div class="pay-line"><span class="pay-label">Account name</span><span class="pay-value">'+esc(match.account_holder)+'</span></div><div class="pay-line"><span class="pay-label">PayBill / account number</span><span class="pay-value">'+esc(business)+'</span>'+copy(business)+'</div>'+(account?'<div class="pay-line"><span class="pay-label">Account reference</span><span class="pay-value">'+esc(account)+'</span>'+copy(account)+'</div>':'')+'<p class="pay-help">Use your bank or M-PESA app to complete this transfer. Confirm the account name and order reference before paying.</p>';
+  detail.classList.add('show');
+ };
+ detail.onclick=async e=>{const b=e.target.closest('[data-copy-pay]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copyPay);b.textContent='COPIED';}catch(_){b.textContent='COPY MANUALLY'}};
 }
 function showReceipt(orderNumber,customer,items,data){
  const money=n=>'KSh '+Number(n||0).toLocaleString('en-KE',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -60,6 +65,7 @@ function showReceipt(orderNumber,customer,items,data){
  $('receiptContent').innerHTML='<h2>SPARE FORGE — ORDER RECEIPT</h2><p><b>Order reference:</b> '+escHtml(orderNumber)+'<br><b>Date:</b> '+escHtml(date)+'<br><b>Customer:</b> '+escHtml(customer.customer_name)+'<br><b>Email:</b> '+escHtml(customer.customer_email)+'<br><b>Destination:</b> '+escHtml([customer.city,customer.country].filter(Boolean).join(', '))+'</p><table><thead><tr><th>Part / item</th><th>Fitment / part no.</th><th>Qty</th><th>Unit price</th><th>Line total</th></tr></thead><tbody>'+lines.map(x=>'<tr><td>'+escHtml(x.name)+'</td><td>'+escHtml([x.make,x.part].filter(Boolean).join(' · '))+'</td><td>'+x.qty+'</td><td>'+money(x.unit)+'</td><td>'+money(x.line)+'</td></tr>').join('')+'</tbody></table><p>Items subtotal: <b>'+money(subtotal)+'</b><br>Discount: <b>− '+money(discount)+'</b><br><span class="r-total">Parts total: '+money(total)+'</span><br>Shipping: To be quoted separately<br><b>Payment status: UNPAID — ORDER REQUEST RECEIVED</b></p><p>Thank you for choosing Spare Forge. This is an order receipt, not proof of payment. Final payable amount will include confirmed shipping.</p>';
  $('receipt').classList.add('show');
  $('printReceipt').onclick=()=>window.print();
+ $('whatsappReceipt').onclick=()=>{const text='SPARE FORGE — ORDER RECEIPT\\nOrder: '+orderNumber+'\\nDate: '+date+'\\nCustomer: '+customer.customer_name+'\\n'+lines.map(x=>x.name+' | Qty '+x.qty+' | '+money(x.line)).join('\\n')+'\\nParts subtotal: '+money(subtotal)+'\\nDiscount: -'+money(discount)+'\\nParts total: '+money(total)+'\\nShipping: To be quoted separately\\nPayment status: UNPAID — ORDER REQUEST RECEIVED\\nThis is an order receipt, not proof of payment.';window.open('https://wa.me/254112752649?text='+encodeURIComponent(text),'_blank','noopener');};
 }
 $('orderForm').onsubmit=async e=>{e.preventDefault();const items=SpareForgeCart.read();if(!items.length)return;const cfg=window.SPARE_FORGE_SUPABASE||{};if(!cfg.url||!cfg.anonKey){$('status').textContent='Order service is not configured yet.';return}const receiptItems=items.map(x=>({...x}));const customer=Object.fromEntries(new FormData(e.currentTarget).entries());const payload={...customer};payload.items=items.map(x=>({product_id:x.id,quantity:x.quantity}));payload.display_currency=currency;$('submitOrder').disabled=true;$('status').textContent='Submitting your order securely...';try{const client=window.supabase.createClient(cfg.url,cfg.anonKey);const {data,error}=await client.functions.invoke('create-order',{body:payload});if(error)throw error;if(!data||!data.order_number)throw new Error('Order service did not return an order reference.');showReceipt(data.order_number,customer,receiptItems,data);SpareForgeCart.write([]);$('status').innerHTML='Order request received. Reference: <b>'+esc(data.order_number)+'</b>. Shipping will be quoted before payment. Save this reference for follow-up.';$('cartItems').innerHTML='';$('empty').style.display='block';render();$('status').innerHTML='Order request received. Reference: <b>'+esc(data.order_number)+'</b>. Shipping will be quoted before payment. <a href="https://wa.me/254112752649?text='+encodeURIComponent('Hello Spare Forge, I submitted order '+data.order_number+'. Please advise on shipping and payment.')+'" target="_blank" rel="noopener">Contact us on WhatsApp</a> · <a href="payment-methods.html?order='+encodeURIComponent(data.order_number)+'">view payment instructions</a>.'}catch(err){$('status').textContent='Could not submit order: '+(err.message||'Please try again.');$('submitOrder').disabled=false}};
 render();loadRates();loadCartPayChoices();
