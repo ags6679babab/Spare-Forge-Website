@@ -153,5 +153,7 @@ async function filterCards(){
  renderSavedSearchResults(raw);
 }
 function choose(v){document.getElementById('category').value=v}
+document.addEventListener('DOMContentLoaded',()=>{const initial=new URLSearchParams(location.search).get('q')||'';if(initial){document.getElementById('q').value=initial;filterCards();document.getElementById('catalogue').scrollIntoView({behavior:'smooth'});}});
+
 function sendRequest(e){e.preventDefault();const ids=['category','make','model','year','engine','chassis','transmission','partno','details','customerName','customerPhone','customerLocation'];const labels=['Part category','Vehicle make','Model','Production year','Engine code','Chassis / frame','Transmission','Part number','Details','Customer name','Customer phone / WhatsApp','Town / delivery location'];let msg='Hello Spare Forge, I would like help finding a spare part.%0A';ids.forEach((id,i)=>{const v=document.getElementById(id).value.trim();if(v)msg+='%0A'+encodeURIComponent(labels[i]+': '+v)});window.location.href='https://wa.me/254112752649?text='+msg}
 </script></body></html>
