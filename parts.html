@@ -129,7 +129,7 @@ async function loadSavedSearchProducts(){
  if(!cfg.url||!cfg.anonKey||!window.supabase){savedSearchLoading=false;return;}
  try{
   const db=window.supabase.createClient(cfg.url,cfg.anonKey);
-  const {data,error}=await db.from('products').select('name,category,group_name,part_number,car_make,car_model,engine_code,production_year,offer_price,was_price,active').eq('active',true).limit(1000);
+  const {data,error}=await db.from('products').select('name,category,group_name,part_number,car_make,car_model,engine_code,production_year,offer_price,was_price,image_url,active').eq('active',true).limit(1000);
   if(error)throw error;
   savedSearchProducts=data||[];
   savedSearchLoaded=true;
@@ -142,7 +142,7 @@ function renderSavedSearchResults(q){
  box.style.display='block';
  const matches=savedSearchProducts.filter(p=>[p.name,p.category,p.group_name,p.part_number,p.car_make,p.car_model,p.engine_code,p.production_year].some(v=>String(v||'').toLowerCase().includes(q))).slice(0,50);
  if(!matches.length){box.innerHTML='<p class="muted">No saved products match “'+safeSearchText(q)+'”. Try a part name, OEM number, car make, model or engine code.</p>';return;}
- box.innerHTML='<h2>SEARCH RESULTS <span>('+matches.length+(matches.length===50?'+':'')+')</span></h2><div class="grid">'+matches.map(p=>'<article class="card"><h2>'+safeSearchText(p.name)+'</h2><p>'+safeSearchText([p.car_make,p.car_model,p.part_number?'Part no. '+p.part_number:'',p.engine_code?'Engine '+p.engine_code:'',p.category,p.group_name].filter(Boolean).join(' · '))+'</p><a class="btn" href="'+savedProductUrl(p)+'">VIEW PART</a></article>').join('')+'</div>';
+ box.innerHTML='<h2>YOUR SEARCH RESULTS <span>('+matches.length+(matches.length===50?'+':'')+')</span></h2><div class="grid">'+matches.map(p=>'<article class="card">'+(p.image_url?'<img class="product-image" src="'+safeSearchText(p.image_url)+'" alt="'+safeSearchText(p.name)+'" loading="lazy">':'<div class="product-image" style="display:grid;place-items:center;color:#aebdca">PHOTO NOT AVAILABLE</div>')+'<div class="product-body"><h2>'+safeSearchText(p.name)+'</h2><p>'+safeSearchText([p.car_make,p.car_model,p.part_number?'Part no. '+p.part_number:'',p.engine_code?'Engine '+p.engine_code:'',p.category,p.group_name].filter(Boolean).join(' · '))+'</p>'+(p.offer_price?'<p class="product-price">KSh '+Number(p.offer_price).toLocaleString('en-KE')+'</p>':'')+'<a class="btn" href="'+savedProductUrl(p)+'">VIEW PART</a></div></article>').join('')+'</div>';
 }
 async function filterCards(){
  const raw=document.getElementById('q').value.toLowerCase().trim();
