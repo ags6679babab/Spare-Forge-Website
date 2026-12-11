@@ -83,7 +83,7 @@ footer{background:#070a0e!important;border-top:1px solid #4a5663!important}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}.category-photo{height:142px}.grid>.card h2{font-size:14px!important;padding:11px 11px 0!important}.grid>.card p{font-size:11px!important;padding:7px 11px 0!important;min-height:58px}.grid>.card .btn{margin:10px 10px 11px!important;width:calc(100% - 20px)!important;font-size:10px!important;padding:10px 5px!important}}
 @media(max-width:360px){.category-photo{height:120px}.grid>.card h2{font-size:13px!important}.grid>.card p{font-size:10px!important}}
 </style></head><body>
-<header><a class="logo" href="index.html">SPARE<span> FORGE</span></a><nav><a href="index.html">Home</a><a href="engines.html">Complete Engines</a><a href="cooling.html">Cooling System</a><a href="suspension.html">Suspension & Steering</a><a href="braking.html">Braking System</a><a href="lighting.html">Automotive Lighting</a><a href="body-parts.html">Body Parts</a><a href="#catalogue">Parts Catalogue</a><a href="#find-part">Find My Part</a><a href="https://wa.me/254112752649">WhatsApp</a></nav></header>
+<header><a class="logo" href="index.html">SPARE<span> FORGE</span></a><nav><a href="index.html">Home</a><a href="engines.html">Complete Engines</a><a href="cooling.html">Cooling System</a><a href="suspension.html">Suspension & Steering</a><a href="braking.html">Braking System</a><a href="lighting.html">Automotive Lighting</a><a href="body-parts.html">Body Parts</a><a href="#catalogue">Parts Catalogue</a><a href="#find-part">Find My Part</a><a href="cart.html">Cart (<span data-cart-count>0</span>)</a><a href="https://wa.me/254112752649">WhatsApp</a></nav></header>
 <section class="hero"><div class="eyebrow">EX-JAPAN • QUALITY SOURCING • KENYA</div><h1>THE PART YOU NEED.<br><span>THE SERVICE YOU TRUST.</span></h1><p>Explore our major spare-parts categories. For accurate fitment, share your vehicle details, chassis number and part reference. Catalogue categories do not guarantee current stock.</p></section>
 <main id="catalogue"><h2>EXPLORE <span>PARTS CATEGORIES</span></h2><div class="tools"><input id="q" type="search" placeholder="Search a part e.g. steering rack, radiator..." oninput="filterCards()"><button class="btn" onclick="filterCards()">SEARCH</button></div>
 <div id="savedSearchResults" class="saved-search-results" aria-live="polite" style="display:none;margin:0 auto 24px;max-width:1100px"></div>
@@ -116,6 +116,7 @@ footer{background:#070a0e!important;border-top:1px solid #4a5663!important}
 </main><footer><strong style="color:white">SPARE FORGE</strong><br>Premium Ex-Japan Automotive Spare Parts<br><a href="https://wa.me/254112752649">WhatsApp: +254 112 752 649</a><br>© 2026 Spare Forge · <a href="policies.html">Customer Information & Policies</a></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/supabase-config.js"></script>
+<script src="assets/cart.js"></script>
 <script>
 let savedSearchProducts=[];
 let savedSearchLoaded=false;
@@ -129,7 +130,7 @@ async function loadSavedSearchProducts(){
  if(!cfg.url||!cfg.anonKey||!window.supabase){savedSearchLoading=false;return;}
  try{
   const db=window.supabase.createClient(cfg.url,cfg.anonKey);
-  const {data,error}=await db.from('products').select('name,category,group_name,part_number,car_make,car_model,engine_code,production_year,offer_price,was_price,image_url,active').eq('active',true).limit(1000);
+  const {data,error}=await db.from('products').select('id,name,category,group_name,part_number,car_make,car_model,engine_code,production_year,offer_price,was_price,image_url,active').eq('active',true).limit(1000);
   if(error)throw error;
   savedSearchProducts=data||[];
   savedSearchLoaded=true;
@@ -142,7 +143,7 @@ function renderSavedSearchResults(q){
  box.style.display='block';
  const matches=savedSearchProducts.filter(p=>[p.name,p.category,p.group_name,p.part_number,p.car_make,p.car_model,p.engine_code,p.production_year].some(v=>String(v||'').toLowerCase().includes(q))).slice(0,50);
  if(!matches.length){box.innerHTML='<p class="muted">No saved products match “'+safeSearchText(q)+'”. Try a part name, OEM number, car make, model or engine code.</p>';return;}
- box.innerHTML='<h2>YOUR SEARCH RESULTS <span>('+matches.length+(matches.length===50?'+':'')+')</span></h2><div class="grid">'+matches.map(p=>'<article class="card">'+(p.image_url?'<img class="product-image" src="'+safeSearchText(p.image_url)+'" alt="'+safeSearchText(p.name)+'" loading="lazy">':'<div class="product-image" style="display:grid;place-items:center;color:#aebdca">PHOTO NOT AVAILABLE</div>')+'<div class="product-body"><h2>'+safeSearchText(p.name)+'</h2><p>'+safeSearchText([p.car_make,p.car_model,p.part_number?'Part no. '+p.part_number:'',p.engine_code?'Engine '+p.engine_code:'',p.category,p.group_name].filter(Boolean).join(' · '))+'</p>'+(p.offer_price?'<p class="product-price">KSh '+Number(p.offer_price).toLocaleString('en-KE')+'</p>':'')+'<a class="btn" href="'+savedProductUrl(p)+'">VIEW PART</a></div></article>').join('')+'</div>';
+ box.innerHTML='<h2>YOUR SEARCH RESULTS <span>('+matches.length+(matches.length===50?'+':'')+')</span></h2><div class="grid">'+matches.map(p=>'<article class="card">'+(p.image_url?'<img class="product-image" src="'+safeSearchText(p.image_url)+'" alt="'+safeSearchText(p.name)+'" loading="lazy">':'<div class="product-image" style="display:grid;place-items:center;color:#aebdca">PHOTO NOT AVAILABLE</div>')+'<div class="product-body"><h2>'+safeSearchText(p.name)+'</h2><p>'+safeSearchText([p.car_make,p.car_model,p.part_number?'Part no. '+p.part_number:'',p.engine_code?'Engine '+p.engine_code:'',p.category,p.group_name].filter(Boolean).join(' · '))+'</p>'+(Number(p.offer_price)>0?'<p class="product-price">KSh '+Number(p.offer_price).toLocaleString('en-KE')+'</p><button class="btn" type="button" data-add-cart data-product-id="'+safeSearchText(p.id)+'" data-product-name="'+safeSearchText(p.name)+'" data-product-price="'+Number(p.offer_price)+'" data-product-was-price="'+Number(p.was_price||p.offer_price)+'" data-product-image="'+safeSearchText(p.image_url||'')+'" data-part-number="'+safeSearchText(p.part_number||'')+'" data-make="'+safeSearchText(p.car_make||'')+'" data-model="'+safeSearchText(p.car_model||'')+'">ADD TO CART</button>':'<p class="product-price">Price on request</p><a class="btn" href="https://wa.me/254112752649?text='+encodeURIComponent('Hello Spare Forge, please quote '+p.name)+'">ENQUIRE ON WHATSAPP</a>')+'<a class="btn" href="'+savedProductUrl(p)+'">VIEW PART</a></div></article>').join('')+'</div>';
 }
 async function filterCards(){
  const raw=document.getElementById('q').value.toLowerCase().trim();
