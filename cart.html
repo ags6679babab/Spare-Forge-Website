@@ -44,7 +44,7 @@ async function loadCartPayChoices(){
   box.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));
   const method=b.dataset.method;
   if(method==='mpesa'){
-   detail.innerHTML='<b>M-PESA STK PUSH</b><p class="pay-help">A payment prompt will be sent directly to the customer phone number after the order has been submitted and Spare Forge has confirmed the shipping charge and final KES total. Enter your M-PESA number in the phone field above. Do not share your PIN.</p><p class="pay-help">The current checkout creates an order for shipping review first. Customer-initiated STK is not yet enabled on the live checkout.</p>';
+   detail.innerHTML='<label for="mpesaPromptPhone" class="pay-label">Customer M-PESA phone number</label><input id="mpesaPromptPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XXXXXXXX or 2547XXXXXXXX" maxlength="15" style="width:100%;padding:13px;margin-top:8px;background:#07111b;color:#fff;border:1px solid #456987;border-radius:8px;font-size:17px">';
    detail.classList.add('show');return;
   }
   const match=channels.find(x=>method==='ncba'?/ncba/i.test((x.provider_or_bank||'')+' '+(x.display_name||'')):/family/i.test((x.provider_or_bank||'')+' '+(x.display_name||'')));
