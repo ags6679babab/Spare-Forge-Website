@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pay for your order | Spare Forge</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050a12;color:#f4f7fb;font-family:Arial,sans-serif}.wrap{max-width:520px;margin:35px auto;padding:20px}.panel{background:#111e2c;border:1px solid #304b63;border-radius:16px;padding:22px}.brand{font-weight:900;font-size:22px}.brand span{color:#168cff}h1{font-size:25px}.muted{color:#a9bacb;line-height:1.5}.amount{background:#091522;border:1px solid #34536e;border-radius:12px;padding:18px;margin:18px 0}.amount small{color:#9fb4c8}.amount strong{display:block;font-size:30px;color:#8ccaff;margin-top:7px}label{display:block;font-size:13px;color:#b7c9db;margin:15px 0 7px}input{width:100%;padding:15px;background:#07111b;color:white;border:1px solid #456987;border-radius:8px;font-size:18px}button{width:100%;border:0;border-radius:9px;background:#087fdb;color:white;padding:15px;font-weight:800;font-size:15px;margin-top:15px}button:disabled{opacity:.5}.status{padding:12px;border-radius:8px;background:#091522;margin-top:15px;line-height:1.5;display:none}.safe{font-size:12px;color:#a9bacb;margin-top:18px}
+</style></head><body><main class="wrap"><section class="panel"><div class="brand">SPARE <span>FORGE</span></div><h1>Complete your M-PESA payment</h1><p class="muted" id="order">Loading your order securely…</p><div class="amount"><small>CONFIRMED ORDER TOTAL · KES</small><strong id="amount">—</strong><small id="paymentState">Checking payment status…</small></div><label for="phone">M-PESA phone number</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XXXXXXXX or 2547XXXXXXXX" maxlength="15"><button id="send" disabled>SEND M-PESA PROMPT</button><div class="status" id="status" role="status"></div><p class="safe">A payment request will appear on your phone. Enter your M-PESA PIN on your handset only. Never enter your PIN on this website.</p></section></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/supabase-config.js"></script><script>
+const cfg=window.SPARE_FORGE_SUPABASE||{},client=window.supabase.createClient(cfg.url,cfg.anonKey),token=new URLSearchParams(location.search).get("token");
+const $=id=>document.getElementById(id);let ready=false;
+function message(t){$("status").style.display="block";$("status").textContent=t}
+async function load(){if(!token){message("This payment link is incomplete. Contact Spare Forge.");return}
+ const {data,error}=await client.functions.invoke("get-customer-payment-order",{body:{payment_token:token}});
+ if(error||!data||data.error){message(data?.error||error?.message||"Unable to load this order.");return}
+ $("order").textContent="Order reference: "+data.order_number;
+ $("amount").textContent=data.total_kes?Number(data.total_kes).toLocaleString("en-KE",{minimumFractionDigits:2,maximumFractionDigits:2}):"Awaiting quote";
+ $("paymentState").textContent=data.status==="pending_payment"?"Shipping confirmed · Ready for payment":"Order status: "+data.status.replaceAll("_"," ");
+ ready=data.status==="pending_payment"&&Number(data.total_kes)>0&&data.payment_status!=="paid";
+ $("send").disabled=!ready;
+ if(data.payment_status==="paid")message("This order is already marked as paid.");
+ else if(!ready)message("Your order is not ready for payment yet. Spare Forge must confirm shipping and the final total.");
+}
+$("send").onclick=async()=>{if(!ready)return;const phone=$("phone").value.trim();if(!phone){message("Enter your M-PESA phone number.");return}
+ $("send").disabled=true;$("send").textContent="SENDING PROMPT…";message("Contacting Safaricom…");
+ try{const {data,error}=await client.functions.invoke("customer-mpesa-stk",{body:{payment_token:token,phone}});
+ if(error)throw error;if(!data?.success)throw new Error(data?.error||"Could not send M-PESA prompt.");
+ message(data.message||"Prompt sent. Check your phone and enter your PIN there.");$("send").textContent="PROMPT SENT";
+ }catch(e){message(e.message||"Unable to send prompt. Please try again.");$("send").disabled=false;$("send").textContent="SEND M-PESA PROMPT";}
+};
+load();
+</script></body></html>
