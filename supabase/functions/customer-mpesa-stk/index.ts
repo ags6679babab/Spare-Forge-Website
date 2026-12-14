@@ -37,7 +37,7 @@ Deno.serve(async (req: Request) => {
     const accessRows = await accessRes.json();
     if (!accessRes.ok || !Array.isArray(accessRows) || !accessRows[0] || new Date(accessRows[0].expires_at).getTime() < Date.now())
       return reply({error:"This payment link is invalid or expired. Contact Spare Forge for help."},404);
-    const orderRes = await fetch(base+"/rest/v1/orders?select=id,order_number,status,payment_status,total_kes& id=eq."+encodeURIComponent(accessRows[0].order_id),{headers});
+    const orderRes = await fetch(base+"/rest/v1/orders?select=id,order_number,status,payment_status,total_kes&id=eq."+encodeURIComponent(accessRows[0].order_id),{headers});
     const orders = await orderRes.json(), order = orders?.[0];
     if (!order) return reply({error:"Order not found."},404);
     if (order.status !== "pending_payment" || !(Number(order.total_kes)>0))
