@@ -155,6 +155,24 @@ Deno.serve(async (req: Request) => {
     }
     const order = orderRows[0];
 
+    // Give the customer a high-entropy, unguessable link to check/pay this order.
+    const tokenBytes = crypto.getRandomValues(new Uint8Array(32));
+    const paymentToken = btoa(String.fromCharCode(...tokenBytes)).replace(/\\+/g, "-").replace(/\\//g, "_").replace(/=+$/g, "");
+    const tokenDigest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(paymentToken));
+    const tokenHash = Array.from(new Uint8Array(tokenDigest)).map(b => b.toString(16).padStart(2, "0")).join("");
+    const accessResponse = await request(`${base}/rest/v1/order_payment_access`, serviceKey, {
+      method: "POST",
+      headers: { Prefer: "return=minimal" },
+      body: JSON.stringify({ order_id: order.id, token_hash: tokenHash,
+        expires_at: new Date(Date.now() + 1000 * 60 * 60 * 24 * 90).toISOString() })
+    });
+    if (!accessResponse.ok) {
+      await request(`${base}/rest/v1/orders?id=eq.${encodeURIComponent(String(order.id))}`, serviceKey, {
+        method: "DELETE", headers: { Prefer: "return=minimal" }
+      });
+      throw new Error("Secure order payment access could not be created. Apply the payment-access database migration first.");
+    }
+
     if (orderCurrency !== "KES") {
       const fxSave = await request(`${base}/rest/v1/exchange_rates`, serviceKey, {
         method: "POST",
@@ -188,7 +206,8 @@ Deno.serve(async (req: Request) => {
       order_number: order.order_number,
       subtotal_kes: subtotal,
       discount_kes: discount,
-      status: "awaiting_shipping_quote"
+      status: "awaiting_shipping_quote",
+      payment_token: paymentToken
     });
   } catch (error) {
     console.error("create-order failed:", error);
