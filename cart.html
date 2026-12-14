@@ -44,7 +44,7 @@ async function loadCartPayChoices(){
   box.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));
   const method=b.dataset.method;
   if(method==='mpesa'){
-   detail.innerHTML='<label for="mpesaPromptPhone" class="pay-label">Customer M-PESA phone number</label><input id="mpesaPromptPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XXXXXXXX or 2547XXXXXXXX" maxlength="15" style="width:100%;padding:13px;margin-top:8px;background:#07111b;color:#fff;border:1px solid #456987;border-radius:8px;font-size:17px">';
+   detail.innerHTML='<b>M-PESA STK Push</b><p class="pay-help">First submit your order request. Spare Forge will confirm the shipping cost and final KES total. You will then receive a secure payment link where you enter your M-PESA number and tap SEND M-PESA PROMPT. The prompt is sent to your phone; enter your PIN on your handset only.</p>';
    detail.classList.add('show');return;
   }
   const match=channels.find(x=>method==='ncba'?/ncba/i.test((x.provider_or_bank||'')+' '+(x.display_name||'')):/family/i.test((x.provider_or_bank||'')+' '+(x.display_name||'')));
