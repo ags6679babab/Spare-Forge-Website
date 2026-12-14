@@ -157,7 +157,7 @@ Deno.serve(async (req: Request) => {
 
     // Give the customer a high-entropy, unguessable link to check/pay this order.
     const tokenBytes = crypto.getRandomValues(new Uint8Array(32));
-    const paymentToken = btoa(String.fromCharCode(...tokenBytes)).replace(/\\+/g, "-").replace(/\\//g, "_").replace(/=+$/g, "");
+    const paymentToken = btoa(String.fromCharCode(...tokenBytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
     const tokenDigest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(paymentToken));
     const tokenHash = Array.from(new Uint8Array(tokenDigest)).map(b => b.toString(16).padStart(2, "0")).join("");
     const accessResponse = await request(`${base}/rest/v1/order_payment_access`, serviceKey, {
