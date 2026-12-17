@@ -146,3 +146,10 @@ create policy "Admins can manage vehicle compatibility" on public.vehicle_compat
  for all to authenticated
  using (exists(select 1 from public.admin_users a where a.user_id = auth.uid()))
  with check (exists(select 1 from public.admin_users a where a.user_id = auth.uid()));
+
+
+-- Product detail fields used by the public Shop and Product pages.
+alter table public.products add column if not exists condition text;
+alter table public.products add column if not exists stock_quantity integer;
+alter table public.products add column if not exists warranty text;
+alter table public.products add constraint products_stock_quantity_nonnegative check (stock_quantity is null or stock_quantity >= 0);
