@@ -611,7 +611,7 @@ main>p[style]{font-size:11px!important;line-height:1.35!important;margin:4px 0 1
 <input id="query" type="search" placeholder="Search make, engine code or model (e.g. Suzuki K12B, BMW N47, Honda L15B)" oninput="filterEngines()">
 <select id="fuel" onchange="filterEngines()"><option value="all">All fuel types</option><option value="petrol">Petrol</option><option value="diesel">Diesel</option><option value="hybrid">Hybrid</option></select>
 </div>
-<div class="active-filter"><span id="activeMake">All vehicle makes</span><button type="button" onclick="clearMakeFilter()">SHOW ALL MAKES</button></div>
+<div class="active-filter"><span id="activeMake">Select a vehicle make to view its engine range</span></div>
 <p class="results" id="count">Loading engine references…</p>
 <div class="grid directory-grid" id="engineGrid"></div>
 <div class="empty" id="empty">No matching reference found. Send us the vehicle make, model, year and engine code and we can help source it.</div>
@@ -722,33 +722,33 @@ const engineReferences = [
 ];
 const makes = ["Toyota","Nissan","Suzuki","Honda","Mitsubishi","BMW","Mercedes-Benz","Volkswagen","Mazda","Subaru","Isuzu","Hyundai","Kia","Ford","Lexus","Daihatsu","Volvo","Audi","Peugeot","Renault","Chevrolet"];
 const makeLogos = {
-"Toyota":"https://cdn.simpleicons.org/toyota","Nissan":"https://cdn.simpleicons.org/nissan","Suzuki":"https://cdn.simpleicons.org/suzuki","Honda":"https://cdn.simpleicons.org/honda","Mitsubishi":"https://cdn.simpleicons.org/mitsubishi","BMW":"https://cdn.simpleicons.org/bmw","Mercedes-Benz":"https://cdn.simpleicons.org/mercedesbenz","Volkswagen":"https://cdn.simpleicons.org/volkswagen","Mazda":"https://cdn.simpleicons.org/mazda","Subaru":"https://cdn.simpleicons.org/subaru","Isuzu":"https://cdn.simpleicons.org/isuzu","Hyundai":"https://cdn.simpleicons.org/hyundai","Kia":"https://cdn.simpleicons.org/kia","Ford":"https://cdn.simpleicons.org/ford","Lexus":"https://cdn.simpleicons.org/lexus","Daihatsu":"https://cdn.simpleicons.org/daihatsu","Volvo":"https://cdn.simpleicons.org/volvo","Audi":"https://cdn.simpleicons.org/audi","Peugeot":"https://cdn.simpleicons.org/peugeot","Renault":"https://cdn.simpleicons.org/renault","Chevrolet":"https://cdn.simpleicons.org/chevrolet"
+"Toyota":"https://cdn.simpleicons.org/toyota","Nissan":"https://cdn.simpleicons.org/nissan","Suzuki":"https://cdn.simpleicons.org/suzuki","Honda":"https://cdn.simpleicons.org/honda","Mitsubishi":"https://cdn.simpleicons.org/mitsubishi","BMW":"https://cdn.simpleicons.org/bmw","Mercedes-Benz":"https://commons.wikimedia.org/wiki/Special:FilePath/Mercedes-Benz_Logo_2010.svg","Volkswagen":"https://cdn.simpleicons.org/volkswagen","Mazda":"https://cdn.simpleicons.org/mazda","Subaru":"https://cdn.simpleicons.org/subaru","Isuzu":"https://commons.wikimedia.org/wiki/Special:FilePath/Isuzu_logo.svg","Hyundai":"https://cdn.simpleicons.org/hyundai","Kia":"https://cdn.simpleicons.org/kia","Ford":"https://cdn.simpleicons.org/ford","Lexus":"https://cdn.simpleicons.org/lexus","Daihatsu":"https://cdn.simpleicons.org/daihatsu","Volvo":"https://cdn.simpleicons.org/volvo","Audi":"https://cdn.simpleicons.org/audi","Peugeot":"https://cdn.simpleicons.org/peugeot","Renault":"https://cdn.simpleicons.org/renault","Chevrolet":"https://cdn.simpleicons.org/chevrolet"
 };
 const partsCategories = [["Complete Engines","engines.html","⚙"],["Suspension","suspension.html","↕"],["Air Conditioning","cooling.html","❄"],["Lighting","lighting.html","✦"],["Braking System","braking.html","◉"],["Body Parts","body-parts.html","▣"]];
-let selectedMake = "all";
+let selectedMake = "";
 function renderMakes(){
  const grid=document.getElementById("makeGrid");
  grid.innerHTML=makes.map(m=>'<button class="make-tile '+(selectedMake===m?'active':'')+'" onclick="selectMake('+JSON.stringify(m)+')" aria-label="Browse '+m+' parts"><img src="'+makeLogos[m]+'" alt="'+m+' manufacturer logo" loading="lazy" onerror="this.style.display=\'none\'"><strong>'+m+'</strong></button>').join("");
  const panel=document.getElementById("makeCategoryPanel");
- if(selectedMake==="all"){panel.classList.remove("open");panel.innerHTML="";return;}
+ if(!selectedMake){panel.classList.remove("open");panel.innerHTML="";return;}
  panel.classList.add("open");
  panel.innerHTML='<h3>'+selectedMake+' — SELECT A PARTS CATEGORY</h3><div class="make-category-links">'+partsCategories.map(c=>'<a href="'+c[1]+'?make='+encodeURIComponent(selectedMake)+'&category='+encodeURIComponent(c[0])+'"><span>'+c[2]+'</span>'+c[0]+'</a>').join("")+'</div>';
 }
 function renderEngines(){
  const q=document.getElementById("query").value.trim().toLowerCase();
  const fuel=document.getElementById("fuel").value;
- const matches=engineReferences.filter(e=>(selectedMake==="all"||e[0]===selectedMake)&&(fuel==="all"||e[2].toLowerCase()===fuel)&&e.join(" ").toLowerCase().includes(q));
+ const matches=selectedMake ? engineReferences.filter(e=>e[0]===selectedMake&&(fuel==="all"||e[2].toLowerCase()===fuel)&&e.join(" ").toLowerCase().includes(q)) : [];
  document.getElementById("engineGrid").innerHTML=matches.map(e=>{
  const message="Hello Spare Forge, please help me source a "+e[0]+" "+e[1]+" complete engine. Vehicle model/year: _____.";
  return '<article class="engine-card"><span class="tag">'+e[2].toUpperCase()+' • ENGINE REFERENCE</span><h3>'+e[0]+' '+e[1]+'</h3><p class="engine-meta">'+e[3]+'</p><div class="engine-family">REFERENCE CATALOGUE • STOCK, PRICE AND FITMENT TO BE CONFIRMED</div><a class="btn" target="_blank" rel="noopener" href="https://wa.me/254112752649?text='+encodeURIComponent(message)+'">REQUEST THIS ENGINE</a></article>';
  }).join("");
- document.getElementById("count").textContent=matches.length+" engine reference"+(matches.length===1?"":"s")+" found";
- document.getElementById("empty").style.display=matches.length?"none":"block";
+ document.getElementById("count").textContent=selectedMake ? matches.length+" "+selectedMake+" engine reference"+(matches.length===1?"":"s")+" found" : "Choose a vehicle make above to view its engine catalogue";
+ document.getElementById("empty").style.display=selectedMake && !matches.length ? "block" : "none";
  document.getElementById("activeMake").textContent=selectedMake==="all"?"All vehicle makes":selectedMake;
  renderMakes();
 }
 function selectMake(make){selectedMake=make;renderEngines();}
-function clearMakeFilter(){selectedMake="all";document.getElementById("query").value="";document.getElementById("fuel").value="all";renderEngines();}
+function clearMakeFilter(){selectedMake="";document.getElementById("query").value="";document.getElementById("fuel").value="all";renderEngines();}
 function filterEngines(){renderEngines();}
 renderEngines();
 </script>
