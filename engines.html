@@ -554,6 +554,26 @@ main>p[style]{font-size:11px!important;line-height:1.35!important;margin:4px 0 1
  }
 }
 
+
+/* Multi-make engine directory */
+.directory-intro{color:var(--muted);line-height:1.7;margin:9px 0 22px;max-width:900px}
+.make-heading{font-size:13px;font-weight:900;letter-spacing:1.4px;color:#8fc8ff;margin:24px 0 12px}
+.make-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.make-tile{border:1px solid #294761;background:linear-gradient(145deg,#17283a,#0c1520);color:#fff;border-radius:9px;padding:13px 9px;text-align:left;cursor:pointer;min-height:66px}
+.make-tile strong{display:block;font-size:14px}.make-tile small{display:block;color:#9fb2c6;font-size:10px;margin-top:5px}
+.make-tile.active{border-color:#168cff;box-shadow:0 0 0 1px #168cff;background:#102b45}
+.directory-tools{max-width:none;grid-template-columns:minmax(0,1fr) 190px;margin-bottom:14px}
+.active-filter{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#a9c4dc;font-size:12px;margin:8px 0 15px}
+.active-filter button{background:#132b40;color:#8fc8ff;border:1px solid #28547a;padding:8px 11px;border-radius:5px;font-weight:700;cursor:pointer}
+.directory-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none;margin:0;gap:13px}
+.directory-grid .engine-card{display:flex;flex-direction:column;background:linear-gradient(145deg,#15202c,#0b141e);border:1px solid #30475d;border-radius:10px;padding:16px;min-width:0}
+.engine-card .tag{align-self:flex-start;margin-bottom:9px}
+.engine-card h3{font-size:18px;margin-bottom:7px}
+.engine-card .engine-meta{color:#b8c3d1;font-size:12px;line-height:1.7;min-height:42px}
+.engine-card .engine-family{font-size:11px;color:#8fc8ff;margin:9px 0 12px}
+.engine-card .btn{margin-top:auto;text-align:center;font-size:12px;padding:11px}
+@media(max-width:950px){.make-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.make-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.make-tile{padding:11px 9px}.directory-tools{grid-template-columns:1fr}.directory-grid{grid-template-columns:1fr}.engine-card .engine-meta{min-height:0}}
 </style>
 </head>
 <body>
@@ -568,59 +588,19 @@ main>p[style]{font-size:11px!important;line-height:1.35!important;margin:4px 0 1
 <div class="actions"><a class="btn" href="#catalogue">BROWSE ENGINES</a><a class="btn outline" href="https://wa.me/254112752649?text=Hello%20Spare%20Forge%2C%20I%20need%20help%20sourcing%20a%20complete%20engine.">REQUEST AN ENGINE</a></div>
 </section>
 <main id="catalogue">
-<h2>ENGINE <span style="color:#168cff">REFERENCE CATALOGUE</span></h2>
-<p style="color:#b8c3d1;line-height:1.7;margin:8px 0 22px">Search by engine code or filter by fuel type. These are catalogue examples, not confirmation of current stock.</p>
-<div class="tools">
-<input id="query" type="search" placeholder="Search engine code e.g. 2TR-FE..." oninput="filterEngines()">
-<select id="fuel" onchange="filterEngines()"><option value="all">All fuel types</option><option value="petrol">Petrol</option><option value="diesel">Diesel</option></select>
+<h2>COMPLETE ENGINE <span style="color:#168cff">DIRECTORY</span></h2>
+<p class="directory-intro">Browse engine families by vehicle make, then search by engine code, model or fuel. These are reference listings for sourcing enquiries—not confirmation of stock or guaranteed fitment.</p>
+<div class="make-heading">SELECT A VEHICLE MAKE</div>
+<div class="make-grid" id="makeGrid"></div>
+<div class="tools directory-tools">
+<input id="query" type="search" placeholder="Search make, engine code or model (e.g. Suzuki K12B, BMW N47, Honda L15B)" oninput="filterEngines()">
+<select id="fuel" onchange="filterEngines()"><option value="all">All fuel types</option><option value="petrol">Petrol</option><option value="diesel">Diesel</option><option value="hybrid">Hybrid</option></select>
 </div>
-<p class="results" id="count">6 catalogue references</p>
-<div class="grid" id="engineGrid">
-<article class="card" data-search="toyota 2tr-fe 2tr fe 2.7 petrol hilux hiace" data-fuel="petrol"><img class="engine-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Toyota_2TR-FE.jpg?width=900" alt="Toyota 2TR-FE complete engine photograph" loading="lazy"><p class="photo-hint">TAP PHOTO TO ENLARGE • ZOOM AVAILABLE</p><p class="photo-credit"><a href="https://commons.wikimedia.org/wiki/File:Toyota_2TR-FE.jpg" target="_blank" rel="noopener">Photo: Yones • CC BY-SA 3.0 — source & licence</a></p><div class="content"><span class="tag">PETROL • 2.7L</span><h3>Toyota 2TR-FE</h3><div class="reference-actions"><a class="btn subcategory-link" href="category-details.html?category=Engines&item=Toyota%202TR-FE">VIEW ALL PARTS & OPTIONS →</a><span class="origin-label">🇯🇵 EX-JAPAN SPARE PARTS</span></div><div class="price-panel" data-was-price="" data-offer-price="">
- <div class="price-display">Price on Request</div>
- <label class="bargain-label">Your offer / Bargain price (KSh)
- <input class="bargain-input" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter your offer">
- </label>
- <button class="bargain-button" type="button" onclick="sendBargain(this)">SUBMIT YOUR OFFER</button>
- </div><div class="specs"><div>⚙️ &nbsp; Engine family: &nbsp; TR</div><div>⛽ &nbsp; Fuel: &nbsp; Petrol</div><div>▣ &nbsp; Displacement: &nbsp; 2,694 cc (2.7L)</div><div>🛡️ &nbsp; Condition: &nbsp; Ex-Japan (Used)</div><div>🔧 &nbsp; Configuration: &nbsp; Inline-4</div><div>🏅 &nbsp; Warranty: &nbsp; Confirm on quotation</div><div>🚘 &nbsp; Application: &nbsp; Confirm by chassis and year</div><div>📦 &nbsp; Stock: &nbsp; Check availability</div></div><a class="btn" href="https://wa.me/254112752649?text=Hello%20Spare%20Forge%2C%20please%20check%20availability%20and%20price%20for%20a%20Toyota%202TR-FE%20complete%20engine.">☏ &nbsp; ENQUIRE ABOUT THIS ENGINE</a></div></article>
-<article class="card" data-search="toyota 1kd-ftv 1kd ftv 3.0 diesel turbo" data-fuel="diesel"><img class="engine-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Toyota_1KD-FTV_Engine.jpg?width=900" alt="Toyota 1KD-FTV complete engine photograph" loading="lazy"><p class="photo-credit"><a href="https://commons.wikimedia.org/wiki/File:Toyota_1KD-FTV_Engine.jpg" target="_blank" rel="noopener">Photo: Iamjosemon • CC BY 4.0 — source & licence</a></p><div class="content"><span class="tag">DIESEL • 3.0L TURBO</span><h3>Toyota 1KD-FTV</h3><div class="reference-actions"><a class="btn subcategory-link" href="category-details.html?category=Engines&item=Toyota%201KD-FTV">VIEW ALL PARTS & OPTIONS →</a><span class="origin-label">🇯🇵 EX-JAPAN SPARE PARTS</span></div><div class="price-panel" data-was-price="" data-offer-price="">
- <div class="price-display">Price on Request</div>
- <label class="bargain-label">Your offer / Bargain price (KSh)
- <input class="bargain-input" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter your offer">
- </label>
- <button class="bargain-button" type="button" onclick="sendBargain(this)">SUBMIT YOUR OFFER</button>
- </div><div class="specs"><div>Engine family: KD</div><div>Displacement: 2,982 cc</div><div>Configuration: Inline-4 turbo diesel</div><div>Application: Confirm by chassis and year</div><div>Condition: Confirm per unit</div><div>Price: Request quotation</div><div>Warranty: Confirm on quotation</div><div>Stock: Check availability</div></div><a class="btn" href="https://wa.me/254112752649?text=Hello%20Spare%20Forge%2C%20please%20check%20availability%20and%20price%20for%20a%20Toyota%201KD-FTV%20complete%20engine.">ENQUIRE ABOUT THIS ENGINE</a></div></article>
-<article class="card" data-search="toyota 1nz-fe 1nz fe 1.5 petrol" data-fuel="petrol"><img class="engine-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Toyota_1NZ-FE_engine_001.JPG?width=900" alt="Toyota 1NZ-FE complete engine photograph" loading="lazy"><p class="photo-credit"><a href="https://commons.wikimedia.org/wiki/File:Toyota_1NZ-FE_engine_001.JPG" target="_blank" rel="noopener">Photo: Tennen-Gas • CC BY-SA / GFDL — source & licence</a></p><div class="content"><span class="tag">PETROL • 1.5L</span><h3>Toyota 1NZ-FE</h3><div class="reference-actions"><a class="btn subcategory-link" href="category-details.html?category=Engines&item=Toyota%201NZ-FE">VIEW ALL PARTS & OPTIONS →</a><span class="origin-label">🇯🇵 EX-JAPAN SPARE PARTS</span></div><div class="price-panel" data-was-price="" data-offer-price="">
- <div class="price-display">Price on Request</div>
- <label class="bargain-label">Your offer / Bargain price (KSh)
- <input class="bargain-input" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter your offer">
- </label>
- <button class="bargain-button" type="button" onclick="sendBargain(this)">SUBMIT YOUR OFFER</button>
- </div><div class="specs"><div>Engine family: NZ</div><div>Displacement: 1,496 cc</div><div>Configuration: Inline-4</div><div>Application: Confirm by chassis and year</div><div>Condition: Confirm per unit</div><div>Price: Request quotation</div><div>Warranty: Confirm on quotation</div><div>Stock: Check availability</div></div><a class="btn" href="https://wa.me/254112752649?text=Hello%20Spare%20Forge%2C%20please%20check%20availability%20and%20price%20for%20a%20Toyota%201NZ-FE%20complete%20engine.">ENQUIRE ABOUT THIS ENGINE</a></div></article>
-<article class="card" data-search="toyota 2jz-ge 2jz ge 3.0 petrol" data-fuel="petrol"><img class="engine-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/2WD_Hilux_2JZ.jpg?width=900" alt="Toyota 2JZ-GE complete engine photograph" loading="lazy"><p class="photo-credit"><a href="https://commons.wikimedia.org/wiki/File:2WD_Hilux_2JZ.jpg" target="_blank" rel="noopener">Photo: Miguel Sanchez 2JZ • CC BY-SA 3.0 — source & licence</a></p><div class="content"><span class="tag">PETROL • 3.0L</span><h3>Toyota 2JZ-GE</h3><div class="reference-actions"><a class="btn subcategory-link" href="category-details.html?category=Engines&item=Toyota%202JZ-GE">VIEW ALL PARTS & OPTIONS →</a><span class="origin-label">🇯🇵 EX-JAPAN SPARE PARTS</span></div><div class="price-panel" data-was-price="" data-offer-price="">
- <div class="price-display">Price on Request</div>
- <label class="bargain-label">Your offer / Bargain price (KSh)
- <input class="bargain-input" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter your offer">
- </label>
- <button class="bargain-button" type="button" onclick="sendBargain(this)">SUBMIT YOUR OFFER</button>
- </div><div class="specs"><div>Engine family: JZ</div><div>Displacement: 2,997 cc</div><div>Configuration: Inline-6 naturally aspirated</div><div>Application: Confirm by chassis and year</div><div>Condition: Confirm per unit</div><div>Price: Request quotation</div><div>Warranty: Confirm on quotation</div><div>Stock: Check availability</div></div><a class="btn" href="https://wa.me/254112752649?text=Hello%20Spare%20Forge%2C%20please%20check%20availability%20and%20price%20for%20a%20Toyota%202JZ-GE%20complete%20engine.">ENQUIRE ABOUT THIS ENGINE</a></div></article>
-<article class="card" data-search="toyota 2jz-gte 2jz gte 3.0 petrol twin turbo" data-fuel="petrol"><img class="engine-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Tuned_2JZ-GTE_engine.jpg?width=900" alt="Toyota 2JZ-GTE complete engine photograph" loading="lazy"><p class="photo-credit"><a href="https://commons.wikimedia.org/wiki/File:Tuned_2JZ-GTE_engine.jpg" target="_blank" rel="noopener">Photo: chen chin • CC BY 2.0 — source & licence</a></p><div class="content"><span class="tag">PETROL • 3.0L TWIN TURBO</span><h3>Toyota 2JZ-GTE</h3><div class="reference-actions"><a class="btn subcategory-link" href="category-details.html?category=Engines&item=Toyota%202JZ-GTE">VIEW ALL PARTS & OPTIONS →</a><span class="origin-label">🇯🇵 EX-JAPAN SPARE PARTS</span></div><div class="price-panel" data-was-price="" data-offer-price="">
- <div class="price-display">Price on Request</div>
- <label class="bargain-label">Your offer / Bargain price (KSh)
- <input class="bargain-input" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter your offer">
- </label>
- <button class="bargain-button" type="button" onclick="sendBargain(this)">SUBMIT YOUR OFFER</button>
- </div><div class="specs"><div>Engine family: JZ</div><div>Displacement: 2,997 cc</div><div>Configuration: Inline-6 twin turbo</div><div>Application: Confirm by chassis and year</div><div>Condition: Confirm per unit</div><div>Price: Request quotation</div><div>Warranty: Confirm on quotation</div><div>Stock: Check availability</div></div><a class="btn" href="https://wa.me/254112752649?text=Hello%20Spare%20Forge%2C%20please%20check%20availability%20and%20price%20for%20a%20Toyota%202JZ-GTE%20complete%20engine.">ENQUIRE ABOUT THIS ENGINE</a></div></article>
-<article class="card" data-search="toyota 1gr-fe 1gr fe 4.0 petrol v6" data-fuel="petrol"><img class="engine-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Toyota_1GR-FE_engine_001.JPG?width=900" alt="Toyota 1GR-FE complete engine photograph" loading="lazy"><p class="photo-credit"><a href="https://commons.wikimedia.org/wiki/File:Toyota_1GR-FE_engine_001.JPG" target="_blank" rel="noopener">Photo: Tennen-Gas • CC BY-SA / GFDL — source & licence</a></p><div class="content"><span class="tag">PETROL • 4.0L V6</span><h3>Toyota 1GR-FE</h3><div class="reference-actions"><a class="btn subcategory-link" href="category-details.html?category=Engines&item=Toyota%201GR-FE">VIEW ALL PARTS & OPTIONS →</a><span class="origin-label">🇯🇵 EX-JAPAN SPARE PARTS</span></div><div class="price-panel" data-was-price="" data-offer-price="">
- <div class="price-display">Price on Request</div>
- <label class="bargain-label">Your offer / Bargain price (KSh)
- <input class="bargain-input" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter your offer">
- </label>
- <button class="bargain-button" type="button" onclick="sendBargain(this)">SUBMIT YOUR OFFER</button>
- </div><div class="specs"><div>Engine family: GR</div><div>Displacement: 3,956 cc</div><div>Configuration: V6</div><div>Application: Confirm by chassis and year</div><div>Condition: Confirm per unit</div><div>Price: Request quotation</div><div>Warranty: Confirm on quotation</div><div>Stock: Check availability</div></div><a class="btn" href="https://wa.me/254112752649?text=Hello%20Spare%20Forge%2C%20please%20check%20availability%20and%20price%20for%20a%20Toyota%201GR-FE%20complete%20engine.">ENQUIRE ABOUT THIS ENGINE</a></div></article>
-</div>
-<div class="empty" id="empty">No matching engine reference found. Send us your engine code on WhatsApp and we can help source it.</div>
-<div class="note"><strong style="color:#fff">Important fitment check:</strong> Engine code alone may not confirm a direct fit. Before ordering, share the vehicle make/model, production year, chassis or frame number, transmission type and current engine code. Price, condition, warranty and availability must be confirmed for each enquiry.</div>
+<div class="active-filter"><span id="activeMake">All vehicle makes</span><button type="button" onclick="clearMakeFilter()">SHOW ALL MAKES</button></div>
+<p class="results" id="count">Loading engine references…</p>
+<div class="grid directory-grid" id="engineGrid"></div>
+<div class="empty" id="empty">No matching reference found. Send us the vehicle make, model, year and engine code and we can help source it.</div>
+<div class="note"><strong style="color:#fff">Important fitment check:</strong> Engine codes can vary by market, year, emissions specification, ECU, sensors and transmission. Before ordering, share the vehicle make/model, production year, chassis or frame number, transmission type and current engine code. Price, condition, warranty and availability are confirmed individually.</div>
 </main>
 
 <div id="photoViewer" class="photo-viewer" aria-hidden="true">
@@ -631,20 +611,123 @@ main>p[style]{font-size:11px!important;line-height:1.35!important;margin:4px 0 1
 </div>
 \n<footer><strong style="color:#fff">SPARE FORGE</strong><br>Premium Ex-Japan Automotive Spare Parts<br><a href="https://wa.me/254112752649">WhatsApp: +254 112 752 649</a><br><span style="font-size:11px">Reference image credits: Wikimedia Commons contributors Yones, Iamjosemon, Tennen-Gas and other credited contributors. Please open each image source for its applicable licence. Images are illustrative references, not photos of current Spare Forge stock.</span><br>© 2026 Spare Forge</footer>
 <script>
-function filterEngines(){
- const q=document.getElementById('query').value.trim().toLowerCase();
- const fuel=document.getElementById('fuel').value;
- const cards=[...document.querySelectorAll('#engineGrid .card')];
- let shown=0;
- cards.forEach(card=>{
-  const matchText=card.dataset.search.includes(q);
-  const matchFuel=fuel==='all'||card.dataset.fuel===fuel;
-  card.style.display=matchText&&matchFuel?'block':'none';
-  if(matchText&&matchFuel)shown++;
- });
- document.getElementById('count').textContent=shown+' engine reference'+(shown===1?'':'s');
- document.getElementById('empty').style.display=shown?'none':'block';
+const engineReferences = [
+["Toyota","1NZ-FE","Petrol","NZ family • commonly found in Yaris, Vitz, Platz and related models"],
+["Toyota","2NZ-FE","Petrol","NZ family • compact Toyota applications; verify exact model/year"],
+["Toyota","1ZZ-FE","Petrol","ZZ family • Corolla, Avensis and other applications"],
+["Toyota","2ZZ-GE","Petrol","ZZ performance family • selected Corolla, Celica and Lotus applications"],
+["Toyota","1ZR-FE / 2ZR-FE","Petrol","ZR family • Corolla and other applications"],
+["Toyota","2TR-FE","Petrol","TR family • Hilux, Hiace and other applications"],
+["Toyota","1KD-FTV","Diesel","KD turbo-diesel family • Hilux, Fortuner and selected models"],
+["Toyota","2KD-FTV","Diesel","KD turbo-diesel family • Hilux, Hiace and selected models"],
+["Toyota","1GD-FTV / 2GD-FTV","Diesel","GD turbo-diesel family • newer Hilux, Fortuner and related models"],
+["Toyota","1GR-FE","Petrol","GR V6 family • selected Hilux, Prado and Land Cruiser models"],
+["Toyota","2GR-FE","Petrol","GR V6 family • selected Camry, Aurion, RAV4 and Lexus models"],
+["Toyota","1JZ-GE / 1JZ-GTE","Petrol","JZ inline-six family • selected performance and luxury models"],
+["Toyota","2JZ-GE / 2JZ-GTE","Petrol","JZ inline-six family • Supra, Aristo and other applications"],
+["Toyota","1VD-FTV","Diesel","V8 turbo-diesel family • Land Cruiser 200 applications"],
+["Toyota","A25A-FKS / A25A-FXS","Hybrid","Dynamic Force 2.5L family • petrol and hybrid applications"],
+["Nissan","HR12DE / HR12DDR","Petrol","HR 1.2L family • March, Note and selected models"],
+["Nissan","HR15DE","Petrol","HR 1.5L family • Note, Tiida and related models"],
+["Nissan","HR16DE","Petrol","HR 1.6L family • Note, Tiida, Juke and other models"],
+["Nissan","MR18DE / MR20DE","Petrol","MR family • selected Tiida, Serena, X-Trail and models"],
+["Nissan","QR20DE / QR25DE","Petrol","QR family • X-Trail, Serena and other applications"],
+["Nissan","VQ25DE / VQ35DE","Petrol","VQ V6 family • Teana, Elgrand and other applications"],
+["Nissan","YD25DDTi","Diesel","YD turbo-diesel family • Navara and selected pickups/SUVs"],
+["Nissan","M9R","Diesel","2.0L diesel family • selected X-Trail and Renault-Nissan models"],
+["Nissan","VR38DETT","Petrol","VR twin-turbo V6 • GT-R; specialist application"],
+["Suzuki","K6A","Petrol","660cc K-series • Alto, Wagon R and kei applications"],
+["Suzuki","K10B","Petrol","1.0L K-series • Alto and selected compact models"],
+["Suzuki","K12B","Petrol","1.2L K-series • Swift, Splash and related models"],
+["Suzuki","K14B","Petrol","1.4L K-series • Swift, SX4 and other applications"],
+["Suzuki","K15B","Petrol","1.5L K-series • Ertiga, Jimny and selected models"],
+["Suzuki","M13A / M15A / M16A","Petrol","M-series • Swift, Jimny, SX4 and related models"],
+["Suzuki","D13A / DDiS","Diesel","Suzuki diesel applications; verify exact engine code"],
+["Honda","L12B / L13A","Petrol","L-series • Fit/Jazz and compact Honda models"],
+["Honda","L15A / L15B","Petrol","L-series 1.5L • Fit/Jazz, City and selected models"],
+["Honda","R18A / R18Z","Petrol","R-series 1.8L • Civic and related applications"],
+["Honda","K20A / K20Z / K20C","Petrol","K-series 2.0L • Civic, Accord and performance models"],
+["Honda","K24A / K24W","Petrol","K-series 2.4L • CR-V, Accord and other models"],
+["Honda","J30A / J35A","Petrol","J-series V6 • selected Accord, Odyssey and SUV models"],
+["Honda","N16A / N22B","Diesel","Honda diesel families; exact market/version must be checked"],
+["Mitsubishi","3A91 / 4A90 / 4A91","Petrol","Small MIVEC families • Colt and selected compact models"],
+["Mitsubishi","4G13 / 4G15 / 4G18","Petrol","4G1 family • Lancer, Colt and other applications"],
+["Mitsubishi","4G63 / 4B11","Petrol","2.0L families • Lancer, Outlander and performance models"],
+["Mitsubishi","4B10 / 4B12","Petrol","MIVEC families • Lancer and Outlander applications"],
+["Mitsubishi","4D56","Diesel","2.5L diesel family • L200, Pajero Sport and related models"],
+["Mitsubishi","4M40 / 4M41","Diesel","Pajero and Delica diesel families"],
+["Mitsubishi","4N14","Diesel","2.2L clean-diesel family • selected newer Mitsubishi models"],
+["BMW","N46 / N43","Petrol","BMW four-cylinder petrol families; chassis-specific variants"],
+["BMW","N20 / B48","Petrol","Turbo four-cylinder families • selected 1/2/3/4/5 Series and X models"],
+["BMW","N52 / N53 / B58","Petrol","Inline-six petrol families • multiple BMW platforms"],
+["BMW","N54 / N55 / S55","Petrol","Turbocharged inline-six families • selected performance models"],
+["BMW","N47 / B47","Diesel","Four-cylinder diesel families • many 1/2/3/5 Series and X models"],
+["BMW","M57 / N57 / B57","Diesel","Inline-six diesel families • selected BMW cars and SUVs"],
+["Mercedes-Benz","M271 / M274 / M264","Petrol","Four-cylinder petrol families • C/ E/ CLA/ GLA and related models"],
+["Mercedes-Benz","M111 / M112 / M113","Petrol","Earlier petrol four-cylinder and V6/V8 families"],
+["Mercedes-Benz","M276 / M278 / M256","Petrol","V6, V8 and inline-six petrol families"],
+["Mercedes-Benz","OM646 / OM651 / OM654","Diesel","Four-cylinder diesel families • multiple Mercedes platforms"],
+["Mercedes-Benz","OM642 / OM656","Diesel","V6 and inline-six diesel families"],
+["Volkswagen","EA111 1.2 / 1.4 TSI","Petrol","Small VW Group petrol families • exact engine code required"],
+["Volkswagen","EA211 1.0 / 1.2 / 1.4 TSI","Petrol","Modern small petrol families • Polo, Golf and related models"],
+["Volkswagen","EA888 1.8 / 2.0 TSI","Petrol","Turbo petrol family • Golf, Passat, Tiguan and others"],
+["Volkswagen","1.6 MPI / 2.0 MPI","Petrol","Naturally aspirated petrol families; market-specific variants"],
+["Volkswagen","1.6 TDI / 2.0 TDI","Diesel","Common VW Group diesel families; code and emissions version matter"],
+["Mazda","ZJ / ZY / Z6","Petrol","Small Mazda petrol families • Demio and related models"],
+["Mazda","MZR 1.5 / 2.0 / 2.3","Petrol","MZR petrol families • Mazda 3, 5, 6 and others"],
+["Mazda","SKYACTIV-G 1.3 / 1.5 / 2.0 / 2.5","Petrol","Skyactiv petrol family • multiple Mazda models"],
+["Mazda","SKYACTIV-D 1.5 / 2.2","Diesel","Skyactiv diesel family; verify market and emissions version"],
+["Subaru","EJ15 / EJ20 / EJ25","Petrol","Boxer petrol families • Impreza, Forester, Legacy and others"],
+["Subaru","FB16 / FB20 / FB25","Petrol","FB boxer families • newer Impreza, Forester and XV"],
+["Subaru","FA20 / FA24","Petrol","Direct-injection boxer families • BRZ, WRX and selected models"],
+["Isuzu","4JH1 / 4JJ1","Diesel","Common Isuzu 3.0L pickup/commercial diesel family"],
+["Isuzu","4JK1 / 4JJ3","Diesel","Isuzu diesel families • D-Max and selected commercial models"],
+["Hyundai","G4FA / G4FC / G4FG","Petrol","Gamma petrol families • i20, i30, Accent and related models"],
+["Hyundai","G4NA / G4NC / G4KD","Petrol","Nu and Theta petrol families • Elantra, Tucson and others"],
+["Hyundai","D4FB / D4FD / D4HA","Diesel","Hyundai/Kia diesel families; verify exact version"],
+["Kia","G3LA / G4LA / G4LC","Petrol","Kappa petrol families • Picanto, Rio and related models"],
+["Kia","G4FC / G4FG / G4NA","Petrol","Gamma/Nu petrol families • Cerato, Sportage and others"],
+["Ford","Duratec 1.6 / 2.0","Petrol","Ford petrol families; model and year dependent"],
+["Ford","EcoBoost 1.0 / 1.5 / 2.0","Petrol","Turbo petrol families across multiple Ford models"],
+["Ford","TDCi 1.5 / 1.6 / 2.0","Diesel","Ford diesel families; engine code and emissions spec required"],
+["Lexus","2GR-FE / 2GR-FKS","Petrol","Lexus/Toyota GR V6 applications"],
+["Lexus","1UR-FE / 2UR-GSE","Petrol","UR V8 families • selected Lexus models"],
+["Daihatsu","KF-VE / KF-DET","Petrol","660cc kei-car families"],
+["Daihatsu","1KR-FE / 3SZ-VE","Petrol","Small petrol families • Sirion, Terios and related models"],
+["Volvo","B4204 / B5254","Petrol","Volvo four- and five-cylinder petrol families"],
+["Volvo","D4204 / D5244","Diesel","Volvo diesel families; exact generation matters"],
+["Audi","EA888 1.8 / 2.0 TFSI","Petrol","VW Group turbo petrol family"],
+["Audi","2.0 TDI / 3.0 TDI","Diesel","VW Group diesel families; exact engine code required"],
+["Peugeot","TU / EP / Prince","Petrol","Peugeot small and turbo petrol families"],
+["Peugeot","DV6 / DW10","Diesel","Peugeot HDi diesel families"],
+["Renault","K4M / H4M / TCe","Petrol","Renault petrol families; Nissan/Renault shared applications vary"],
+["Renault","K9K / M9R","Diesel","Renault diesel families; exact calibration and fitment matter"],
+["Chevrolet","Family 1 / Ecotec 1.4–2.4","Petrol","Chevrolet petrol families; market-specific codes"],
+["Chevrolet","Duramax 2.5 / 2.8","Diesel","Selected Chevrolet/GM pickup diesel families"]
+];
+const makes = ["Toyota","Nissan","Suzuki","Honda","Mitsubishi","BMW","Mercedes-Benz","Volkswagen","Mazda","Subaru","Isuzu","Hyundai","Kia","Ford","Lexus","Daihatsu","Volvo","Audi","Peugeot","Renault","Chevrolet","Camex / Other"];
+let selectedMake = "all";
+function renderMakes(){
+ const counts={}; engineReferences.forEach(e=>counts[e[0]]=(counts[e[0]]||0)+1);
+ document.getElementById("makeGrid").innerHTML = '<button class="make-tile '+(selectedMake==="all"?"active":"")+'" onclick="selectMake(\'all\')"><strong>ALL MAKES</strong><small>'+engineReferences.length+' references</small></button>'+makes.map(m=>'<button class="make-tile '+(selectedMake===m?"active":"")+'" onclick="selectMake('+JSON.stringify(m)+')"><strong>'+m+'</strong><small>'+(counts[m]|| (m==="Camex / Other"?"Ask us to add your make":"More references on request"))+'</small></button>').join("");
 }
+function renderEngines(){
+ const q=document.getElementById("query").value.trim().toLowerCase();
+ const fuel=document.getElementById("fuel").value;
+ const matches=engineReferences.filter(e=>(selectedMake==="all"||e[0]===selectedMake)&&(fuel==="all"||e[2].toLowerCase()===fuel)&&e.join(" ").toLowerCase().includes(q));
+ document.getElementById("engineGrid").innerHTML=matches.map(e=>{
+ const message="Hello Spare Forge, please help me source a "+e[0]+" "+e[1]+" complete engine. Vehicle model/year: _____.";
+ return '<article class="engine-card"><span class="tag">'+e[2].toUpperCase()+' • ENGINE REFERENCE</span><h3>'+e[0]+' '+e[1]+'</h3><p class="engine-meta">'+e[3]+'</p><div class="engine-family">REFERENCE CATALOGUE • STOCK, PRICE AND FITMENT TO BE CONFIRMED</div><a class="btn" target="_blank" rel="noopener" href="https://wa.me/254112752649?text='+encodeURIComponent(message)+'">REQUEST THIS ENGINE</a></article>';
+ }).join("");
+ document.getElementById("count").textContent=matches.length+" engine reference"+(matches.length===1?"":"s")+" found";
+ document.getElementById("empty").style.display=matches.length?"none":"block";
+ document.getElementById("activeMake").textContent=selectedMake==="all"?"All vehicle makes":selectedMake;
+ renderMakes();
+}
+function selectMake(make){selectedMake=make;renderEngines();}
+function clearMakeFilter(){selectedMake="all";document.getElementById("query").value="";document.getElementById("fuel").value="all";renderEngines();}
+function filterEngines(){renderEngines();}
+renderEngines();
 </script>
 
 <script>
