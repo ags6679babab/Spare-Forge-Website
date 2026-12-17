@@ -574,6 +574,20 @@ main>p[style]{font-size:11px!important;line-height:1.35!important;margin:4px 0 1
 .engine-card .btn{margin-top:auto;text-align:center;font-size:12px;padding:11px}
 @media(max-width:950px){.make-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.make-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.make-tile{padding:11px 9px}.directory-tools{grid-template-columns:1fr}.directory-grid{grid-template-columns:1fr}.engine-card .engine-meta{min-height:0}}
+
+.make-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.make-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:9px;min-height:112px;padding:13px 9px}
+.make-tile img{width:100%;height:44px;max-width:100px;object-fit:contain;display:block;filter:brightness(0) invert(1)}
+.make-tile strong{font-size:13px;line-height:1.2}
+.make-category-panel{display:none;margin:0 0 22px;padding:16px;border:1px solid #2d4e69;border-radius:10px;background:linear-gradient(145deg,#14283b,#0a131e)}
+.make-category-panel.open{display:block}
+.make-category-panel h3{font-size:16px;margin:0 0 12px}
+.make-category-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.make-category-links a{display:flex;align-items:center;gap:8px;padding:11px 10px;border:1px solid #2c4b65;border-radius:7px;background:#0b1927;color:#dcecff;text-decoration:none;font-size:12px;font-weight:700}
+.make-category-links a:hover{border-color:#168cff;background:#102b45}
+.make-category-links span{color:#168cff;font-size:16px}
+@media(max-width:900px){.make-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.make-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.make-tile{min-height:100px}.make-category-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -592,6 +606,7 @@ main>p[style]{font-size:11px!important;line-height:1.35!important;margin:4px 0 1
 <p class="directory-intro">Browse engine families by vehicle make, then search by engine code, model or fuel. These are reference listings for sourcing enquiries—not confirmation of stock or guaranteed fitment.</p>
 <div class="make-heading">SELECT A VEHICLE MAKE</div>
 <div class="make-grid" id="makeGrid"></div>
+<div class="make-category-panel" id="makeCategoryPanel" aria-live="polite"></div>
 <div class="tools directory-tools">
 <input id="query" type="search" placeholder="Search make, engine code or model (e.g. Suzuki K12B, BMW N47, Honda L15B)" oninput="filterEngines()">
 <select id="fuel" onchange="filterEngines()"><option value="all">All fuel types</option><option value="petrol">Petrol</option><option value="diesel">Diesel</option><option value="hybrid">Hybrid</option></select>
@@ -705,11 +720,19 @@ const engineReferences = [
 ["Chevrolet","Family 1 / Ecotec 1.4–2.4","Petrol","Chevrolet petrol families; market-specific codes"],
 ["Chevrolet","Duramax 2.5 / 2.8","Diesel","Selected Chevrolet/GM pickup diesel families"]
 ];
-const makes = ["Toyota","Nissan","Suzuki","Honda","Mitsubishi","BMW","Mercedes-Benz","Volkswagen","Mazda","Subaru","Isuzu","Hyundai","Kia","Ford","Lexus","Daihatsu","Volvo","Audi","Peugeot","Renault","Chevrolet","Camex / Other"];
+const makes = ["Toyota","Nissan","Suzuki","Honda","Mitsubishi","BMW","Mercedes-Benz","Volkswagen","Mazda","Subaru","Isuzu","Hyundai","Kia","Ford","Lexus","Daihatsu","Volvo","Audi","Peugeot","Renault","Chevrolet"];
+const makeLogos = {
+"Toyota":"https://cdn.simpleicons.org/toyota","Nissan":"https://cdn.simpleicons.org/nissan","Suzuki":"https://cdn.simpleicons.org/suzuki","Honda":"https://cdn.simpleicons.org/honda","Mitsubishi":"https://cdn.simpleicons.org/mitsubishi","BMW":"https://cdn.simpleicons.org/bmw","Mercedes-Benz":"https://cdn.simpleicons.org/mercedesbenz","Volkswagen":"https://cdn.simpleicons.org/volkswagen","Mazda":"https://cdn.simpleicons.org/mazda","Subaru":"https://cdn.simpleicons.org/subaru","Isuzu":"https://cdn.simpleicons.org/isuzu","Hyundai":"https://cdn.simpleicons.org/hyundai","Kia":"https://cdn.simpleicons.org/kia","Ford":"https://cdn.simpleicons.org/ford","Lexus":"https://cdn.simpleicons.org/lexus","Daihatsu":"https://cdn.simpleicons.org/daihatsu","Volvo":"https://cdn.simpleicons.org/volvo","Audi":"https://cdn.simpleicons.org/audi","Peugeot":"https://cdn.simpleicons.org/peugeot","Renault":"https://cdn.simpleicons.org/renault","Chevrolet":"https://cdn.simpleicons.org/chevrolet"
+};
+const partsCategories = [["Complete Engines","engines.html","⚙"],["Suspension","suspension.html","↕"],["Air Conditioning","cooling.html","❄"],["Lighting","lighting.html","✦"],["Braking System","braking.html","◉"],["Body Parts","body-parts.html","▣"]];
 let selectedMake = "all";
 function renderMakes(){
- const counts={}; engineReferences.forEach(e=>counts[e[0]]=(counts[e[0]]||0)+1);
- document.getElementById("makeGrid").innerHTML = '<button class="make-tile '+(selectedMake==="all"?"active":"")+'" onclick="selectMake(\'all\')"><strong>ALL MAKES</strong><small>'+engineReferences.length+' references</small></button>'+makes.map(m=>'<button class="make-tile '+(selectedMake===m?"active":"")+'" onclick="selectMake('+JSON.stringify(m)+')"><strong>'+m+'</strong><small>'+(counts[m]|| (m==="Camex / Other"?"Ask us to add your make":"More references on request"))+'</small></button>').join("");
+ const grid=document.getElementById("makeGrid");
+ grid.innerHTML=makes.map(m=>'<button class="make-tile '+(selectedMake===m?'active':'')+'" onclick="selectMake('+JSON.stringify(m)+')" aria-label="Browse '+m+' parts"><img src="'+makeLogos[m]+'" alt="'+m+' manufacturer logo" loading="lazy" onerror="this.style.display=\'none\'"><strong>'+m+'</strong></button>').join("");
+ const panel=document.getElementById("makeCategoryPanel");
+ if(selectedMake==="all"){panel.classList.remove("open");panel.innerHTML="";return;}
+ panel.classList.add("open");
+ panel.innerHTML='<h3>'+selectedMake+' — SELECT A PARTS CATEGORY</h3><div class="make-category-links">'+partsCategories.map(c=>'<a href="'+c[1]+'?make='+encodeURIComponent(selectedMake)+'&category='+encodeURIComponent(c[0])+'"><span>'+c[2]+'</span>'+c[0]+'</a>').join("")+'</div>';
 }
 function renderEngines(){
  const q=document.getElementById("query").value.trim().toLowerCase();
