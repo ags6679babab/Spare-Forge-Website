@@ -152,4 +152,5 @@ create policy "Admins can manage vehicle compatibility" on public.vehicle_compat
 alter table public.products add column if not exists condition text;
 alter table public.products add column if not exists stock_quantity integer;
 alter table public.products add column if not exists warranty text;
+alter table public.products drop constraint if exists products_stock_quantity_nonnegative;
 alter table public.products add constraint products_stock_quantity_nonnegative check (stock_quantity is null or stock_quantity >= 0);
