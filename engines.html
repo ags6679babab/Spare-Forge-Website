@@ -745,7 +745,9 @@ const makeLogos = {
 "Chevrolet":"https://cdn.simpleicons.org/chevrolet/DA291C"
 };
 const partsCategories = [["Complete Engines","engines.html","⚙"],["Suspension","suspension.html","↕"],["Air Conditioning","cooling.html","❄"],["Lighting","lighting.html","✦"],["Braking System","braking.html","◉"],["Body Parts","body-parts.html","▣"]];
-let selectedMake = "";
+const pageParams = new URLSearchParams(window.location.search);
+const requestedMake = pageParams.get("make") || "";
+let selectedMake = makes.includes(requestedMake) ? requestedMake : "";
 function renderMakes(){
  const grid=document.getElementById("makeGrid");
  grid.innerHTML=makes.map(m=>'<button class="make-tile '+(selectedMake===m?'active':'')+'" onclick="selectMake('+JSON.stringify(m)+')" aria-label="Browse '+m+' parts"><img src="'+makeLogos[m]+'" alt="'+m+' manufacturer logo" loading="lazy" onerror="this.style.display=\'none\'"><strong>'+m+'</strong></button>').join("");
@@ -771,6 +773,10 @@ function selectMake(make){selectedMake=make;renderEngines();}
 function clearMakeFilter(){selectedMake="";document.getElementById("query").value="";document.getElementById("fuel").value="all";renderEngines();}
 function filterEngines(){renderEngines();}
 renderEngines();
+if(selectedMake){
+ const directory=document.getElementById("catalogue");
+ if(directory) directory.scrollIntoView({behavior:"instant",block:"start"});
+}
 </script>
 
 <script>
