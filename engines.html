@@ -577,7 +577,7 @@ main>p[style]{font-size:11px!important;line-height:1.35!important;margin:4px 0 1
 
 .make-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .make-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:9px;min-height:112px;padding:13px 9px}
-.make-tile img{width:100%;height:44px;max-width:100px;object-fit:contain;display:block;filter:brightness(0) invert(1)}
+.make-tile img{width:100%;height:44px;max-width:100px;object-fit:contain;display:block;filter:none}
 .make-tile strong{font-size:13px;line-height:1.2}
 .make-category-panel{display:none;margin:0 0 22px;padding:16px;border:1px solid #2d4e69;border-radius:10px;background:linear-gradient(145deg,#14283b,#0a131e)}
 .make-category-panel.open{display:block}
@@ -722,7 +722,27 @@ const engineReferences = [
 ];
 const makes = ["Toyota","Nissan","Suzuki","Honda","Mitsubishi","BMW","Mercedes-Benz","Volkswagen","Mazda","Subaru","Isuzu","Hyundai","Kia","Ford","Lexus","Daihatsu","Volvo","Audi","Peugeot","Renault","Chevrolet"];
 const makeLogos = {
-"Toyota":"https://cdn.simpleicons.org/toyota","Nissan":"https://cdn.simpleicons.org/nissan","Suzuki":"https://cdn.simpleicons.org/suzuki","Honda":"https://cdn.simpleicons.org/honda","Mitsubishi":"https://cdn.simpleicons.org/mitsubishi","BMW":"https://cdn.simpleicons.org/bmw","Mercedes-Benz":"https://commons.wikimedia.org/wiki/Special:FilePath/Mercedes-Benz_Logo_2010.svg","Volkswagen":"https://cdn.simpleicons.org/volkswagen","Mazda":"https://cdn.simpleicons.org/mazda","Subaru":"https://cdn.simpleicons.org/subaru","Isuzu":"https://commons.wikimedia.org/wiki/Special:FilePath/Isuzu_logo.svg","Hyundai":"https://cdn.simpleicons.org/hyundai","Kia":"https://cdn.simpleicons.org/kia","Ford":"https://cdn.simpleicons.org/ford","Lexus":"https://cdn.simpleicons.org/lexus","Daihatsu":"https://cdn.simpleicons.org/daihatsu","Volvo":"https://cdn.simpleicons.org/volvo","Audi":"https://cdn.simpleicons.org/audi","Peugeot":"https://cdn.simpleicons.org/peugeot","Renault":"https://cdn.simpleicons.org/renault","Chevrolet":"https://cdn.simpleicons.org/chevrolet"
+"Toyota":"https://cdn.simpleicons.org/toyota/EB0A1E",
+"Nissan":"https://cdn.simpleicons.org/nissan/C3002F",
+"Suzuki":"https://cdn.simpleicons.org/suzuki/E60012",
+"Honda":"https://cdn.simpleicons.org/honda/CC0000",
+"Mitsubishi":"https://cdn.simpleicons.org/mitsubishi/E60012",
+"BMW":"https://cdn.simpleicons.org/bmw/0066B1",
+"Mercedes-Benz":"https://commons.wikimedia.org/wiki/Special:FilePath/Mercedes-Benz_Logo_2010.svg",
+"Volkswagen":"https://cdn.simpleicons.org/volkswagen/001E50",
+"Mazda":"https://cdn.simpleicons.org/mazda/101010",
+"Subaru":"https://cdn.simpleicons.org/subaru/013C74",
+"Isuzu":"https://commons.wikimedia.org/wiki/Special:FilePath/Isuzu_logo.svg",
+"Hyundai":"https://cdn.simpleicons.org/hyundai/002C5F",
+"Kia":"https://cdn.simpleicons.org/kia/05141F",
+"Ford":"https://cdn.simpleicons.org/ford/003478",
+"Lexus":"https://cdn.simpleicons.org/lexus/8A8D8F",
+"Daihatsu":"https://cdn.simpleicons.org/daihatsu/CC0000",
+"Volvo":"https://cdn.simpleicons.org/volvo/003057",
+"Audi":"https://cdn.simpleicons.org/audi/BB0A21",
+"Peugeot":"https://cdn.simpleicons.org/peugeot/000000",
+"Renault":"https://cdn.simpleicons.org/renault/FFCC00",
+"Chevrolet":"https://cdn.simpleicons.org/chevrolet/DA291C"
 };
 const partsCategories = [["Complete Engines","engines.html","⚙"],["Suspension","suspension.html","↕"],["Air Conditioning","cooling.html","❄"],["Lighting","lighting.html","✦"],["Braking System","braking.html","◉"],["Body Parts","body-parts.html","▣"]];
 let selectedMake = "";
