@@ -35,6 +35,39 @@
 .brand-logo .other-mark{font-size:24px;line-height:25px;color:#55b4ff}
 @media(max-width:900px){.brand-logo-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:600px){.brand-logo-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.brand-logo{min-height:72px}.brand-logo img{width:30px;height:27px}.category{height:235px}.cat-copy span{-webkit-line-clamp:5}}
+
+/* Homepage refinement: stronger hero hierarchy, responsive trust panels and enquiry path */
+.hero{min-height:570px;padding-top:68px;padding-bottom:68px;background-color:#050b13}
+.hero:before{opacity:.82;background-position:center 56%}
+.hero-copy{max-width:690px}
+.hero h1{font-size:clamp(42px,6vw,76px);line-height:.94;letter-spacing:-2.5px}
+.hero-copy>p{font-size:16px;max-width:590px}
+.hero-points{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+.hero-points span{font-size:9px;letter-spacing:1px;font-weight:900;color:#d8e8f6;border:1px solid #54718b;background:#071522b8;padding:8px 10px}
+.hero-stamp{max-width:310px;width:100%;padding:23px;border-color:#5e9bc9;background:linear-gradient(145deg,#101f2eec,#06101bed);box-shadow:0 22px 65px #000b}
+.hero-stamp small{display:block;color:#9eb5c9;font-size:8px;letter-spacing:2px;font-weight:900;margin-bottom:13px}
+.hero-stamp strong{font-size:31px;letter-spacing:.5px}
+.hero-stamp>span{display:block;line-height:1.6;margin-top:7px}
+.stamp-rule{height:1px;background:linear-gradient(90deg,#168cff,#526b80,transparent);margin:18px 0 12px}
+.stamp-bottom{font-size:9px;letter-spacing:1.2px;color:#d8e5ef;font-weight:900}
+.stamp-bottom i{color:#168cff;font-style:normal;padding:0 3px}
+.why-section{max-width:1440px;margin:0 auto;padding:58px 5%;display:grid;grid-template-columns:.85fr 1.5fr;gap:35px;align-items:center}
+.why-intro h2{font-size:clamp(27px,3.5vw,42px);line-height:1.05;font-style:italic;margin:10px 0 14px}
+.why-intro h2 span{color:#168cff}
+.why-intro p,.why-card p{color:var(--muted);font-size:12px;line-height:1.7}
+.why-intro .btn{margin-top:12px}
+.why-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.why-card{position:relative;min-height:220px;padding:22px 17px;background:linear-gradient(145deg,#142536,#09121c);border:1px solid #2b455d}
+.why-number{position:absolute;right:14px;top:13px;color:#60788e;font-size:10px;font-weight:900}
+.why-icon{width:39px;height:39px;display:grid;place-items:center;border:1px solid #3976a7;color:#75c4ff;font-size:22px;margin-bottom:22px;background:#0a1c2b}
+.why-card h3{font-size:12px;letter-spacing:1px;margin:0 0 8px}
+.why-card p{margin:0}
+.request-strip{margin:0 5% 52px;padding:30px 34px;border:1px solid #3d6688;background:linear-gradient(100deg,#0c1a28,#102c43 65%,#0a1622);display:flex;justify-content:space-between;align-items:center;gap:24px}
+.request-strip h2{font-size:clamp(23px,3vw,34px);font-style:italic;margin:7px 0}
+.request-strip p{max-width:650px;color:#c0cfdd;font-size:12px;line-height:1.6;margin:0}
+@media(max-width:900px){.why-section{grid-template-columns:1fr;gap:22px}.why-intro{max-width:650px}}
+@media(max-width:650px){.hero{padding:42px 5% 32px;min-height:0}.hero h1{font-size:43px}.hero-copy>p{font-size:13px}.hero-points{gap:6px}.hero-points span{font-size:8px;padding:7px}.hero-visual{min-height:130px}.hero-stamp{max-width:275px;padding:16px}.hero-stamp strong{font-size:25px}.why-section{padding:40px 4%}.why-grid{grid-template-columns:1fr;gap:9px}.why-card{min-height:0;padding:17px}.why-icon{margin-bottom:13px}.request-strip{margin:0 4% 35px;padding:23px 19px;align-items:flex-start;flex-direction:column;gap:16px}.request-strip .btn{width:100%}}
+
 </style>
 </head>
 <body>
@@ -45,10 +78,10 @@
 </header>
 <main>
 <section class="hero">
-<div class="hero-copy"><div class="eyebrow">QUALITY EX-JAPAN PARTS · KENYA</div><h1>THE RIGHT PART.<br><span>THE RIGHT FIT.</span></h1><p>Find dependable Ex-Japan automotive spare parts for your vehicle. Browse our catalogue or tell us what you need — our team will help you identify the right part.</p>
+<div class="hero-copy"><div class="eyebrow">SPARE FORGE · EX-JAPAN AUTOMOTIVE PARTS · KENYA</div><h1>JAPANESE PARTS.<br><span>THE RIGHT FIT.</span></h1><p>Your source for Ex-Japan engines, gearboxes, body parts, lighting and more. Search by part, browse by vehicle make, or send our team your requirements.</p><div class="hero-points"><span>EX-JAPAN PARTS</span><span>FITMENT SUPPORT</span><span>KENYA-WIDE ENQUIRIES</span></div>
 <form class="searchbox" action="shop.html" method="get"><input name="q" type="search" placeholder="Search part name, car model or part number…" aria-label="Search spare parts"><button type="submit">SEARCH PARTS →</button></form>
 <div class="hero-actions"><a class="btn" href="shop.html">SHOP SPARE PARTS</a><a class="btn btn-outline" href="https://wa.me/254112752649?text=Hello%20Spare%20Forge%2C%20help%20me%20find%20a%20spare%20part.">CHAT ON WHATSAPP ↗</a></div>
-</div><div class="hero-visual"><div class="hero-stamp"><strong>SPARE FORGE</strong><span>EX-JAPAN PARTS · KENYA</span></div></div>
+</div><div class="hero-visual"><div class="hero-stamp"><small>YOUR AUTOMOTIVE PARTS SOURCE</small><strong>SPARE FORGE</strong><span>QUALITY PARTS · CLEAR FITMENT · DIRECT ENQUIRIES</span><div class="stamp-rule"></div><div class="stamp-bottom">ENGINES <i>·</i> GEARBOXES <i>·</i> BODY PARTS</div></div></div>
 </section>
 <section class="trust"><div class="trust-item"><strong>◈ EX-JAPAN SOURCING</strong><small>Carefully sourced parts</small></div><div class="trust-item"><strong>✓ FITMENT SUPPORT</strong><small>Help identifying the right part</small></div><div class="trust-item"><strong>▣ WIDE PARTS RANGE</strong><small>Multiple vehicle categories</small></div><div class="trust-item"><strong>➜ KENYA-WIDE SERVICE</strong><small>Enquiries and delivery support</small></div></section>
 <section class="section"><div class="section-head"><div><div class="kicker">SHOP BY CATEGORY</div><h2>FIND YOUR <span>SPARE PARTS</span></h2></div><p>Browse key systems and components. Open a category to explore available parts and send an enquiry.</p></div>
@@ -90,6 +123,15 @@
 <a class="brand-logo" href="vehicle-makes.html?make=Land%20Rover"><img loading="lazy" src="https://cdn.simpleicons.org/landrover/FFFFFF" alt="Land Rover original brand logo"><span>Land Rover</span></a>
 <a class="brand-logo brand-other" href="vehicle-makes.html"><span class="other-mark">＋</span><span>Other makes / Camex</span></a>
 </div></div></section>
+<section class="why-section">
+  <div class="why-intro"><div class="kicker">WHY SPARE FORGE</div><h2>PARTS SOURCING.<br><span>MADE SIMPLE.</span></h2><p>From everyday service components to major assemblies, find the parts you need through one clear catalogue and a direct enquiry channel.</p><a class="btn" href="shop.html">EXPLORE THE SHOP ↗</a></div>
+  <div class="why-grid">
+    <article class="why-card"><span class="why-number">01</span><div class="why-icon">◈</div><h3>EX-JAPAN FOCUS</h3><p>Browse a catalogue built around Ex-Japan automotive spare parts and key vehicle systems.</p></article>
+    <article class="why-card"><span class="why-number">02</span><div class="why-icon">⌕</div><h3>FITMENT GUIDANCE</h3><p>Share your vehicle make, model, year and engine code so we can help check the correct part.</p></article>
+    <article class="why-card"><span class="why-number">03</span><div class="why-icon">↗</div><h3>DIRECT ENQUIRIES</h3><p>Ask about availability, condition, pricing and delivery directly with Spare Forge on WhatsApp.</p></article>
+  </div>
+</section>
+<section class="request-strip"><div><div class="kicker">CAN'T FIND WHAT YOU NEED?</div><h2>LET'S FIND THAT PART.</h2><p>Send a photo, part number or your vehicle details. Our team can help you identify the part to enquire about.</p></div><a class="btn" href="https://wa.me/254112752649?text=Hello%20Spare%20Forge%2C%20I%20need%20help%20finding%20a%20spare%20part.%20My%20vehicle%20is%3A">FIND MY SPARE PART ↗</a></section>
 <section class="section"><div class="section-head"><div><div class="kicker">SIMPLE & DIRECT</div><h2>HOW TO <span>ORDER</span></h2></div><p>Not sure which part fits? Send us your vehicle details and we will help you check before you order.</p></div><div class="how"><article class="step"><b>01</b><h3>Find your part</h3><p>Search the catalogue by part name, vehicle model or part number, or browse by category.</p></article><article class="step"><b>02</b><h3>Confirm fitment</h3><p>Share your make, model, year, engine code or part number with our team for assistance.</p></article><article class="step"><b>03</b><h3>Enquire & arrange delivery</h3><p>Contact Spare Forge on WhatsApp to confirm availability, price and delivery arrangements.</p></article></div></section>
 <section class="cta"><div><h2>LOOKING FOR A SPECIFIC PART?</h2><p>Send us your vehicle details or a photo of the part. We’ll help you identify what you need.</p></div><a class="btn" href="https://wa.me/254112752649?text=Hello%20Spare%20Forge%2C%20I%20need%20help%20finding%20a%20part.">SEND AN ENQUIRY ↗</a></section>
 </main>
