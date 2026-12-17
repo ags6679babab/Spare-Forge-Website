@@ -105,3 +105,44 @@ create policy "Admins can delete Spare Forge part photos" on storage.objects
 for delete to authenticated using (
  bucket_id='spare-part-photos' and exists(select 1 from public.admin_users a where a.user_id=auth.uid())
 );
+
+
+-- Vehicle compatibility database (make/model/year/engine/gearbox/chassis fitment)
+create table if not exists public.vehicle_compatibility (
+ id uuid primary key default gen_random_uuid(),
+ make text not null,
+ model text not null,
+ vehicle_type text,
+ year_from integer,
+ year_to integer,
+ engine_code text,
+ engine_cc integer,
+ fuel_type text,
+ transmission text,
+ gearbox_code text,
+ chassis_code text,
+ drivetrain text,
+ notes text,
+ active boolean not null default true,
+ created_at timestamptz not null default now(),
+ updated_at timestamptz not null default now(),
+ constraint valid_vehicle_years check (
+  (year_from is null or year_from between 1950 and 2035) and
+  (year_to is null or year_to between 1950 and 2035) and
+  (year_from is null or year_to is null or year_from <= year_to)
+ ),
+ constraint valid_engine_cc check (engine_cc is null or engine_cc between 1 and 20000)
+);
+create index if not exists vehicle_compatibility_lookup_idx
+ on public.vehicle_compatibility (lower(make), lower(model), year_from, year_to);
+create index if not exists vehicle_compatibility_engine_idx
+ on public.vehicle_compatibility (lower(engine_code));
+alter table public.vehicle_compatibility enable row level security;
+drop policy if exists "Public can view active vehicle compatibility" on public.vehicle_compatibility;
+create policy "Public can view active vehicle compatibility" on public.vehicle_compatibility
+ for select to anon, authenticated using (active = true);
+drop policy if exists "Admins can manage vehicle compatibility" on public.vehicle_compatibility;
+create policy "Admins can manage vehicle compatibility" on public.vehicle_compatibility
+ for all to authenticated
+ using (exists(select 1 from public.admin_users a where a.user_id = auth.uid()))
+ with check (exists(select 1 from public.admin_users a where a.user_id = auth.uid()));
