@@ -333,7 +333,20 @@ footer{text-align:center;background:#05080c;padding:27px 6%;color:var(--muted);f
  }
 }
 
-\n/* Bargain offer form removed from customer-facing part cards */\n.bargain-label,.bargain-input,.bargain-button{display:none!important}\n</style>
+\n/* Bargain offer form removed from customer-facing part cards */\n.bargain-label,.bargain-input,.bargain-button{display:none!important}\n
+/* Simplified catalogue cards: category title + one clear page link only */
+#cards .card>.photo,#cards .card>.part-photo,
+#cards .card .price-panel,#cards .card .desc,#cards .card .specs,
+#cards .card .spec,#cards .card .check,
+#cards .card .btn:not(.subcategory-link),
+#cards .card .origin-label,#cards .card .price-display,
+#cards .card .bargain-label,#cards .card .bargain-input,
+#cards .card .bargain-button{display:none!important}
+#cards .card>.content{padding:18px;gap:12px;min-height:0}
+#cards .card .tag{display:inline-flex}
+#cards .card h3{margin:0}
+#cards .card .subcategory-link{display:flex!important;margin:0;min-height:54px}
+</style>
   <link rel="stylesheet" href="assets/site.css?v=d71906d">
 </head>
 <body>
