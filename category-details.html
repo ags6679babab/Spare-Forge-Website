@@ -191,14 +191,28 @@
 
   <link rel="stylesheet" href="assets/site.css?v=d71906d">
 
-<style id="spareforge-row-layout">
-/* Three upright cards in one left-to-right row */
+
+<style id="spareforge-two-way-catalogue">
+/* Android: three upright cards form one wide left-to-right row;
+   swipe sideways to browse columns, scroll the page vertically for more rows. */
+.catalogue-scroll{
+ width:100%;
+ max-width:100%;
+ overflow-x:auto;
+ overflow-y:visible;
+ -webkit-overflow-scrolling:touch;
+ overscroll-behavior-x:contain;
+ touch-action:pan-x pan-y;
+ scrollbar-width:thin;
+ padding-bottom:10px;
+}
 #items.list{
  display:grid!important;
  grid-template-columns:repeat(3,minmax(0,1fr))!important;
  grid-auto-flow:row!important;
- gap:12px!important;
+ gap:14px!important;
  width:100%!important;
+ min-width:0!important;
  align-items:stretch!important;
 }
 #items.list>.item{
@@ -206,11 +220,12 @@
  flex-direction:column!important;
  min-width:0!important;
  width:100%!important;
+ height:100%!important;
  margin:0!important;
 }
 #items.list>.item>.chapter-photo{
  width:100%!important;
- height:clamp(76px,18vw,170px)!important;
+ height:clamp(110px,16vw,175px)!important;
  min-height:0!important;
  flex:none!important;
 }
@@ -223,24 +238,25 @@
  display:flex!important;
  flex-direction:column!important;
  min-width:0!important;
- padding:clamp(5px,1.5vw,12px)!important;
- gap:6px!important;
+ padding:12px!important;
+ gap:8px!important;
 }
-#items.list>.item .part-title-link{
- font-size:clamp(10px,1.2vw,15px)!important;
- line-height:1.25!important;
- overflow-wrap:anywhere!important;
+@media(max-width:700px){
+ #items.list{
+  width:max-content!important;
+  min-width:690px!important;
+  grid-template-columns:repeat(3, minmax(210px, 1fr))!important;
+  gap:10px!important;
+ }
+ #items.list>.item>.chapter-photo{height:125px!important}
+ #items.list>.item>.item-copy{padding:9px!important;gap:7px!important}
+ #items.list>.item .part-title-link{font-size:13px!important;line-height:1.3!important}
 }
-#items.list>.item .item-copy>a:last-child{
- margin-top:auto!important;
- font-size:clamp(8px,1vw,12px)!important;
- padding:8px 4px!important;
-}
-@media(min-width:1000px){
- #items.list{gap:16px!important}
+@media(min-width:701px) and (max-width:1100px){
+ #items.list{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
 }
 </style>
-</head><body><header><a class="logo" href="index.html">SPARE <span>FORGE</span></a><nav><a href="index.html">HOME</a><a href="parts.html">ALL PARTS</a><a href="cart.html">CART (<span data-cart-count>0</span>)</a><a href="body-parts.html">BODY PARTS</a><a href="https://wa.me/254112752649">WHATSAPP</a></nav></header><section class="hero"><div class="eyebrow" id="eyebrow">EX-JAPAN SPARE PARTS</div><h1 id="heading">Part subcategories</h1><p id="intro">Browse the available components and configurations in this part group. Confirm the exact vehicle model, year, grade and chassis details before ordering.</p></section><main class="wrap"><div class="list" id="items"></div><div class="note"><b>Fitment reminder:</b> Parts may differ by vehicle make, model, production year, grade, chassis code, engine and connector or mounting configuration. Share these details when enquiring.</div><a class="btn" id="back" href="parts.html">← BACK TO CATEGORY</a></main><footer>SPARE FORGE · EX-JAPAN SPARE PARTS · KENYA</footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/supabase-config.js"></script><script src="assets/cart.js"></script>
+</head><body><header><a class="logo" href="index.html">SPARE <span>FORGE</span></a><nav><a href="index.html">HOME</a><a href="parts.html">ALL PARTS</a><a href="cart.html">CART (<span data-cart-count>0</span>)</a><a href="body-parts.html">BODY PARTS</a><a href="https://wa.me/254112752649">WHATSAPP</a></nav></header><section class="hero"><div class="eyebrow" id="eyebrow">EX-JAPAN SPARE PARTS</div><h1 id="heading">Part subcategories</h1><p id="intro">Browse the available components and configurations in this part group. Confirm the exact vehicle model, year, grade and chassis details before ordering.</p></section><main class="wrap"><div class="catalogue-scroll" aria-label="Scrollable spare parts catalogue"><div class="list" id="items"></div></div><div class="note"><b>Fitment reminder:</b> Parts may differ by vehicle make, model, production year, grade, chassis code, engine and connector or mounting configuration. Share these details when enquiring.</div><a class="btn" id="back" href="parts.html">← BACK TO CATEGORY</a></main><footer>SPARE FORGE · EX-JAPAN SPARE PARTS · KENYA</footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/supabase-config.js"></script><script src="assets/cart.js"></script>
 <script>
 const data={
 "Front & Rear Bumpers":["Front bumper cover","Rear bumper cover","Bumper reinforcement beam","Energy absorber and brackets","Parking sensor holes / sensor-free type","Fog-lamp and DRL openings","Tow-hook covers","Radar / front-camera provisions","Standard / sport / TRD / aero body-kit style"],
