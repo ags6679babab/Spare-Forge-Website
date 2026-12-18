@@ -304,7 +304,20 @@ main{padding:35px 6% 60px}.intro{color:var(--muted);line-height:1.7;margin:8px 0
  }
 }
 
-\n/* Bargain offer form removed from customer-facing part cards */\n.bargain-label,.bargain-input,.bargain-button{display:none!important}\n</style>  <link rel="stylesheet" href="assets/site.css?v=d71906d">
+\n/* Bargain offer form removed from customer-facing part cards */\n.bargain-label,.bargain-input,.bargain-button{display:none!important}\n
+/* Simplified catalogue cards: category title + one clear page link only */
+#cards .card>.photo,#cards .card>.part-photo,
+#cards .card .price-panel,#cards .card .desc,#cards .card .specs,
+#cards .card .spec,#cards .card .check,
+#cards .card .btn:not(.subcategory-link),
+#cards .card .origin-label,#cards .card .price-display,
+#cards .card .bargain-label,#cards .card .bargain-input,
+#cards .card .bargain-button{display:none!important}
+#cards .card>.content{padding:18px;gap:12px;min-height:0}
+#cards .card .tag{display:inline-flex}
+#cards .card h3{margin:0}
+#cards .card .subcategory-link{display:flex!important;margin:0;min-height:54px}
+</style>  <link rel="stylesheet" href="assets/site.css?v=d71906d">
 </head><body>
 <header><a class="logo" href="index.html">SPARE<span> FORGE</span></a><nav><a href="index.html">Home</a><a href="engines.html">Engines</a><a href="gearboxes.html">Gearboxes</a><a href="cooling.html">Cooling</a><a href="parts.html">Parts Catalogue</a><a href="https://wa.me/254112752649">WhatsApp</a></nav></header>
 <section class="hero"><div class="eyebrow">SPARE FORGE • EX-JAPAN SOURCING</div><h1>SUSPENSION & STEERING<br><span>COMPONENTS.</span></h1><p>Source replacement suspension and steering parts for cars, SUVs and commercial vehicles. Share your chassis, model and production details so we can check the correct application before confirming availability.</p><div class="actions"><a class="btn" href="#catalogue">BROWSE PARTS</a><a class="btn" href="#request">REQUEST A PART</a></div></section>
