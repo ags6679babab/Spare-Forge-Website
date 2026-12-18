@@ -1,0 +1,34 @@
+/* SPARE FORGE — shared global design system */
+:root{--sf-ink:#080d13;--sf-surface:#101923;--sf-card:#131f2b;--sf-line:#293b4d;--sf-blue:#168cff;--sf-blue2:#0874cf;--sf-text:#f3f6fa;--sf-muted:#aab8c6;--sf-radius:10px;--sf-shadow:0 18px 50px #0005}
+html{scroll-behavior:smooth}
+body{background:var(--sf-ink)!important;color:var(--sf-text)!important;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important;line-height:1.55}
+a{transition:color .18s ease,background .18s ease,border-color .18s ease}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:2px solid #69bdff!important;outline-offset:3px}
+img{max-width:100%}
+header,.header{background:#0b131df2!important;border-bottom:1px solid var(--sf-line)!important;box-shadow:0 8px 28px #0002;backdrop-filter:blur(14px)}
+.brand-name,.logo{letter-spacing:.2px}
+.nav a,nav a{font-weight:650;transition:color .18s ease}
+.nav a:hover,nav a:hover{color:#69bdff!important}
+.nav-cta,.btn,.button{border-radius:6px!important;box-shadow:none!important;letter-spacing:.35px}
+.btn:hover,.nav-cta:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.hero{isolation:isolate}
+.hero h1{letter-spacing:-1.7px!important}
+.section{width:100%}
+.section h2{letter-spacing:-.6px}
+.category,.step,.card,.gallery,.details,.filters,.spec,.note{border-radius:var(--sf-radius)!important}
+.category,.card,.step{box-shadow:0 8px 28px #0002}
+.category:hover,.card:hover{border-color:#47779e!important}
+.category img{transition:transform .35s ease,filter .35s ease}
+input,select,textarea{border-radius:6px!important}
+input:focus,select:focus,textarea:focus{border-color:#58b5ff!important;box-shadow:0 0 0 3px #168cff20!important;outline:none}
+.filters{background:#0e1721!important;border-color:var(--sf-line)!important}
+.card{background:#111c27!important;border-color:#293d50!important}
+.price,.price-display .offer{color:#69bdff!important}
+footer,.footer{background:#060a0f!important;border-top:1px solid var(--sf-line)!important}
+@media(max-width:700px){
+ .header{gap:10px}
+ .nav{scrollbar-width:thin}
+ .section{padding-left:4%;padding-right:4%}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
