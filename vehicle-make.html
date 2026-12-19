@@ -9,7 +9,34 @@
 <main><section><div class="section-head"><div><h2 id="modelHeading">Select a model</h2><p>Tap a model to continue to vehicle details.</p></div></div><input class="search" id="modelSearch" placeholder="Search models..." oninput="filterModels()"><div class="models" id="models"></div></section>
 <section style="margin-top:34px"><div class="section-head"><div><h2>Spare-parts categories</h2><p>Choose a system to view available parts and options.</p></div></div><div class="parts" id="parts"></div></section><a class="back" href="vehicle-makes.html">← ALL VEHICLE MAKES</a></main>
 <script>
-const directory={"Toyota":["Agya","Allion","Alphard","Aqua","Auris","Avensis","Axio","Belta","C-HR","Caldina","Camry","Carina","Coaster","Corolla","Corolla Cross","Crown","Dyna","Esquire","Estima","Fielder","Fortuner","Harrier","Hiace","Highlander / Kluger","Hilux","Ipsum","Land Cruiser","Land Cruiser Prado","Mark X","Noah","Passo","Premio","Prius","Probox","RAV4","Rush","Sienta","Vitz / Yaris","Wish"],"Nissan":["AD Van","Almera","Atlas","Caravan / NV350","Cube","Dualis / Qashqai","Elgrand","Juke","March / Micra","Note","NV200","Patrol","Serena","Skyline","Sunny","Teana","Tiida","Wingroad","X-Trail","Navara"],"Suzuki":["Alto","Carry","Celerio","Escudo / Vitara","Every","Grand Vitara","Jimny","Swift","SX4","Wagon R","Spacia"],"Honda":["Accord","Civic","CR-V","Fit / Jazz","Freed","Grace","Insight","N-Box","Odyssey","Stepwgn","Vezel / HR-V"],"Mitsubishi":["ASX / RVR","Canter","Colt","Delica","L200 / Triton","Lancer","Outlander","Pajero"],"BMW":["1 Series","2 Series","3 Series","4 Series","5 Series","7 Series","X1","X3","X5","X6"],"Mercedes-Benz":["A-Class","C-Class","E-Class","S-Class","GLA","GLC","GLE","GLS","Sprinter","Vito"],"Volkswagen":["Amarok","Caddy","Golf","Jetta","Passat","Polo","Tiguan","Touareg","Transporter"],"Mazda":["Atenza / Mazda6","Axela / Mazda3","BT-50","CX-3","CX-5","Demio / Mazda2","Premacy"],"Subaru":["BRZ","Forester","Impreza","Legacy","Levorg","Outback","XV / Crosstrek","WRX"],"Isuzu":["D-Max","Elf","Forward","MU-X","N-Series","NPR"],"Hyundai":["Accent","Creta","Elantra","Getz","Santa Fe","Sonata","Tucson","i10","i20"],"Other / not listed":["Other model — enter exact name"]};
+const directory={
+"Toyota":["Agya","Allion","Alphard","Aqua","Auris","Avensis","Axio","Belta","C-HR","Caldina","Camry","Carina","Coaster","Corolla","Corolla Cross","Crown","Dyna","Esquire","Estima","Fielder","Fortuner","Harrier","Hiace","Highlander / Kluger","Hilux","Ipsum"," ist","Land Cruiser 70","Land Cruiser 100","Land Cruiser 200","Land Cruiser 300","Land Cruiser Prado","LiteAce","Mark X","Noah","Passo","Pixis","Premio","Prius","Probox","Ractis","Raum","RAV4","Rush","Sienta"," succeed","Surf / 4Runner","TownAce","Vanguard","Vellfire","Vitz / Yaris","Wish","Yaris Cross"],
+"Nissan":["AD Van","Almera","Atlas","Caravan / NV350","Cube","Dualis / Qashqai","Elgrand","Juke","March / Micra","Note","NV200","Pathfinder","Patrol","Serena","Skyline","Sunny","Sylphy","Teana","Terrano","Tiida","Wingroad","X-Trail","Leaf","Navara","Murano"],
+"Honda":["Accord","Airwave","Civic","CR-V","CR-Z","Fit / Jazz","Freed","Grace","Insight","Jade","N-Box","Odyssey","Stepwgn","Stream","Vezel / HR-V","WR-V"],
+"Mazda":["Atenza / Mazda6","Axela / Mazda3","Biante","BT-50","CX-3","CX-5","CX-7","CX-8","CX-9","Demio / Mazda2","MPV","Premacy","Roadster / MX-5","Verisa"],
+"Subaru":["BRZ","Exiga","Forester","Impreza","Legacy","Levorg","Outback","XV / Crosstrek","WRX"],
+"Mitsubishi":["ASX / RVR","Canter","Colt","Delica","L200 / Triton","Lancer","Outlander","Pajero","Pajero Mini","Rosa","RVR"],
+"Suzuki":["Alto","Carry","Celerio","Escudo / Vitara","Every","Grand Vitara","Jimny","Swift","SX4","Wagon R","Spacia"],
+"Isuzu":["D-Max","Elf","Forward","MU-X","N-Series","NPR","NQR","Trooper"],
+"Lexus":["CT","ES","GS","GX","IS","LS","LX","NX","RC","RX","UX"],
+"Daihatsu":["Be-go","Boon","Copen","Hijet","Mira","Move","Rocky","Sirion","Terios","Thor"],
+"Hino":["300 Series","500 Series","700 Series","Dutro","Ranger","Profia"],
+"Mercedes-Benz":["A-Class","B-Class","C-Class","CLA","CLS","E-Class","G-Class","GLA","GLB","GLC","GLE","GLS","ML-Class","S-Class","SLK / SLC","Sprinter","V-Class","Vito"],
+"BMW":["1 Series","2 Series","3 Series","4 Series","5 Series","6 Series","7 Series","8 Series","X1","X2","X3","X4","X5","X6","X7","Z4"],
+"Volkswagen":["Amarok","Arteon","Beetle","Caddy","Golf","Jetta","Passat","Polo","Tiguan","Touareg","Transporter","T-Cross","T-Roc"],
+"Audi":["A1","A3","A4","A5","A6","A7","A8","Q2","Q3","Q5","Q7","Q8","TT"],
+"Ford":["EcoSport","Everest","Fiesta","Focus","Ranger","Transit","Kuga","Mondeo","Mustang"],
+"Hyundai":["Accent","Creta","Elantra","Getz","Grand i10","Santa Fe","Sonata","Tucson","Venue","i10","i20","i30","ix35"],
+"Kia":["Carens","Carnival","Cerato","K5 / Optima","Picanto","Rio","Sorento","Soul","Sportage","Stonic"],
+"Peugeot":["2008","206","207","208","3008","307","308","407","408","5008","Partner"],
+"Land Rover":["Defender","Discovery","Discovery Sport","Freelander","Range Rover","Range Rover Evoque","Range Rover Sport"],
+"Volvo":["C30","S40","S60","S80","V40","V60","XC40","XC60","XC70","XC90"],
+"Jeep":["Cherokee","Compass","Grand Cherokee","Renegade","Wrangler"],
+"Chevrolet":["Aveo","Captiva","Colorado","Cruze","Equinox","Trailblazer"],
+"Renault":["Clio","Duster","Kangoo","Koleos","Megane","Sandero"],
+"Opel":["Astra","Corsa","Insignia","Mokka","Zafira"],
+"Other / not listed":["Other model — enter exact name in next step"]
+};
 const categories=["Engines & Engine Components","Automatic Gearboxes","Suspension & Steering","Braking System","Lighting","Body Parts","Electrical & Sensors","Air Conditioning","Wheels & Tyres","Exhaust & Turbo","Hybrid & EV Parts"];
 const params=new URLSearchParams(location.search);const make=params.get("make")||"Toyota";const models=directory[make]||["Other model — enter exact name"];
 document.title=make+" Spare Parts | Spare Forge";document.getElementById("makeTitle").textContent=make.toUpperCase()+" SPARE PARTS";document.getElementById("modelHeading").textContent=make+" models";
