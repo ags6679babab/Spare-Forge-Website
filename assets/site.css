@@ -401,3 +401,6 @@ footer,.footer{background:#060a0f!important;border-top:1px solid var(--sf-line)!
  .sf-footer-top>div a,.sf-footer-top>div span,.sf-footer-top p{font-size:9px}
  .sf-footer-bottom{margin-top:17px;font-size:6px}
 }
+
+/* Hide Enquire actions site-wide as requested */
+a.btn[href="#request"],a.btn[href="#mechanic-request"]{display:none!important}
