@@ -118,16 +118,10 @@ footer{background:#070a0e!important;border-top:1px solid #4a5663!important}
 </div>
 <section class="request" id="find-part"><h2>FIND MY <span>SPARE PART</span></h2><p>Complete the details below. The form opens WhatsApp with your request ready to send to Spare Forge.</p>
 <form onsubmit="sendRequest(event)"><div class="formgrid">
-<div class="field"><label for="category">Part category</label><input id="category" placeholder="e.g. Gearbox"></div>
-<div class="field"><label for="make">Vehicle make</label><input id="make" required placeholder="e.g. Toyota"></div>
-<div class="field"><label for="model">Model</label><input id="model" required placeholder="e.g. Hilux"></div>
-<div class="field"><label for="year">Production year</label><input id="year" placeholder="e.g. 2018"></div>
-<div class="field"><label for="engine">Engine code</label><input id="engine" placeholder="e.g. 1GD-FTV"></div>
-<div class="field"><label for="chassis">Chassis / frame number</label><input id="chassis" placeholder="Enter if available"></div>
-<div class="field"><label for="transmission">Transmission</label><input id="transmission" placeholder="Automatic / Manual / CVT"></div>
-<div class="field"><label for="partno">Part number / reference</label><input id="partno" placeholder="Enter if available"></div>
-<div class="field"><label for="customerName">Your full name *</label><input id="customerName" required autocomplete="name" placeholder="Full name"></div><div class="field"><label for="customerPhone">Phone / WhatsApp *</label><input id="customerPhone" required type="tel" autocomplete="tel" placeholder="+254 7XX XXX XXX"></div><div class="field wide"><label for="customerLocation">Town / delivery location *</label><input id="customerLocation" required autocomplete="address-level2" placeholder="e.g. Nairobi, Kenya"></div>
-<div class="field wide"><label for="details">Part description and other details</label><textarea id="details" rows="3" placeholder="Tell us the part, side/position, condition preference and quantity"></textarea></div>
+<div class="field"><label for="make">Vehicle make *</label><input id="make" required placeholder="e.g. Toyota"></div>
+<div class="field"><label for="model">Vehicle model *</label><input id="model" required placeholder="e.g. Hilux"></div>
+<div class="field"><label for="partno">Part number</label><input id="partno" placeholder="Enter OEM / reference number if known"></div>
+<div class="field"><label for="part">Part required *</label><input id="part" required placeholder="e.g. Left headlight, 1KD engine"></div>
 </div><button class="btn" type="submit">SEND PART REQUEST ON WHATSAPP</button></form></section>
 </main><footer><strong style="color:white">SPARE FORGE</strong><br>Premium Ex-Japan Automotive Spare Parts<br><a href="https://wa.me/254112752649">WhatsApp: +254 112 752 649</a><br>© 2026 Spare Forge · <a href="policies.html">Customer Information & Policies</a></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -191,5 +185,5 @@ function resetCatalogueFilters(){
 function choose(v){document.getElementById('category').value=v}
 document.addEventListener('DOMContentLoaded',()=>{loadSavedSearchProducts().then(()=>{if(savedSearchLoaded)fillCatalogueFilters();});const initial=new URLSearchParams(location.search).get('q')||'';if(initial){document.getElementById('q').value=initial;filterCards();document.getElementById('catalogue').scrollIntoView({behavior:'smooth'});}});
 
-function sendRequest(e){e.preventDefault();const ids=['category','make','model','year','engine','chassis','transmission','partno','details','customerName','customerPhone','customerLocation'];const labels=['Part category','Vehicle make','Model','Production year','Engine code','Chassis / frame','Transmission','Part number','Details','Customer name','Customer phone / WhatsApp','Town / delivery location'];let msg='Hello Spare Forge, I would like help finding a spare part.%0A';ids.forEach((id,i)=>{const v=document.getElementById(id).value.trim();if(v)msg+='%0A'+encodeURIComponent(labels[i]+': '+v)});window.location.href='https://wa.me/254112752649?text='+msg}
+function sendRequest(e){e.preventDefault();const fields=[['make','Vehicle make'],['model','Vehicle model'],['partno','Part number'],['part','Part required']];const lines=['Hello Spare Forge, I would like to request a spare part.','',...fields.map(([id,label])=>label+': '+document.getElementById(id).value.trim())];window.location.href='https://wa.me/254112752649?text='+encodeURIComponent(lines.join('\n'))}
 </script></body></html>
