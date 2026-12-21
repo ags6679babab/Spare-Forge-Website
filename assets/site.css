@@ -426,3 +426,29 @@ body :is(h1,h2,h3,h4,h5,h6,p,span,small,label,li,a,strong,b,em,blockquote,dt,dd,
 header :is(a,span,strong),.header :is(a,span,strong),nav a,.nav a{color:#000!important}
 input,select,textarea,option{color:#000!important}
 button,.btn,a.btn,.sf-primary,.sf-secondary,.button,.button-primary{color:#fff!important}
+
+
+/* Unified Spare Forge monochrome system */
+:root{
+ --sf-ink:#111111;--sf-text:#171717;--sf-muted:#5f5f5f;
+ --sf-surface:#ffffff;--sf-card:#ffffff;--sf-soft:#f3f3f3;
+ --sf-line:#dedede;--sf-accent:#111111;
+}
+html,body{background:#fff!important;color:#111!important}
+body,main,section,.section,.content,.page,.catalogue,.catalogue-section,.container{color:#111!important}
+main,section,.section,.content,.page,.catalogue,.catalogue-section,.container{background-color:#fff!important}
+header,.header,.site-header{background:#fff!important;color:#111!important;border-bottom:1px solid #dedede!important}
+header a,.header a,nav a,.nav a{color:#111!important}
+.card,.category,.step,.gallery,.details,.filters,.spec,.note,.product-card,.part-card,
+.product,.catalog-card,.service-card{background:#fff!important;color:#111!important;border:1px solid #dedede!important;box-shadow:0 3px 14px rgba(0,0,0,.06)!important}
+.card h1,.card h2,.card h3,.card h4,.card p,.category h3,.category p,
+.product-card h3,.part-card h3,h1,h2,h3,h4,h5,h6,p,li,label,small,
+strong,b,em,blockquote,dt,dd,th,td,legend{color:#111!important}
+.card .desc,.card .spec,.muted,.intro,.subtitle,.description{color:#5f5f5f!important}
+.filters,.notice,.request,.price-panel,.soft,.panel{background:#f3f3f3!important;color:#111!important;border-color:#dedede!important}
+input,select,textarea,option{background:#fff!important;color:#111!important;border:1px solid #cfcfcf!important}
+button,.btn,a.btn,.sf-primary,.sf-secondary,.button,.button-primary,
+input[type=submit],input[type=button]{background:#111!important;color:#fff!important;border-color:#111!important}
+button:hover,.btn:hover,a.btn:hover,.sf-primary:hover,.button:hover{background:#333!important;color:#fff!important}
+footer,.footer,.sf-footer{background:#111!important;color:#fff!important;border-top:1px solid #111!important}
+footer *, .footer *, .sf-footer *{color:#fff!important}
