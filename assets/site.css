@@ -418,3 +418,11 @@ header a,.header a,nav a,.nav a{color:#17324a!important}
 input,select,textarea{background:#fff!important;color:#172b3d!important;border-color:#cbd7e2!important}
 .filters, .notice, .request, .price-panel{background:#f7f9fb!important;color:#172b3d!important;border-color:#dce5ed!important}
 footer,.footer{background:#f5f7f9!important;color:#34495b!important;border-top:1px solid #dce5ed!important}
+
+
+/* Typography palette: black text on white surfaces; white text on action buttons */
+html,body{color:#000!important}
+body :is(h1,h2,h3,h4,h5,h6,p,span,small,label,li,a,strong,b,em,blockquote,dt,dd,th,td,legend){color:#000!important}
+header :is(a,span,strong),.header :is(a,span,strong),nav a,.nav a{color:#000!important}
+input,select,textarea,option{color:#000!important}
+button,.btn,a.btn,.sf-primary,.sf-secondary,.button,.button-primary{color:#fff!important}
