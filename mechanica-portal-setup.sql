@@ -32,6 +32,14 @@ create table if not exists public.mechanic_bookings (
  status text not null default 'New' check(status in ('New','Contacted','Scheduled','In progress','Completed','Cancelled')),
  created_at timestamptz not null default now()
 );
+-- Data API table privileges (RLS policies still control which rows are visible).
+grant usage on schema public to anon, authenticated;
+grant select, insert on table public.mechanics to anon, authenticated;
+grant select, insert, update, delete on table public.mechanics to authenticated;
+grant insert on table public.mechanic_bookings to anon;
+grant select, insert, update, delete on table public.mechanic_bookings to authenticated;
+grant select on table public.admin_users to authenticated;
+
 alter table public.mechanics enable row level security;
 alter table public.mechanic_bookings enable row level security;
 drop policy if exists "Public can view approved mechanics" on public.mechanics;
@@ -55,3 +63,5 @@ drop policy if exists "Admins update mechanic profile photos" on storage.objects
 create policy "Admins update mechanic profile photos" on storage.objects for update to authenticated using(bucket_id='mechanic-profile-photos' and exists(select 1 from public.admin_users a where a.user_id=auth.uid())) with check(bucket_id='mechanic-profile-photos' and exists(select 1 from public.admin_users a where a.user_id=auth.uid()));
 drop policy if exists "Admins delete mechanic profile photos" on storage.objects;
 create policy "Admins delete mechanic profile photos" on storage.objects for delete to authenticated using(bucket_id='mechanic-profile-photos' and exists(select 1 from public.admin_users a where a.user_id=auth.uid()));
+
+notify pgrst, 'reload schema';
