@@ -8,6 +8,12 @@
 - Review customer bargain offers.
 - `category-details.html`: public part listing pages read active saved products for the matching category and group, including uploaded photos and descriptions.
 
+## Mechanica bookings and provider approvals
+
+The mechanic service desk is available at `mechanica-admin.html` and is linked from the main `admin.html` dashboard. It displays customer mechanic requests as individual cards and lets the owner update request status, contact customers through WhatsApp, copy request details, review provider applications, approve/suspend providers, and upload provider profile photos.
+
+Before using it, run the complete `mechanica-portal-setup.sql` file in the same Supabase project's SQL Editor. This creates the `mechanics` and `mechanic_bookings` tables, owner-only management policies, public booking submission policy, and the mechanic profile photo bucket. The owner account must already be registered in `public.admin_users` as described below. Customer booking forms save a database record first and then open WhatsApp as a separate follow-up; the WhatsApp message itself is not the booking record.
+
 ## One-time setup
 1. Create a project at https://supabase.com.
 2. Open SQL Editor and run the complete `supabase-setup.sql` file. It creates the products table, admin access rules, bargain-offer table, public photo bucket and photo-upload security policies.
