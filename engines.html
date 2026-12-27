@@ -767,7 +767,7 @@ const requestedMake = pageParams.get("make") || "";
 let selectedMake = makes.includes(requestedMake) ? requestedMake : "";
 function renderMakes(){
  const grid=document.getElementById("makeGrid");
- grid.innerHTML=makes.map(m=>'<button class="make-tile '+(selectedMake===m?'active':'')+'" onclick="selectMake('+JSON.stringify(m)+')" aria-label="Browse '+m+' parts"><img src="'+makeLogos[m]+'" alt="'+m+' manufacturer logo" loading="lazy" onerror="this.style.display=\'none\'"><strong>'+m+'</strong></button>').join("");
+ grid.innerHTML=makes.map(m=>'<button class="make-tile '+(selectedMake===m?'active':'')+'" onclick="window.location.href=\'vehicle-make.html?make=\'+encodeURIComponent(m)" aria-label="Browse '+m+' parts"><img src="'+makeLogos[m]+'" alt="'+m+' manufacturer logo" loading="lazy" onerror="this.style.display=\'none\'"><strong>'+m+'</strong></button>').join("");
  const panel=document.getElementById("makeCategoryPanel");
  if(!selectedMake){panel.classList.remove("open");panel.innerHTML="";return;}
  panel.classList.add("open");
