@@ -590,7 +590,23 @@ main>p[style]{font-size:11px!important;line-height:1.35!important;margin:4px 0 1
 @media(max-width:600px){.make-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.make-tile{min-height:100px}.make-category-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
   <link rel="stylesheet" href="assets/site.css?v=d71906d">
-<style id="sf-final-cleanup">.bargain-label,.bargain-input,.bargain-button{display:none!important}.price-panel{display:block!important}</style></head>
+<style id="sf-final-cleanup">.bargain-label,.bargain-input,.bargain-button{display:none!important}.price-panel{display:block!important}</style><style id="sf-engine-display">
+#engineGrid.directory-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important;align-items:stretch}
+#engineGrid .engine-card{display:flex!important;flex-direction:column!important;min-width:0;overflow:hidden;border:1px solid #29435d;border-radius:12px;background:linear-gradient(160deg,#111e2c,#080e16);box-shadow:0 8px 24px rgba(0,0,0,.24)}
+#engineGrid .engine-image-button{position:relative;display:block;width:100%;height:210px;padding:0;border:0;border-bottom:1px solid #29435d;background:radial-gradient(ellipse at center,#294d70,#101923 72%);cursor:zoom-in;overflow:hidden}
+#engineGrid .engine-photo{display:block;width:100%;height:100%;object-fit:contain;padding:10px;transition:transform .2s ease}
+#engineGrid .engine-image-button:hover .engine-photo{transform:scale(1.04)}
+#engineGrid .image-zoom-hint{position:absolute;right:9px;bottom:9px;padding:5px 8px;border-radius:4px;background:rgba(3,10,18,.82);color:#d9eaff;font-size:9px;font-weight:800;letter-spacing:.8px}
+#engineGrid .engine-card-content{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:14px}
+#engineGrid .engine-card h3{margin:8px 0;font-size:17px;line-height:1.25;color:#fff}
+#engineGrid .engine-meta{min-height:48px;margin:0 0 10px;color:#b8c6d5;font-size:12px;line-height:1.55}
+#engineGrid .engine-family{margin-top:auto;padding:8px 0;color:#7fa6c8;font-size:9px;line-height:1.45;letter-spacing:.35px}
+#engineGrid .engine-card .btn{display:block;width:100%;margin-top:10px;padding:11px 8px;text-align:center}
+@media(max-width:900px){#engineGrid.directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}}
+@media(max-width:560px){#engineGrid.directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}#engineGrid .engine-image-button{height:135px}#engineGrid .engine-card-content{padding:9px}#engineGrid .engine-card h3{font-size:13px}#engineGrid .engine-meta{min-height:64px;font-size:10px}#engineGrid .engine-family{font-size:8px}#engineGrid .engine-card .btn{font-size:10px;padding:9px 5px}}
+#photoViewer{z-index:10020}
+</style>
+</head>
 <body>
 <header>
 <a class="logo" href="index.html">SPARE<span> FORGE</span></a>
@@ -757,13 +773,22 @@ function renderMakes(){
  panel.classList.add("open");
  panel.innerHTML='<h3>'+selectedMake+' — SELECT A PARTS CATEGORY</h3><div class="make-category-links">'+partsCategories.map(c=>'<a href="'+c[1]+'?make='+encodeURIComponent(selectedMake)+'&category='+encodeURIComponent(c[0])+'"><span>'+c[2]+'</span>'+c[0]+'</a>').join("")+'</div>';
 }
+function engineImage(fuel, code){
+ const c=code.toUpperCase();
+ if(fuel==="Diesel") return "https://commons.wikimedia.org/wiki/Special:FilePath/Front-side_view_of_a_disassambled_OM601_diesel_engine..JPG";
+ if(fuel==="Hybrid") return "https://commons.wikimedia.org/wiki/Special:FilePath/Under_the_hood_of_car.jpg";
+ if(/2JZ|1JZ|VR38|N54|N55|S55|B58|4G63|FA20|FA24/.test(c)) return "https://commons.wikimedia.org/wiki/Special:FilePath/Modified_engine_bay.jpg";
+ return "https://commons.wikimedia.org/wiki/Special:FilePath/Engine_Bay_(40477387974).jpg";
+}
 function renderEngines(){
  const q=document.getElementById("query").value.trim().toLowerCase();
  const fuel=document.getElementById("fuel").value;
  const matches=selectedMake ? engineReferences.filter(e=>e[0]===selectedMake&&(fuel==="all"||e[2].toLowerCase()===fuel)&&e.join(" ").toLowerCase().includes(q)) : [];
  document.getElementById("engineGrid").innerHTML=matches.map(e=>{
  const message="Hello Spare Forge, please help me source a "+e[0]+" "+e[1]+" complete engine. Vehicle model/year: _____.";
- return '<article class="engine-card"><span class="tag">'+e[2].toUpperCase()+' • ENGINE REFERENCE</span><h3>'+e[0]+' '+e[1]+'</h3><p class="engine-meta">'+e[3]+'</p><div class="engine-family">REFERENCE CATALOGUE • STOCK, PRICE AND FITMENT TO BE CONFIRMED</div><a class="btn" target="_blank" rel="noopener" href="https://wa.me/254112752649?text='+encodeURIComponent(message)+'">REQUEST THIS ENGINE</a></article>';
+ const image=engineImage(e[2],e[1]);
+ const caption=e[0]+" "+e[1]+" — illustrative "+e[2].toLowerCase()+" engine reference photo";
+ return '<article class="engine-card"><button class="engine-image-button" type="button" onclick="openPhoto('+JSON.stringify(image)+','+JSON.stringify(caption)+')" aria-label="Enlarge '+e[0]+' '+e[1]+' engine photo"><img class="engine-photo" src="'+image+'" alt="'+e[2]+' engine reference photo" loading="lazy" onerror="this.onerror=null;this.src=\'https://commons.wikimedia.org/wiki/Special:FilePath/Under_the_hood_of_car.jpg\'"><span class="image-zoom-hint">TAP TO ZOOM</span></button><div class="engine-card-content"><span class="tag">'+e[2].toUpperCase()+' • ENGINE REFERENCE</span><h3>'+e[0]+' '+e[1]+'</h3><p class="engine-meta">'+e[3]+'</p><div class="engine-family">REFERENCE CATALOGUE • STOCK, PRICE AND FITMENT TO BE CONFIRMED</div><a class="btn" target="_blank" rel="noopener" href="https://wa.me/254112752649?text='+encodeURIComponent(message)+'">REQUEST THIS ENGINE</a></div></article>';
  }).join("");
  document.getElementById("count").textContent=selectedMake ? matches.length+" "+selectedMake+" engine reference"+(matches.length===1?"":"s")+" found" : "Choose a vehicle make above to view its engine catalogue";
  document.getElementById("empty").style.display=selectedMake && !matches.length ? "block" : "none";
@@ -795,6 +820,21 @@ function sendBargain(button){
  const msg='Hello Spare Forge, I am interested in '+part+' (EX-Japan spare part). My offer is KSh '+Number(offer).toLocaleString('en-KE')+'. Please let me know if you can accept or negotiate.';
  window.open('https://wa.me/254112752649?text='+encodeURIComponent(msg),'_blank');
 }
+</script>
+<script id="sf-engine-photo-viewer">
+let sfPhotoScale=1;
+function openPhoto(src,caption){
+ const viewer=document.getElementById("photoViewer"),img=document.getElementById("viewerImage");
+ img.src=src;img.alt=caption||"Engine reference photograph";
+ document.getElementById("viewerCaption").textContent=caption||"Illustrative engine reference photo";
+ sfPhotoScale=1;img.style.transform="scale(1)";
+ viewer.classList.add("open");viewer.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
+}
+function closePhoto(){const v=document.getElementById("photoViewer");v.classList.remove("open");v.setAttribute("aria-hidden","true");document.body.style.overflow="";}
+function zoomPhoto(step){sfPhotoScale=Math.max(1,Math.min(3,sfPhotoScale+step));document.getElementById("viewerImage").style.transform="scale("+sfPhotoScale+")";}
+function resetPhoto(){sfPhotoScale=1;document.getElementById("viewerImage").style.transform="scale(1)";}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closePhoto();});
+document.getElementById("photoViewer").addEventListener("click",e=>{if(e.target.id==="photoViewer")closePhoto();});
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/supabase-config.js"></script>
