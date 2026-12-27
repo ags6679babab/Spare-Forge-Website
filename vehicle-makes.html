@@ -20,7 +20,7 @@ footer{text-align:center;padding:22px;background:#05090e;border-top:1px solid #2
 <body>
 <header><a class="logo" href="index.html">SPARE <b>FORGE</b></a><nav><a href="index.html">HOME</a><a href="parts.html">ALL PARTS</a><a href="catalogue.html">CATALOGUE</a><a href="motorcycle-catalogue.html">MOTORCYCLES</a><a href="https://wa.me/254112752649">WHATSAPP</a></nav></header>
 <section class="hero"><div class="eyebrow">SPARE FORGE / VEHICLE DIRECTORY</div><h1>SELECT A VEHICLE MAKE</h1><p>Tap a coloured vehicle logo to open that make's own parts and model pages.</p></section>
-<main><div class="toolbar"><strong>VEHICLE MAKES</strong><input id="search" class="search" type="search" placeholder="Search vehicle make…" autocomplete="off"></div><div class="grid" id="makes"></div><div class="empty" id="empty">No vehicle make matches your search.</div></main>
+<main><div class="toolbar"><strong>VEHICLE MAKES <span id="makeCount" aria-live="polite"></span></strong><input id="search" class="search" type="search" placeholder="Search vehicle make…" autocomplete="off"></div><div class="grid" id="makes"></div><div class="empty" id="empty">No vehicle make matches your search.</div></main>
 <footer>SPARE FORGE · EX-JAPAN AUTOMOTIVE PARTS · KENYA<br><a href="https://wa.me/254112752649">WhatsApp +254 112 752 649</a></footer>
 <script>
 const brands=[
@@ -44,7 +44,7 @@ Hyundai:'<svg viewBox="0 0 100 70" fill="none" stroke="#1688d4" stroke-width="6"
 function logo(name){if(marks[name])return marks[name];const initials=name==="Other / not listed"?"…":name.split(/[- /]/).map(x=>x[0]).join("").slice(0,3).toUpperCase();return '<svg viewBox="0 0 100 70"><text class="wordmark" x="50" y="45" text-anchor="middle" fill="'+(colors[brands.find(b=>b[0]===name)?.[1]]||"#1688d4")+'">'+initials+'</text></svg>'}
 const holder=document.getElementById("makes");
 holder.innerHTML=brands.map(([name,color])=>'<a class="make" data-name="'+name.toLowerCase().replace(/&/g,"&amp;")+'" href="vehicle-make.html?make='+encodeURIComponent(name)+'" aria-label="Open '+name+' spare parts page"><span class="brand-logo">'+logo(name)+'</span><strong class="brand-name">'+name+'</strong><small>VIEW PARTS →</small></a>').join("");
-function filterMakes(){const q=document.getElementById("search").value.trim().toLowerCase();let n=0;document.querySelectorAll(".make").forEach(x=>{x.hidden=!x.dataset.name.includes(q);if(!x.hidden)n++});document.getElementById("empty").style.display=n?"none":"block"}
-document.getElementById("search").addEventListener("input",filterMakes);
+function filterMakes(){const q=document.getElementById("search").value.trim().toLowerCase();let n=0;document.querySelectorAll(".make").forEach(x=>{x.hidden=!x.dataset.name.includes(q);if(!x.hidden)n++});document.getElementById("empty").style.display=n?"none":"block";document.getElementById("makeCount").textContent="· "+n+" shown"}
+document.getElementById("makeCount").textContent="· "+brands.length+" available";document.getElementById("search").addEventListener("input",filterMakes);
 </script>
 </body></html>
