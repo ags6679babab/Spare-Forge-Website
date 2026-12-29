@@ -35,12 +35,12 @@ create table if not exists public.catalog_engines (
  notes text, unique(make,engine_code), check(displacement_cc is null or displacement_cc > 0)
 );
 create table if not exists public.catalog_vehicle_engines (
+ id uuid primary key default gen_random_uuid(),
  vehicle_id uuid not null references public.catalog_vehicles(id) on delete cascade,
  engine_id uuid not null references public.catalog_engines(id) on delete cascade,
  production_year_from smallint, production_year_to smallint, transmission text, transmission_code text, drive_type text,
  fitment_source_id uuid references public.catalog_sources(id),
  verification_status text not null default 'unverified' check(verification_status in ('unverified','partially_verified','verified')),
- primary key(vehicle_id,engine_id,production_year_from,production_year_to),
  check(production_year_from is null or production_year_to is null or production_year_to >= production_year_from)
 );
 create table if not exists public.catalog_categories (
@@ -87,12 +87,19 @@ alter table public.catalog_categories enable row level security;
 alter table public.catalog_parts enable row level security;
 alter table public.catalog_part_fitments enable row level security;
 alter table public.catalog_inventory enable row level security;
+drop policy if exists public_read_published on public.catalog_vehicles;
 create policy public_read_published on public.catalog_vehicles for select to anon,authenticated using(is_published=true);
+drop policy if exists public_read_published on public.catalog_engines;
 create policy public_read_published on public.catalog_engines for select to anon,authenticated using(verification_status='verified');
+drop policy if exists public_read_published on public.catalog_vehicle_engines;
 create policy public_read_published on public.catalog_vehicle_engines for select to anon,authenticated using(verification_status='verified');
+drop policy if exists public_read_published on public.catalog_categories;
 create policy public_read_published on public.catalog_categories for select to anon,authenticated using(is_active=true);
+drop policy if exists public_read_published on public.catalog_parts;
 create policy public_read_published on public.catalog_parts for select to anon,authenticated using(publication_status='published');
+drop policy if exists public_read_published on public.catalog_part_fitments;
 create policy public_read_published on public.catalog_part_fitments for select to anon,authenticated using(verification_status='verified' and exists(select 1 from public.catalog_parts p where p.id=part_id and p.publication_status='published'));
+drop policy if exists public_read_published on public.catalog_inventory;
 create policy public_read_published on public.catalog_inventory for select to anon,authenticated using(exists(select 1 from public.catalog_parts p where p.id=part_id and p.publication_status='published'));
 do $$
 declare t text;
