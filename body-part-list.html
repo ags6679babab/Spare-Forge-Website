@@ -105,4 +105,4 @@ function selectMake(name){document.getElementById('makeInput').value=name}
 function renderTypes(){const item=catalog[key]||catalog.bumpers;document.getElementById('typesHeading').innerHTML=item.title.toUpperCase()+' <span>TYPES & VARIATIONS</span>';document.getElementById('types').innerHTML=item.types.map(t=>'<div class="type">'+t+'</div>').join('')}
 function send(e){e.preventDefault();const make=document.getElementById('makeInput').value.trim(),model=document.getElementById('model').value.trim(),number=document.getElementById('partNumber').value.trim(),part=document.getElementById('part').value.trim();let msg='Hello Spare Forge, I need a part.\\nCar make: '+make+'\\nCar model: '+model+'\\nPart number: '+(number||'Not provided')+'\\nPart: '+part;window.location.href='https://wa.me/254112752649?text='+encodeURIComponent(msg)}
 renderMakes();renderTypes();
-</script></body></html>
+</script><script src="assets/photo-watermark.js?v=20261229" defer></script></body></html>
