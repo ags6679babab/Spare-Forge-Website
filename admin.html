@@ -148,4 +148,4 @@ $('loginBtn').onclick=async()=>{const {error}=await db.auth.signInWithPassword({
 $('logoutBtn').onclick=async()=>db.auth.signOut();$('saveBtn').onclick=savePart;$('clearBtn').onclick=resetForm;$('filter').oninput=renderProducts;$('filterCategory').onchange=renderProducts;
 $('deleteBtn').onclick=async()=>{if(!editingId||!confirm('Delete this part from the public catalogue?'))return;const {error}=await db.from('products').delete().eq('id',editingId);if(error){status('saveStatus',error.message);return}status('saveStatus','Part deleted.');resetForm();await refreshProducts()};
 init();
-</script></body></html>
+</script><script src="assets/photo-watermark.js?v=20261229" defer></script></body></html>
