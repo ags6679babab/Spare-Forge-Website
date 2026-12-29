@@ -51,4 +51,4 @@ function back(){saveFields();step=Math.max(0,step-1);render();}
 function searchCatalogue(){const q=[data.make,data.model,data.part,data.engine].filter(Boolean).join(' ');location.href='shop.html?q='+encodeURIComponent(q)+'&make='+encodeURIComponent(data.make)+'&model='+encodeURIComponent(data.model)+'&category='+encodeURIComponent(data.category);}
 function sendWhatsApp(){const lines=['Hello Spare Forge, please help me source this spare part.','',...Object.entries({'Vehicle type':data.type,'Make':data.make,'Model':data.model,'Year':data.year,'Engine code':data.engine,'Chassis / Frame':data.chassis,'Parts department':data.category,'Part required':data.part,'Position / Side':data.side,'Additional details':data.notes}).map(([k,v])=>k+': '+(v||'Not provided'))];location.href='https://wa.me/254112752649?text='+encodeURIComponent(lines.join('\n'));}
 render();
-</script></body></html>
+</script><script src="assets/photo-watermark.js?v=20261229" defer></script></body></html>
