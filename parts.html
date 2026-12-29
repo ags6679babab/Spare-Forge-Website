@@ -186,4 +186,4 @@ function choose(v){document.getElementById('category').value=v}
 document.addEventListener('DOMContentLoaded',()=>{loadSavedSearchProducts().then(()=>{if(savedSearchLoaded)fillCatalogueFilters();});const initial=new URLSearchParams(location.search).get('q')||'';if(initial){document.getElementById('q').value=initial;filterCards();document.getElementById('catalogue').scrollIntoView({behavior:'smooth'});}});
 
 function sendRequest(e){e.preventDefault();const fields=[['make','Vehicle make'],['model','Vehicle model'],['partno','Part number'],['part','Part required']];const lines=['Hello Spare Forge, I would like to request a spare part.','',...fields.map(([id,label])=>label+': '+document.getElementById(id).value.trim())];window.location.href='https://wa.me/254112752649?text='+encodeURIComponent(lines.join('\n'))}
-</script></body></html>
+</script><script src="assets/photo-watermark.js?v=20261229" defer></script></body></html>
