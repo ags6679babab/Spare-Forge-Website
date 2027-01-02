@@ -1,0 +1,79 @@
+{% doc %}
+  @prompt
+    Create a premium, editable Spare Forge homepage vehicle-finder block that includes a prominent native product search input and a separate browse-by-vehicle area. Match the existing black, metallic-silver and electric-blue automotive theme with restrained headings, generous but compact spacing and responsive phone, tablet and desktop layouts. Preserve the existing header, footer, cart, account, search functionality and homepage sections; do not duplicate them or replace the homepage wholesale. Search must use the store's genuine search destination. Allow merchant-selected vehicle logos and actual collection/page destinations, with accessible labels, and show vehicle tiles only when their destination and content are configured. A make/model/year/engine fitment selector must use verified structured catalog data and return genuine matching products, never pretend keyword search guarantees compatibility. If fitment data is unavailable, show ordinary product search and configured vehicle links instead of nonfunctional dropdowns. Expose all text, images and destinations as editable settings. Do not invent brands stocked, logos, fitment data, reviews, warranties or discounts. Provide an optional editable WhatsApp link field that displays only after a genuine contact URL is entered. Keep this theme unpublished.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+{% style %}
+  .sf-finder-{{ ai_gen_id }} { display: block; width: {{ block.settings.desktop_width_percent }}%; max-width: 100%; margin: 0 auto; padding: 28px 24px; background: {{ block.settings.background_color }}; color: {{ block.settings.text_color }}; border: 1px solid {{ block.settings.border_color }}; border-radius: 10px; box-sizing: border-box; }
+  .sf-finder-{{ ai_gen_id }} * { box-sizing: border-box; }
+  .sf-finder-{{ ai_gen_id }}__head { margin: 0 0 20px; }
+  .sf-finder-{{ ai_gen_id }}__eyebrow { margin: 0 0 7px; color: {{ block.settings.accent_color }}; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  .sf-finder-{{ ai_gen_id }}__title { margin: 0; color: {{ block.settings.text_color }}; font-size: clamp(24px, 3vw, 36px); line-height: 1.15; }
+  .sf-finder-{{ ai_gen_id }}__intro { margin: 8px 0 0; color: {{ block.settings.text_color }}; opacity: .82; }
+  .sf-finder-{{ ai_gen_id }}__search { display: flex; gap: 10px; padding: 8px; background: {{ block.settings.panel_color }}; border: 1px solid {{ block.settings.border_color }}; border-radius: 8px; }
+  .sf-finder-{{ ai_gen_id }}__input { flex: 1; min-width: 0; min-height: 48px; padding: 12px 14px; background: {{ block.settings.input_color }}; color: {{ block.settings.text_color }}; border: 1px solid {{ block.settings.border_color }}; border-radius: 6px; font: inherit; }
+  .sf-finder-{{ ai_gen_id }}__submit { min-height: 48px; padding: 0 22px; border: 0; border-radius: 6px; background: {{ block.settings.accent_color }}; color: #ffffff; font: inherit; font-weight: 700; cursor: pointer; }
+  .sf-finder-{{ ai_gen_id }}__submit:focus-visible, .sf-finder-{{ ai_gen_id }}__input:focus-visible, .sf-finder-{{ ai_gen_id }}__tile:focus-visible, .sf-finder-{{ ai_gen_id }}__whatsapp:focus-visible { outline: 3px solid {{ block.settings.accent_color }}; outline-offset: 3px; }
+  .sf-finder-{{ ai_gen_id }}__browse { margin-top: 22px; }
+  .sf-finder-{{ ai_gen_id }}__browse-title { margin: 0 0 12px; font-size: 18px; }
+  .sf-finder-{{ ai_gen_id }}__tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .sf-finder-{{ ai_gen_id }}__tile { min-height: 90px; display: flex; align-items: center; gap: 12px; padding: 14px; color: {{ block.settings.text_color }}; text-decoration: none; background: {{ block.settings.panel_color }}; border: 1px solid {{ block.settings.border_color }}; border-radius: 8px; }
+  .sf-finder-{{ ai_gen_id }}__tile:hover { border-color: {{ block.settings.accent_color }}; }
+  .sf-finder-{{ ai_gen_id }}__logo { width: 44px; height: 44px; object-fit: contain; flex: 0 0 44px; }
+  .sf-finder-{{ ai_gen_id }}__tile-name { font-weight: 700; }
+  .sf-finder-{{ ai_gen_id }}__whatsapp { display: inline-flex; margin-top: 18px; padding: 10px 15px; border: 1px solid {{ block.settings.accent_color }}; border-radius: 6px; color: {{ block.settings.text_color }}; text-decoration: none; }
+  @media (max-width: 900px) { .sf-finder-{{ ai_gen_id }}__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .sf-finder-{{ ai_gen_id }} { padding: 20px 16px; } .sf-finder-{{ ai_gen_id }}__tiles { grid-template-columns: 1fr; } .sf-finder-{{ ai_gen_id }}__search { flex-direction: column; } .sf-finder-{{ ai_gen_id }}__submit { width: 100%; } }
+{% endstyle %}
+<div class="sf-finder-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  {% if block.settings.heading != blank or block.settings.intro != blank %}<header class="sf-finder-{{ ai_gen_id }}__head">{% if block.settings.eyebrow != blank %}<p class="sf-finder-{{ ai_gen_id }}__eyebrow">{{ block.settings.eyebrow | escape }}</p>{% endif %}{% if block.settings.heading != blank %}<h2 class="sf-finder-{{ ai_gen_id }}__title">{{ block.settings.heading | escape }}</h2>{% endif %}{% if block.settings.intro != blank %}<p class="sf-finder-{{ ai_gen_id }}__intro">{{ block.settings.intro | escape }}</p>{% endif %}</header>{% endif %}
+  <form class="sf-finder-{{ ai_gen_id }}__search" action="{{ routes.search_url }}" method="get" role="search"><label class="visually-hidden" for="sf-search-{{ ai_gen_id }}">{{ block.settings.search_label | escape }}</label><input id="sf-search-{{ ai_gen_id }}" class="sf-finder-{{ ai_gen_id }}__input" type="search" name="q" placeholder="{{ block.settings.search_placeholder | escape }}" aria-label="{{ block.settings.search_label | escape }}"><input type="hidden" name="options[prefix]" value="last"><button class="sf-finder-{{ ai_gen_id }}__submit" type="submit">{{ block.settings.search_button | escape }}</button></form>
+  <section class="sf-finder-{{ ai_gen_id }}__browse" aria-labelledby="sf-browse-{{ ai_gen_id }}"><h3 class="sf-finder-{{ ai_gen_id }}__browse-title" id="sf-browse-{{ ai_gen_id }}">{{ block.settings.browse_heading | escape }}</h3><div class="sf-finder-{{ ai_gen_id }}__tiles">
+    {% for i in (1..6) %}
+      {% assign title_key = 'vehicle_' | append: i | append: '_title' %}
+      {% assign url_key = 'vehicle_' | append: i | append: '_url' %}
+      {% assign image_key = 'vehicle_' | append: i | append: '_logo' %}
+      {% assign vehicle_title = block.settings[title_key] %}
+      {% assign vehicle_url = block.settings[url_key] %}
+      {% assign vehicle_logo = block.settings[image_key] %}
+      {% if vehicle_title != blank and vehicle_url != blank %}<a class="sf-finder-{{ ai_gen_id }}__tile" href="{{ vehicle_url }}" aria-label="{{ vehicle_title | escape }}"><span class="sf-finder-{{ ai_gen_id }}__tile-name">{% if vehicle_logo != blank %}<img class="sf-finder-{{ ai_gen_id }}__logo" src="{{ vehicle_logo | image_url: width: 120 }}" alt="{{ vehicle_title | escape }}" width="44" height="44" loading="lazy">{% endif %}{{ vehicle_title | escape }}</span></a>{% endif %}
+    {% endfor %}
+  </div></section>
+  {% if block.settings.whatsapp_url != blank %}<a class="sf-finder-{{ ai_gen_id }}__whatsapp" href="{{ block.settings.whatsapp_url }}" target="_blank" rel="noopener noreferrer">{{ block.settings.whatsapp_label | escape }}</a>{% endif %}
+</div>
+{% schema %}
+{
+  "name": "Spare Forge finder",
+  "settings": [
+    { "type": "range", "id": "desktop_width_percent", "label": "Desktop width", "min": 50, "max": 100, "step": 5, "unit": "%", "default": 100 },
+    { "type": "header", "content": "Content" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "SPARE FORGE" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Find the right parts" },
+    { "type": "text", "id": "intro", "label": "Intro text", "default": "Search our catalogue or browse configured vehicle collections." },
+    { "type": "text", "id": "search_label", "label": "Search accessibility label", "default": "Search products" },
+    { "type": "text", "id": "search_placeholder", "label": "Search placeholder", "default": "Search parts, part numbers or keywords" },
+    { "type": "text", "id": "search_button", "label": "Search button", "default": "Search" },
+    { "type": "text", "id": "browse_heading", "label": "Browse heading", "default": "Browse by vehicle" },
+    { "type": "header", "content": "Vehicle links" },
+    { "type": "text", "id": "vehicle_1_title", "label": "Vehicle 1 title" }, { "type": "image_picker", "id": "vehicle_1_logo", "label": "Vehicle 1 logo" }, { "type": "url", "id": "vehicle_1_url", "label": "Vehicle 1 destination" },
+    { "type": "text", "id": "vehicle_2_title", "label": "Vehicle 2 title" }, { "type": "image_picker", "id": "vehicle_2_logo", "label": "Vehicle 2 logo" }, { "type": "url", "id": "vehicle_2_url", "label": "Vehicle 2 destination" },
+    { "type": "text", "id": "vehicle_3_title", "label": "Vehicle 3 title" }, { "type": "image_picker", "id": "vehicle_3_logo", "label": "Vehicle 3 logo" }, { "type": "url", "id": "vehicle_3_url", "label": "Vehicle 3 destination" },
+    { "type": "text", "id": "vehicle_4_title", "label": "Vehicle 4 title" }, { "type": "image_picker", "id": "vehicle_4_logo", "label": "Vehicle 4 logo" }, { "type": "url", "id": "vehicle_4_url", "label": "Vehicle 4 destination" },
+    { "type": "text", "id": "vehicle_5_title", "label": "Vehicle 5 title" }, { "type": "image_picker", "id": "vehicle_5_logo", "label": "Vehicle 5 logo" }, { "type": "url", "id": "vehicle_5_url", "label": "Vehicle 5 destination" },
+    { "type": "text", "id": "vehicle_6_title", "label": "Vehicle 6 title" }, { "type": "image_picker", "id": "vehicle_6_logo", "label": "Vehicle 6 logo" }, { "type": "url", "id": "vehicle_6_url", "label": "Vehicle 6 destination" },
+    { "type": "header", "content": "WhatsApp" },
+    { "type": "url", "id": "whatsapp_url", "label": "WhatsApp contact URL", "info": "Enter a genuine WhatsApp contact URL to show the link." },
+    { "type": "text", "id": "whatsapp_label", "label": "WhatsApp link label", "default": "Ask us about a part" },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "background_color", "label": "Background", "default": "#080A0D" },
+    { "type": "color", "id": "panel_color", "label": "Panel", "default": "#182D4C" },
+    { "type": "color", "id": "input_color", "label": "Search field", "default": "#FFFFFF" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#FFFFFF" },
+    { "type": "color", "id": "border_color", "label": "Border", "default": "#C0C0C0" },
+    { "type": "color", "id": "accent_color", "label": "Electric blue", "default": "#087BFF" }
+  ],
+  "presets": [{ "name": "Spare Forge finder" }],
+  "tag": null,
+  "class": "spare-forge-finder"
+}
+{% endschema %}
